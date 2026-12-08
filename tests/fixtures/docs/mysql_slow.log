@@ -1,0 +1,11 @@
+# Time: 2026-12-08T10:15:30.123456Z
+# User@Host: app[app] @ localhost [127.0.0.1]  Id:     5
+# Query_time: 0.245123  Lock_time: 0.000120 Rows_sent: 10  Rows_examined: 25000
+SET timestamp=1796724930;
+select o1_0.id, o1_0.order_number, o1_0.status from orders o1_0 where o1_0.status = 'OPEN' order by o1_0.created_at desc;
+# Time: 2026-12-08T10:15:31.010200Z
+# User@Host: app[app] @ localhost [127.0.0.1]  Id:     5
+# Query_time: 0.112000  Lock_time: 0.000050 Rows_sent: 1500  Rows_examined: 1500
+use orders;
+SET timestamp=1796724931;
+select c1_0.id, c1_0.name, c1_0.email from customer c1_0;

@@ -1,0 +1,70 @@
+
+  .   ____          _            __ _ _
+ /\\ / ___'_ __ _ _(_)_ __  __ _ \ \ \ \
+( ( )\___ | '_ | '_| | '_ \/ _` | \ \ \ \
+ \\/  ___)| |_)| | | | | || (_| |  ) ) ) )
+  '  |____| .__|_| |_|_| |_\__, | / / / /
+ =========|_|==============|___/=/_/_/_/
+
+ :: Spring Boot ::                (v3.4.1)
+
+2026-12-08T23:18:44.779+05:30  INFO 12184 --- [           main] com.acme.orders.OrdersBoot3Application   : Starting OrdersBoot3Application v1.0.0 using Java 25.0.1 with PID 12184 (C:\AI_Workspaces\Anti_Workspace\jpa-sql-analyzer-mcp\tests\fixtures\apps\orders-boot3\target\orders-boot3-1.0.0.jar started by dev in C:\AI_Workspaces\Anti_Workspace\jpa-sql-analyzer-mcp\tests\fixtures\apps\orders-boot3)
+2026-12-08T23:18:44.781+05:30  INFO 12184 --- [           main] com.acme.orders.OrdersBoot3Application   : The following 1 profile is active: "slow-query"
+2026-12-08T23:18:45.200+05:30  INFO 12184 --- [           main] .s.d.r.c.RepositoryConfigurationDelegate : Bootstrapping Spring Data JPA repositories in DEFAULT mode.
+2026-12-08T23:18:45.261+05:30  INFO 12184 --- [           main] .s.d.r.c.RepositoryConfigurationDelegate : Finished Spring Data repository scanning in 50 ms. Found 5 JPA repository interfaces.
+2026-12-08T23:18:45.906+05:30  INFO 12184 --- [           main] com.zaxxer.hikari.HikariDataSource       : HikariPool-1 - Starting...
+2026-12-08T23:18:46.080+05:30  INFO 12184 --- [           main] com.zaxxer.hikari.pool.HikariPool        : HikariPool-1 - Added connection conn0: url=jdbc:h2:mem:orders user=SA
+2026-12-08T23:18:46.081+05:30  INFO 12184 --- [           main] com.zaxxer.hikari.HikariDataSource       : HikariPool-1 - Start completed.
+2026-12-08T23:18:46.118+05:30  INFO 12184 --- [           main] org.flywaydb.core.FlywayExecutor         : Database: jdbc:h2:mem:orders (H2 2.3)
+2026-12-08T23:18:46.126+05:30  WARN 12184 --- [           main] o.f.c.internal.database.base.Database    : Flyway upgrade recommended: H2 2.3.232 is newer than this version of Flyway and support has not been tested. The latest supported version of H2 is 2.2.224.
+2026-12-08T23:18:46.154+05:30  INFO 12184 --- [           main] o.f.c.i.s.JdbcTableSchemaHistory         : Schema history table "public"."flyway_schema_history" does not exist yet
+2026-12-08T23:18:46.157+05:30  INFO 12184 --- [           main] o.f.core.internal.command.DbValidate     : Successfully validated 2 migrations (execution time 00:00.015s)
+2026-12-08T23:18:46.162+05:30  INFO 12184 --- [           main] o.f.c.i.s.JdbcTableSchemaHistory         : Creating Schema History table "public"."flyway_schema_history" ...
+2026-12-08T23:18:46.195+05:30  INFO 12184 --- [           main] o.f.core.internal.command.DbMigrate      : Current version of schema "public": << Empty Schema >>
+2026-12-08T23:18:46.202+05:30  INFO 12184 --- [           main] o.f.core.internal.command.DbMigrate      : Migrating schema "public" to version "1 - init"
+2026-12-08T23:18:46.231+05:30  INFO 12184 --- [           main] o.f.core.internal.command.DbMigrate      : Migrating schema "public" to version "2 - indexes"
+2026-12-08T23:18:46.240+05:30  INFO 12184 --- [           main] o.f.core.internal.command.DbMigrate      : Successfully applied 2 migrations to schema "public", now at version v2 (execution time 00:00.023s)
+2026-12-08T23:18:46.324+05:30  INFO 12184 --- [           main] o.hibernate.jpa.internal.util.LogHelper  : HHH000204: Processing PersistenceUnitInfo [name: default]
+2026-12-08T23:18:46.376+05:30  INFO 12184 --- [           main] org.hibernate.Version                    : HHH000412: Hibernate ORM core version 6.6.4.Final
+2026-12-08T23:18:46.412+05:30  INFO 12184 --- [           main] o.h.c.internal.RegionFactoryInitiator    : HHH000026: Second-level cache disabled
+2026-12-08T23:18:46.676+05:30  INFO 12184 --- [           main] o.s.o.j.p.SpringPersistenceUnitInfo      : No LoadTimeWeaver setup: ignoring JPA class transformer
+2026-12-08T23:18:46.747+05:30  INFO 12184 --- [           main] org.hibernate.orm.connections.pooling    : HHH10001005: Database info:
+	Database JDBC URL [Connecting through datasource 'HikariDataSource (HikariPool-1)']
+	Database driver: undefined/unknown
+	Database version: 2.3.232
+	Autocommit mode: undefined/unknown
+	Isolation level: undefined/unknown
+	Minimum pool size: undefined/unknown
+	Maximum pool size: undefined/unknown
+2026-12-08T23:18:47.960+05:30  INFO 12184 --- [           main] o.h.e.t.j.p.i.JtaPlatformInitiator       : HHH000489: No JTA platform available (set 'hibernate.transaction.jta.platform' to enable JTA platform integration)
+2026-12-08T23:18:47.979+05:30  INFO 12184 --- [           main] j.LocalContainerEntityManagerFactoryBean : Initialized JPA EntityManagerFactory for persistence unit 'default'
+2026-12-08T23:18:48.319+05:30  INFO 12184 --- [           main] o.s.d.j.r.query.QueryEnhancerFactory     : Hibernate is in classpath; If applicable, HQL parser will be used.
+2026-12-08T23:18:48.955+05:30  INFO 12184 --- [           main] com.acme.orders.OrdersBoot3Application   : Started OrdersBoot3Application in 4.572 seconds (process running for 4.93)
+2026-12-08T23:18:49.089+05:30  INFO 12184 --- [     req-col-n1] com.acme.orders.ScenarioRunner           : SCENARIO START collection_n_plus_one
+2026-12-08T23:18:49.209+05:30  INFO 12184 --- [     req-col-n1] com.acme.orders.ScenarioRunner           : SCENARIO END collection_n_plus_one
+2026-12-08T23:18:49.210+05:30  INFO 12184 --- [   req-toone-n1] com.acme.orders.ScenarioRunner           : SCENARIO START to_one_n_plus_one
+2026-12-08T23:18:49.226+05:30  INFO 12184 --- [   req-toone-n1] com.acme.orders.ScenarioRunner           : SCENARIO END to_one_n_plus_one
+2026-12-08T23:18:49.227+05:30  INFO 12184 --- [  req-nested-n1] com.acme.orders.ScenarioRunner           : SCENARIO START nested_n_plus_one
+2026-12-08T23:18:49.239+05:30  INFO 12184 --- [  req-nested-n1] com.acme.orders.ScenarioRunner           : SCENARIO END nested_n_plus_one
+2026-12-08T23:18:49.240+05:30  INFO 12184 --- [   req-inv-1to1] com.acme.orders.ScenarioRunner           : SCENARIO START inverse_one_to_one
+2026-12-08T23:18:49.251+05:30  INFO 12184 --- [   req-inv-1to1] com.acme.orders.ScenarioRunner           : SCENARIO END inverse_one_to_one
+2026-12-08T23:18:49.252+05:30  INFO 12184 --- [    req-elem-n1] com.acme.orders.ScenarioRunner           : SCENARIO START element_collection_n_plus_one
+2026-12-08T23:18:49.263+05:30  INFO 12184 --- [    req-elem-n1] com.acme.orders.ScenarioRunner           : SCENARIO END element_collection_n_plus_one
+2026-12-08T23:18:49.264+05:30  INFO 12184 --- [   req-paged-jf] com.acme.orders.ScenarioRunner           : SCENARIO START paged_collection_fetch
+2026-12-08T23:18:49.267+05:30  WARN 12184 --- [   req-paged-jf] org.hibernate.orm.query                  : HHH90003004: firstResult/maxResults specified with collection fetch; applying in memory
+2026-12-08T23:18:49.290+05:30  WARN 12184 --- [   req-paged-jf] com.acme.orders.ScenarioService          : Caught expected two-bag exception: org.hibernate.loader.MultipleBagFetchException: cannot simultaneously fetch multiple bags: [com.acme.orders.entity.Order.items, com.acme.orders.entity.Order.tags]
+2026-12-08T23:18:49.290+05:30  INFO 12184 --- [   req-paged-jf] com.acme.orders.ScenarioRunner           : SCENARIO END paged_collection_fetch
+2026-12-08T23:18:49.291+05:30  INFO 12184 --- [   req-eg-fixed] com.acme.orders.ScenarioRunner           : SCENARIO START entity_graph_fixed
+2026-12-08T23:18:49.298+05:30  INFO 12184 --- [   req-eg-fixed] com.acme.orders.ScenarioRunner           : SCENARIO END entity_graph_fixed
+2026-12-08T23:18:49.299+05:30  INFO 12184 --- [    req-rep-qry] com.acme.orders.ScenarioRunner           : SCENARIO START repeated_identical_query
+2026-12-08T23:18:49.307+05:30  INFO 12184 --- [    req-rep-qry] com.acme.orders.ScenarioRunner           : SCENARIO END repeated_identical_query
+2026-12-08T23:18:49.308+05:30  INFO 12184 --- [     req-id-ins] com.acme.orders.ScenarioRunner           : SCENARIO START unbatched_identity_inserts
+2026-12-08T23:18:49.338+05:30  INFO 12184 --- [     req-id-ins] com.acme.orders.ScenarioRunner           : SCENARIO END unbatched_identity_inserts
+2026-12-08T23:18:49.339+05:30  INFO 12184 --- [    req-seq-ins] com.acme.orders.ScenarioRunner           : SCENARIO START batched_sequence_inserts
+2026-12-08T23:18:49.352+05:30  INFO 12184 --- [    req-seq-ins] com.acme.orders.ScenarioRunner           : SCENARIO END batched_sequence_inserts
+2026-12-08T23:18:49.353+05:30  INFO 12184 --- [   req-slow-qry] com.acme.orders.ScenarioRunner           : SCENARIO START slow_query
+2026-12-08T23:18:49.572+05:30  INFO 12184 --- [   req-slow-qry] org.hibernate.SQL_SLOW                   : Slow query took 201 milliseconds [SELECT COUNT(*) FROM SYSTEM_RANGE(1, 2000) a CROSS JOIN SYSTEM_RANGE(1, 2000) b]
+2026-12-08T23:18:49.574+05:30  INFO 12184 --- [   req-slow-qry] com.acme.orders.ScenarioRunner           : SCENARIO END slow_query
+2026-12-08T23:18:49.577+05:30  INFO 12184 --- [ionShutdownHook] j.LocalContainerEntityManagerFactoryBean : Closing JPA EntityManagerFactory for persistence unit 'default'
+2026-12-08T23:18:49.578+05:30  INFO 12184 --- [ionShutdownHook] com.zaxxer.hikari.HikariDataSource       : HikariPool-1 - Shutdown initiated...
+2026-12-08T23:18:49.582+05:30  INFO 12184 --- [ionShutdownHook] com.zaxxer.hikari.HikariDataSource       : HikariPool-1 - Shutdown completed.

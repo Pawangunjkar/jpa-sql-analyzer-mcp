@@ -1,0 +1,821 @@
+
+  .   ____          _            __ _ _
+ /\\ / ___'_ __ _ _(_)_ __  __ _ \ \ \ \
+( ( )\___ | '_ | '_| | '_ \/ _` | \ \ \ \
+ \\/  ___)| |_)| | | | | || (_| |  ) ) ) )
+  '  |____| .__|_| |_|_| |_\__, | / / / /
+ =========|_|==============|___/=/_/_/_/
+ :: Spring Boot ::               (v2.7.18)
+
+2026-12-08 23:16:20.305  INFO 28300 --- [           main] com.acme.orders.OrdersBoot2Application   : Starting OrdersBoot2Application v1.0.0 using Java 25.0.1 on DEV-LAPTOP with PID 28300 (C:\AI_Workspaces\Anti_Workspace\jpa-sql-analyzer-mcp\tests\fixtures\apps\orders-boot2\target\orders-boot2-1.0.0.jar started by dev in C:\AI_Workspaces\Anti_Workspace\jpa-sql-analyzer-mcp\tests\fixtures\apps\orders-boot2)
+2026-12-08 23:16:20.309  INFO 28300 --- [           main] com.acme.orders.OrdersBoot2Application   : The following 1 profile is active: "statistics"
+2026-12-08 23:16:20.930  INFO 28300 --- [           main] .s.d.r.c.RepositoryConfigurationDelegate : Bootstrapping Spring Data JPA repositories in DEFAULT mode.
+2026-12-08 23:16:21.000  INFO 28300 --- [           main] .s.d.r.c.RepositoryConfigurationDelegate : Finished Spring Data repository scanning in 59 ms. Found 5 JPA repository interfaces.
+2026-12-08 23:16:21.610  INFO 28300 --- [           main] o.f.c.internal.license.VersionPrinter    : Flyway Community Edition 8.5.13 by Redgate
+2026-12-08 23:16:21.611  INFO 28300 --- [           main] o.f.c.internal.license.VersionPrinter    : See what's new here: https://flywaydb.org/documentation/learnmore/releaseNotes#8.5.13
+2026-12-08 23:16:21.611  INFO 28300 --- [           main] o.f.c.internal.license.VersionPrinter    : 
+2026-12-08 23:16:21.629  INFO 28300 --- [           main] com.zaxxer.hikari.HikariDataSource       : HikariPool-1 - Starting...
+2026-12-08 23:16:21.992  INFO 28300 --- [           main] com.zaxxer.hikari.HikariDataSource       : HikariPool-1 - Start completed.
+2026-12-08 23:16:22.009  INFO 28300 --- [           main] o.f.c.i.database.base.BaseDatabaseType   : Database: jdbc:h2:mem:orders (H2 2.1)
+2026-12-08 23:16:22.058  WARN 28300 --- [           main] o.f.c.internal.database.base.Database    : Flyway upgrade recommended: H2 2.1.214 is newer than this version of Flyway and support has not been tested. The latest supported version of H2 is 2.1.210.
+2026-12-08 23:16:22.091  INFO 28300 --- [           main] o.f.core.internal.command.DbValidate     : Successfully validated 2 migrations (execution time 00:00.019s)
+2026-12-08 23:16:22.103  INFO 28300 --- [           main] o.f.c.i.s.JdbcTableSchemaHistory         : Creating Schema History table "public"."flyway_schema_history" ...
+2026-12-08 23:16:22.146  INFO 28300 --- [           main] o.f.core.internal.command.DbMigrate      : Current version of schema "public": << Empty Schema >>
+2026-12-08 23:16:22.164  INFO 28300 --- [           main] o.f.core.internal.command.DbMigrate      : Migrating schema "public" to version "1 - init"
+2026-12-08 23:16:22.209  INFO 28300 --- [           main] o.f.core.internal.command.DbMigrate      : Migrating schema "public" to version "2 - indexes"
+2026-12-08 23:16:22.218  INFO 28300 --- [           main] o.f.core.internal.command.DbMigrate      : Successfully applied 2 migrations to schema "public", now at version v2 (execution time 00:00.075s)
+2026-12-08 23:16:22.381  INFO 28300 --- [           main] o.hibernate.jpa.internal.util.LogHelper  : HHH000204: Processing PersistenceUnitInfo [name: default]
+2026-12-08 23:16:22.464  INFO 28300 --- [           main] org.hibernate.Version                    : HHH000412: Hibernate ORM core version 5.6.15.Final
+2026-12-08 23:16:22.660  INFO 28300 --- [           main] o.hibernate.annotations.common.Version   : HCANN000001: Hibernate Commons Annotations {5.1.2.Final}
+2026-12-08 23:16:22.833  INFO 28300 --- [           main] org.hibernate.dialect.Dialect            : HHH000400: Using dialect: org.hibernate.dialect.H2Dialect
+2026-12-08 23:16:23.632  INFO 28300 --- [           main] o.h.e.t.j.p.i.JtaPlatformInitiator       : HHH000490: Using JtaPlatform implementation: [org.hibernate.engine.transaction.jta.platform.internal.NoJtaPlatform]
+2026-12-08 23:16:23.644  INFO 28300 --- [           main] j.LocalContainerEntityManagerFactoryBean : Initialized JPA EntityManagerFactory for persistence unit 'default'
+2026-12-08 23:16:23.828 DEBUG 28300 --- [           main] o.h.stat.internal.StatisticsInitiator    : Statistics initialized [enabled=true]
+2026-12-08 23:16:23.835  INFO 28300 --- [           main] i.StatisticalLoggingSessionEventListener : Session Metrics {
+    0 nanoseconds spent acquiring 0 JDBC connections;
+    0 nanoseconds spent releasing 0 JDBC connections;
+    0 nanoseconds spent preparing 0 JDBC statements;
+    0 nanoseconds spent executing 0 JDBC statements;
+    0 nanoseconds spent executing 0 JDBC batches;
+    0 nanoseconds spent performing 0 L2C puts;
+    0 nanoseconds spent performing 0 L2C hits;
+    0 nanoseconds spent performing 0 L2C misses;
+    0 nanoseconds spent executing 0 flushes (flushing a total of 0 entities and 0 collections);
+    0 nanoseconds spent executing 0 partial-flushes (flushing a total of 0 entities and 0 collections)
+}
+2026-12-08 23:16:23.836  INFO 28300 --- [           main] i.StatisticalLoggingSessionEventListener : Session Metrics {
+    0 nanoseconds spent acquiring 0 JDBC connections;
+    0 nanoseconds spent releasing 0 JDBC connections;
+    0 nanoseconds spent preparing 0 JDBC statements;
+    0 nanoseconds spent executing 0 JDBC statements;
+    0 nanoseconds spent executing 0 JDBC batches;
+    0 nanoseconds spent performing 0 L2C puts;
+    0 nanoseconds spent performing 0 L2C hits;
+    0 nanoseconds spent performing 0 L2C misses;
+    0 nanoseconds spent executing 0 flushes (flushing a total of 0 entities and 0 collections);
+    0 nanoseconds spent executing 0 partial-flushes (flushing a total of 0 entities and 0 collections)
+}
+2026-12-08 23:16:23.951  INFO 28300 --- [           main] i.StatisticalLoggingSessionEventListener : Session Metrics {
+    0 nanoseconds spent acquiring 0 JDBC connections;
+    0 nanoseconds spent releasing 0 JDBC connections;
+    0 nanoseconds spent preparing 0 JDBC statements;
+    0 nanoseconds spent executing 0 JDBC statements;
+    0 nanoseconds spent executing 0 JDBC batches;
+    0 nanoseconds spent performing 0 L2C puts;
+    0 nanoseconds spent performing 0 L2C hits;
+    0 nanoseconds spent performing 0 L2C misses;
+    0 nanoseconds spent executing 0 flushes (flushing a total of 0 entities and 0 collections);
+    0 nanoseconds spent executing 0 partial-flushes (flushing a total of 0 entities and 0 collections)
+}
+2026-12-08 23:16:24.024  INFO 28300 --- [           main] i.StatisticalLoggingSessionEventListener : Session Metrics {
+    0 nanoseconds spent acquiring 0 JDBC connections;
+    0 nanoseconds spent releasing 0 JDBC connections;
+    0 nanoseconds spent preparing 0 JDBC statements;
+    0 nanoseconds spent executing 0 JDBC statements;
+    0 nanoseconds spent executing 0 JDBC batches;
+    0 nanoseconds spent performing 0 L2C puts;
+    0 nanoseconds spent performing 0 L2C hits;
+    0 nanoseconds spent performing 0 L2C misses;
+    0 nanoseconds spent executing 0 flushes (flushing a total of 0 entities and 0 collections);
+    0 nanoseconds spent executing 0 partial-flushes (flushing a total of 0 entities and 0 collections)
+}
+2026-12-08 23:16:24.026  INFO 28300 --- [           main] i.StatisticalLoggingSessionEventListener : Session Metrics {
+    0 nanoseconds spent acquiring 0 JDBC connections;
+    0 nanoseconds spent releasing 0 JDBC connections;
+    0 nanoseconds spent preparing 0 JDBC statements;
+    0 nanoseconds spent executing 0 JDBC statements;
+    0 nanoseconds spent executing 0 JDBC batches;
+    0 nanoseconds spent performing 0 L2C puts;
+    0 nanoseconds spent performing 0 L2C hits;
+    0 nanoseconds spent performing 0 L2C misses;
+    0 nanoseconds spent executing 0 flushes (flushing a total of 0 entities and 0 collections);
+    0 nanoseconds spent executing 0 partial-flushes (flushing a total of 0 entities and 0 collections)
+}
+2026-12-08 23:16:24.096  INFO 28300 --- [           main] i.StatisticalLoggingSessionEventListener : Session Metrics {
+    0 nanoseconds spent acquiring 0 JDBC connections;
+    0 nanoseconds spent releasing 0 JDBC connections;
+    0 nanoseconds spent preparing 0 JDBC statements;
+    0 nanoseconds spent executing 0 JDBC statements;
+    0 nanoseconds spent executing 0 JDBC batches;
+    0 nanoseconds spent performing 0 L2C puts;
+    0 nanoseconds spent performing 0 L2C hits;
+    0 nanoseconds spent performing 0 L2C misses;
+    0 nanoseconds spent executing 0 flushes (flushing a total of 0 entities and 0 collections);
+    0 nanoseconds spent executing 0 partial-flushes (flushing a total of 0 entities and 0 collections)
+}
+2026-12-08 23:16:24.100  INFO 28300 --- [           main] i.StatisticalLoggingSessionEventListener : Session Metrics {
+    0 nanoseconds spent acquiring 0 JDBC connections;
+    0 nanoseconds spent releasing 0 JDBC connections;
+    0 nanoseconds spent preparing 0 JDBC statements;
+    0 nanoseconds spent executing 0 JDBC statements;
+    0 nanoseconds spent executing 0 JDBC batches;
+    0 nanoseconds spent performing 0 L2C puts;
+    0 nanoseconds spent performing 0 L2C hits;
+    0 nanoseconds spent performing 0 L2C misses;
+    0 nanoseconds spent executing 0 flushes (flushing a total of 0 entities and 0 collections);
+    0 nanoseconds spent executing 0 partial-flushes (flushing a total of 0 entities and 0 collections)
+}
+2026-12-08 23:16:24.164  INFO 28300 --- [           main] i.StatisticalLoggingSessionEventListener : Session Metrics {
+    0 nanoseconds spent acquiring 0 JDBC connections;
+    0 nanoseconds spent releasing 0 JDBC connections;
+    0 nanoseconds spent preparing 0 JDBC statements;
+    0 nanoseconds spent executing 0 JDBC statements;
+    0 nanoseconds spent executing 0 JDBC batches;
+    0 nanoseconds spent performing 0 L2C puts;
+    0 nanoseconds spent performing 0 L2C hits;
+    0 nanoseconds spent performing 0 L2C misses;
+    0 nanoseconds spent executing 0 flushes (flushing a total of 0 entities and 0 collections);
+    0 nanoseconds spent executing 0 partial-flushes (flushing a total of 0 entities and 0 collections)
+}
+2026-12-08 23:16:24.165  INFO 28300 --- [           main] i.StatisticalLoggingSessionEventListener : Session Metrics {
+    0 nanoseconds spent acquiring 0 JDBC connections;
+    0 nanoseconds spent releasing 0 JDBC connections;
+    0 nanoseconds spent preparing 0 JDBC statements;
+    0 nanoseconds spent executing 0 JDBC statements;
+    0 nanoseconds spent executing 0 JDBC batches;
+    0 nanoseconds spent performing 0 L2C puts;
+    0 nanoseconds spent performing 0 L2C hits;
+    0 nanoseconds spent performing 0 L2C misses;
+    0 nanoseconds spent executing 0 flushes (flushing a total of 0 entities and 0 collections);
+    0 nanoseconds spent executing 0 partial-flushes (flushing a total of 0 entities and 0 collections)
+}
+2026-12-08 23:16:24.178  INFO 28300 --- [           main] i.StatisticalLoggingSessionEventListener : Session Metrics {
+    0 nanoseconds spent acquiring 0 JDBC connections;
+    0 nanoseconds spent releasing 0 JDBC connections;
+    0 nanoseconds spent preparing 0 JDBC statements;
+    0 nanoseconds spent executing 0 JDBC statements;
+    0 nanoseconds spent executing 0 JDBC batches;
+    0 nanoseconds spent performing 0 L2C puts;
+    0 nanoseconds spent performing 0 L2C hits;
+    0 nanoseconds spent performing 0 L2C misses;
+    0 nanoseconds spent executing 0 flushes (flushing a total of 0 entities and 0 collections);
+    0 nanoseconds spent executing 0 partial-flushes (flushing a total of 0 entities and 0 collections)
+}
+2026-12-08 23:16:24.179  INFO 28300 --- [           main] i.StatisticalLoggingSessionEventListener : Session Metrics {
+    0 nanoseconds spent acquiring 0 JDBC connections;
+    0 nanoseconds spent releasing 0 JDBC connections;
+    0 nanoseconds spent preparing 0 JDBC statements;
+    0 nanoseconds spent executing 0 JDBC statements;
+    0 nanoseconds spent executing 0 JDBC batches;
+    0 nanoseconds spent performing 0 L2C puts;
+    0 nanoseconds spent performing 0 L2C hits;
+    0 nanoseconds spent performing 0 L2C misses;
+    0 nanoseconds spent executing 0 flushes (flushing a total of 0 entities and 0 collections);
+    0 nanoseconds spent executing 0 partial-flushes (flushing a total of 0 entities and 0 collections)
+}
+2026-12-08 23:16:24.181  INFO 28300 --- [           main] i.StatisticalLoggingSessionEventListener : Session Metrics {
+    0 nanoseconds spent acquiring 0 JDBC connections;
+    0 nanoseconds spent releasing 0 JDBC connections;
+    0 nanoseconds spent preparing 0 JDBC statements;
+    0 nanoseconds spent executing 0 JDBC statements;
+    0 nanoseconds spent executing 0 JDBC batches;
+    0 nanoseconds spent performing 0 L2C puts;
+    0 nanoseconds spent performing 0 L2C hits;
+    0 nanoseconds spent performing 0 L2C misses;
+    0 nanoseconds spent executing 0 flushes (flushing a total of 0 entities and 0 collections);
+    0 nanoseconds spent executing 0 partial-flushes (flushing a total of 0 entities and 0 collections)
+}
+2026-12-08 23:16:24.181  INFO 28300 --- [           main] i.StatisticalLoggingSessionEventListener : Session Metrics {
+    0 nanoseconds spent acquiring 0 JDBC connections;
+    0 nanoseconds spent releasing 0 JDBC connections;
+    0 nanoseconds spent preparing 0 JDBC statements;
+    0 nanoseconds spent executing 0 JDBC statements;
+    0 nanoseconds spent executing 0 JDBC batches;
+    0 nanoseconds spent performing 0 L2C puts;
+    0 nanoseconds spent performing 0 L2C hits;
+    0 nanoseconds spent performing 0 L2C misses;
+    0 nanoseconds spent executing 0 flushes (flushing a total of 0 entities and 0 collections);
+    0 nanoseconds spent executing 0 partial-flushes (flushing a total of 0 entities and 0 collections)
+}
+2026-12-08 23:16:24.205  INFO 28300 --- [           main] i.StatisticalLoggingSessionEventListener : Session Metrics {
+    0 nanoseconds spent acquiring 0 JDBC connections;
+    0 nanoseconds spent releasing 0 JDBC connections;
+    0 nanoseconds spent preparing 0 JDBC statements;
+    0 nanoseconds spent executing 0 JDBC statements;
+    0 nanoseconds spent executing 0 JDBC batches;
+    0 nanoseconds spent performing 0 L2C puts;
+    0 nanoseconds spent performing 0 L2C hits;
+    0 nanoseconds spent performing 0 L2C misses;
+    0 nanoseconds spent executing 0 flushes (flushing a total of 0 entities and 0 collections);
+    0 nanoseconds spent executing 0 partial-flushes (flushing a total of 0 entities and 0 collections)
+}
+2026-12-08 23:16:24.341  INFO 28300 --- [           main] i.StatisticalLoggingSessionEventListener : Session Metrics {
+    0 nanoseconds spent acquiring 0 JDBC connections;
+    0 nanoseconds spent releasing 0 JDBC connections;
+    0 nanoseconds spent preparing 0 JDBC statements;
+    0 nanoseconds spent executing 0 JDBC statements;
+    0 nanoseconds spent executing 0 JDBC batches;
+    0 nanoseconds spent performing 0 L2C puts;
+    0 nanoseconds spent performing 0 L2C hits;
+    0 nanoseconds spent performing 0 L2C misses;
+    0 nanoseconds spent executing 0 flushes (flushing a total of 0 entities and 0 collections);
+    0 nanoseconds spent executing 0 partial-flushes (flushing a total of 0 entities and 0 collections)
+}
+2026-12-08 23:16:24.346  INFO 28300 --- [           main] i.StatisticalLoggingSessionEventListener : Session Metrics {
+    0 nanoseconds spent acquiring 0 JDBC connections;
+    0 nanoseconds spent releasing 0 JDBC connections;
+    0 nanoseconds spent preparing 0 JDBC statements;
+    0 nanoseconds spent executing 0 JDBC statements;
+    0 nanoseconds spent executing 0 JDBC batches;
+    0 nanoseconds spent performing 0 L2C puts;
+    0 nanoseconds spent performing 0 L2C hits;
+    0 nanoseconds spent performing 0 L2C misses;
+    0 nanoseconds spent executing 0 flushes (flushing a total of 0 entities and 0 collections);
+    0 nanoseconds spent executing 0 partial-flushes (flushing a total of 0 entities and 0 collections)
+}
+2026-12-08 23:16:24.356  INFO 28300 --- [           main] i.StatisticalLoggingSessionEventListener : Session Metrics {
+    0 nanoseconds spent acquiring 0 JDBC connections;
+    0 nanoseconds spent releasing 0 JDBC connections;
+    0 nanoseconds spent preparing 0 JDBC statements;
+    0 nanoseconds spent executing 0 JDBC statements;
+    0 nanoseconds spent executing 0 JDBC batches;
+    0 nanoseconds spent performing 0 L2C puts;
+    0 nanoseconds spent performing 0 L2C hits;
+    0 nanoseconds spent performing 0 L2C misses;
+    0 nanoseconds spent executing 0 flushes (flushing a total of 0 entities and 0 collections);
+    0 nanoseconds spent executing 0 partial-flushes (flushing a total of 0 entities and 0 collections)
+}
+2026-12-08 23:16:24.361  INFO 28300 --- [           main] i.StatisticalLoggingSessionEventListener : Session Metrics {
+    0 nanoseconds spent acquiring 0 JDBC connections;
+    0 nanoseconds spent releasing 0 JDBC connections;
+    0 nanoseconds spent preparing 0 JDBC statements;
+    0 nanoseconds spent executing 0 JDBC statements;
+    0 nanoseconds spent executing 0 JDBC batches;
+    0 nanoseconds spent performing 0 L2C puts;
+    0 nanoseconds spent performing 0 L2C hits;
+    0 nanoseconds spent performing 0 L2C misses;
+    0 nanoseconds spent executing 0 flushes (flushing a total of 0 entities and 0 collections);
+    0 nanoseconds spent executing 0 partial-flushes (flushing a total of 0 entities and 0 collections)
+}
+2026-12-08 23:16:24.381  INFO 28300 --- [           main] i.StatisticalLoggingSessionEventListener : Session Metrics {
+    0 nanoseconds spent acquiring 0 JDBC connections;
+    0 nanoseconds spent releasing 0 JDBC connections;
+    0 nanoseconds spent preparing 0 JDBC statements;
+    0 nanoseconds spent executing 0 JDBC statements;
+    0 nanoseconds spent executing 0 JDBC batches;
+    0 nanoseconds spent performing 0 L2C puts;
+    0 nanoseconds spent performing 0 L2C hits;
+    0 nanoseconds spent performing 0 L2C misses;
+    0 nanoseconds spent executing 0 flushes (flushing a total of 0 entities and 0 collections);
+    0 nanoseconds spent executing 0 partial-flushes (flushing a total of 0 entities and 0 collections)
+}
+2026-12-08 23:16:24.387  INFO 28300 --- [           main] i.StatisticalLoggingSessionEventListener : Session Metrics {
+    0 nanoseconds spent acquiring 0 JDBC connections;
+    0 nanoseconds spent releasing 0 JDBC connections;
+    0 nanoseconds spent preparing 0 JDBC statements;
+    0 nanoseconds spent executing 0 JDBC statements;
+    0 nanoseconds spent executing 0 JDBC batches;
+    0 nanoseconds spent performing 0 L2C puts;
+    0 nanoseconds spent performing 0 L2C hits;
+    0 nanoseconds spent performing 0 L2C misses;
+    0 nanoseconds spent executing 0 flushes (flushing a total of 0 entities and 0 collections);
+    0 nanoseconds spent executing 0 partial-flushes (flushing a total of 0 entities and 0 collections)
+}
+2026-12-08 23:16:24.405  INFO 28300 --- [           main] i.StatisticalLoggingSessionEventListener : Session Metrics {
+    0 nanoseconds spent acquiring 0 JDBC connections;
+    0 nanoseconds spent releasing 0 JDBC connections;
+    0 nanoseconds spent preparing 0 JDBC statements;
+    0 nanoseconds spent executing 0 JDBC statements;
+    0 nanoseconds spent executing 0 JDBC batches;
+    0 nanoseconds spent performing 0 L2C puts;
+    0 nanoseconds spent performing 0 L2C hits;
+    0 nanoseconds spent performing 0 L2C misses;
+    0 nanoseconds spent executing 0 flushes (flushing a total of 0 entities and 0 collections);
+    0 nanoseconds spent executing 0 partial-flushes (flushing a total of 0 entities and 0 collections)
+}
+2026-12-08 23:16:24.414  INFO 28300 --- [           main] i.StatisticalLoggingSessionEventListener : Session Metrics {
+    0 nanoseconds spent acquiring 0 JDBC connections;
+    0 nanoseconds spent releasing 0 JDBC connections;
+    0 nanoseconds spent preparing 0 JDBC statements;
+    0 nanoseconds spent executing 0 JDBC statements;
+    0 nanoseconds spent executing 0 JDBC batches;
+    0 nanoseconds spent performing 0 L2C puts;
+    0 nanoseconds spent performing 0 L2C hits;
+    0 nanoseconds spent performing 0 L2C misses;
+    0 nanoseconds spent executing 0 flushes (flushing a total of 0 entities and 0 collections);
+    0 nanoseconds spent executing 0 partial-flushes (flushing a total of 0 entities and 0 collections)
+}
+2026-12-08 23:16:24.604  INFO 28300 --- [           main] com.acme.orders.OrdersBoot2Application   : Started OrdersBoot2Application in 4.877 seconds (JVM running for 5.395)
+2026-12-08 23:16:24.663 DEBUG 28300 --- [           main] org.hibernate.SQL                        : call next value for product_seq
+2026-12-08 23:16:24.687 DEBUG 28300 --- [           main] org.hibernate.SQL                        : call next value for product_seq
+2026-12-08 23:16:24.692 DEBUG 28300 --- [           main] org.hibernate.SQL                        : call next value for customer_seq
+2026-12-08 23:16:24.703 DEBUG 28300 --- [           main] org.hibernate.SQL                        : call next value for customer_profile_seq
+2026-12-08 23:16:24.704 DEBUG 28300 --- [           main] org.hibernate.SQL                        : call next value for customer_seq
+2026-12-08 23:16:24.705 DEBUG 28300 --- [           main] org.hibernate.SQL                        : call next value for customer_profile_seq
+2026-12-08 23:16:24.711 DEBUG 28300 --- [           main] org.hibernate.SQL                        : call next value for orders_seq
+2026-12-08 23:16:24.713 DEBUG 28300 --- [           main] org.hibernate.SQL                        : call next value for order_item_seq
+2026-12-08 23:16:24.715 DEBUG 28300 --- [           main] org.hibernate.SQL                        : call next value for order_tag_seq
+2026-12-08 23:16:24.717 DEBUG 28300 --- [           main] org.hibernate.SQL                        : call next value for orders_seq
+2026-12-08 23:16:24.717 DEBUG 28300 --- [           main] org.hibernate.SQL                        : call next value for order_item_seq
+2026-12-08 23:16:24.718 DEBUG 28300 --- [           main] org.hibernate.SQL                        : call next value for order_tag_seq
+2026-12-08 23:16:24.748 DEBUG 28300 --- [           main] org.hibernate.SQL                        : insert into product (name, price, sku, id) values (?, ?, ?, ?)
+2026-12-08 23:16:24.752 DEBUG 28300 --- [           main] org.hibernate.SQL                        : insert into product (name, price, sku, id) values (?, ?, ?, ?)
+2026-12-08 23:16:24.753 DEBUG 28300 --- [           main] org.hibernate.SQL                        : insert into product (name, price, sku, id) values (?, ?, ?, ?)
+2026-12-08 23:16:24.753 DEBUG 28300 --- [           main] org.hibernate.SQL                        : insert into product (name, price, sku, id) values (?, ?, ?, ?)
+2026-12-08 23:16:24.754 DEBUG 28300 --- [           main] org.hibernate.SQL                        : insert into product (name, price, sku, id) values (?, ?, ?, ?)
+2026-12-08 23:16:24.754 DEBUG 28300 --- [           main] org.hibernate.SQL                        : insert into product (name, price, sku, id) values (?, ?, ?, ?)
+2026-12-08 23:16:24.755 DEBUG 28300 --- [           main] org.hibernate.SQL                        : insert into product (name, price, sku, id) values (?, ?, ?, ?)
+2026-12-08 23:16:24.755 DEBUG 28300 --- [           main] org.hibernate.SQL                        : insert into product (name, price, sku, id) values (?, ?, ?, ?)
+2026-12-08 23:16:24.755 DEBUG 28300 --- [           main] org.hibernate.SQL                        : insert into product (name, price, sku, id) values (?, ?, ?, ?)
+2026-12-08 23:16:24.755 DEBUG 28300 --- [           main] org.hibernate.SQL                        : insert into product (name, price, sku, id) values (?, ?, ?, ?)
+2026-12-08 23:16:24.755 DEBUG 28300 --- [           main] org.hibernate.SQL                        : insert into customer (email, name, id) values (?, ?, ?)
+2026-12-08 23:16:24.756 DEBUG 28300 --- [           main] org.hibernate.SQL                        : insert into customer_profile (customer_id, loyalty_tier, id) values (?, ?, ?)
+2026-12-08 23:16:24.756 DEBUG 28300 --- [           main] org.hibernate.SQL                        : insert into customer (email, name, id) values (?, ?, ?)
+2026-12-08 23:16:24.757 DEBUG 28300 --- [           main] org.hibernate.SQL                        : insert into customer_profile (customer_id, loyalty_tier, id) values (?, ?, ?)
+2026-12-08 23:16:24.757 DEBUG 28300 --- [           main] org.hibernate.SQL                        : insert into customer (email, name, id) values (?, ?, ?)
+2026-12-08 23:16:24.757 DEBUG 28300 --- [           main] org.hibernate.SQL                        : insert into customer_profile (customer_id, loyalty_tier, id) values (?, ?, ?)
+2026-12-08 23:16:24.758 DEBUG 28300 --- [           main] org.hibernate.SQL                        : insert into customer (email, name, id) values (?, ?, ?)
+2026-12-08 23:16:24.758 DEBUG 28300 --- [           main] org.hibernate.SQL                        : insert into customer_profile (customer_id, loyalty_tier, id) values (?, ?, ?)
+2026-12-08 23:16:24.758 DEBUG 28300 --- [           main] org.hibernate.SQL                        : insert into customer (email, name, id) values (?, ?, ?)
+2026-12-08 23:16:24.759 DEBUG 28300 --- [           main] org.hibernate.SQL                        : insert into customer_profile (customer_id, loyalty_tier, id) values (?, ?, ?)
+2026-12-08 23:16:24.759 DEBUG 28300 --- [           main] org.hibernate.SQL                        : insert into customer (email, name, id) values (?, ?, ?)
+2026-12-08 23:16:24.759 DEBUG 28300 --- [           main] org.hibernate.SQL                        : insert into customer_profile (customer_id, loyalty_tier, id) values (?, ?, ?)
+2026-12-08 23:16:24.760 DEBUG 28300 --- [           main] org.hibernate.SQL                        : insert into customer (email, name, id) values (?, ?, ?)
+2026-12-08 23:16:24.760 DEBUG 28300 --- [           main] org.hibernate.SQL                        : insert into customer_profile (customer_id, loyalty_tier, id) values (?, ?, ?)
+2026-12-08 23:16:24.760 DEBUG 28300 --- [           main] org.hibernate.SQL                        : insert into customer (email, name, id) values (?, ?, ?)
+2026-12-08 23:16:24.761 DEBUG 28300 --- [           main] org.hibernate.SQL                        : insert into customer_profile (customer_id, loyalty_tier, id) values (?, ?, ?)
+2026-12-08 23:16:24.761 DEBUG 28300 --- [           main] org.hibernate.SQL                        : insert into customer (email, name, id) values (?, ?, ?)
+2026-12-08 23:16:24.761 DEBUG 28300 --- [           main] org.hibernate.SQL                        : insert into customer_profile (customer_id, loyalty_tier, id) values (?, ?, ?)
+2026-12-08 23:16:24.763 DEBUG 28300 --- [           main] org.hibernate.SQL                        : insert into customer (email, name, id) values (?, ?, ?)
+2026-12-08 23:16:24.764 DEBUG 28300 --- [           main] org.hibernate.SQL                        : insert into customer_profile (customer_id, loyalty_tier, id) values (?, ?, ?)
+2026-12-08 23:16:24.765 DEBUG 28300 --- [           main] org.hibernate.SQL                        : insert into orders (created_at, customer_id, order_number, status, id) values (?, ?, ?, ?, ?)
+2026-12-08 23:16:24.770 DEBUG 28300 --- [           main] org.hibernate.SQL                        : insert into order_item (order_id, product_id, quantity, unit_price, id) values (?, ?, ?, ?, ?)
+2026-12-08 23:16:24.771 DEBUG 28300 --- [           main] org.hibernate.SQL                        : insert into order_tag (order_id, tag_name, id) values (?, ?, ?)
+2026-12-08 23:16:24.771 DEBUG 28300 --- [           main] org.hibernate.SQL                        : insert into orders (created_at, customer_id, order_number, status, id) values (?, ?, ?, ?, ?)
+2026-12-08 23:16:24.773 DEBUG 28300 --- [           main] org.hibernate.SQL                        : insert into order_item (order_id, product_id, quantity, unit_price, id) values (?, ?, ?, ?, ?)
+2026-12-08 23:16:24.773 DEBUG 28300 --- [           main] org.hibernate.SQL                        : insert into order_tag (order_id, tag_name, id) values (?, ?, ?)
+2026-12-08 23:16:24.774 DEBUG 28300 --- [           main] org.hibernate.SQL                        : insert into orders (created_at, customer_id, order_number, status, id) values (?, ?, ?, ?, ?)
+2026-12-08 23:16:24.774 DEBUG 28300 --- [           main] org.hibernate.SQL                        : insert into order_item (order_id, product_id, quantity, unit_price, id) values (?, ?, ?, ?, ?)
+2026-12-08 23:16:24.774 DEBUG 28300 --- [           main] org.hibernate.SQL                        : insert into order_tag (order_id, tag_name, id) values (?, ?, ?)
+2026-12-08 23:16:24.774 DEBUG 28300 --- [           main] org.hibernate.SQL                        : insert into orders (created_at, customer_id, order_number, status, id) values (?, ?, ?, ?, ?)
+2026-12-08 23:16:24.776 DEBUG 28300 --- [           main] org.hibernate.SQL                        : insert into order_item (order_id, product_id, quantity, unit_price, id) values (?, ?, ?, ?, ?)
+2026-12-08 23:16:24.776 DEBUG 28300 --- [           main] org.hibernate.SQL                        : insert into order_tag (order_id, tag_name, id) values (?, ?, ?)
+2026-12-08 23:16:24.777 DEBUG 28300 --- [           main] org.hibernate.SQL                        : insert into orders (created_at, customer_id, order_number, status, id) values (?, ?, ?, ?, ?)
+2026-12-08 23:16:24.777 DEBUG 28300 --- [           main] org.hibernate.SQL                        : insert into order_item (order_id, product_id, quantity, unit_price, id) values (?, ?, ?, ?, ?)
+2026-12-08 23:16:24.778 DEBUG 28300 --- [           main] org.hibernate.SQL                        : insert into order_tag (order_id, tag_name, id) values (?, ?, ?)
+2026-12-08 23:16:24.778 DEBUG 28300 --- [           main] org.hibernate.SQL                        : insert into orders (created_at, customer_id, order_number, status, id) values (?, ?, ?, ?, ?)
+2026-12-08 23:16:24.778 DEBUG 28300 --- [           main] org.hibernate.SQL                        : insert into order_item (order_id, product_id, quantity, unit_price, id) values (?, ?, ?, ?, ?)
+2026-12-08 23:16:24.779 DEBUG 28300 --- [           main] org.hibernate.SQL                        : insert into order_tag (order_id, tag_name, id) values (?, ?, ?)
+2026-12-08 23:16:24.779 DEBUG 28300 --- [           main] org.hibernate.SQL                        : insert into orders (created_at, customer_id, order_number, status, id) values (?, ?, ?, ?, ?)
+2026-12-08 23:16:24.780 DEBUG 28300 --- [           main] org.hibernate.SQL                        : insert into order_item (order_id, product_id, quantity, unit_price, id) values (?, ?, ?, ?, ?)
+2026-12-08 23:16:24.781 DEBUG 28300 --- [           main] org.hibernate.SQL                        : insert into order_tag (order_id, tag_name, id) values (?, ?, ?)
+2026-12-08 23:16:24.781 DEBUG 28300 --- [           main] org.hibernate.SQL                        : insert into orders (created_at, customer_id, order_number, status, id) values (?, ?, ?, ?, ?)
+2026-12-08 23:16:24.782 DEBUG 28300 --- [           main] org.hibernate.SQL                        : insert into order_item (order_id, product_id, quantity, unit_price, id) values (?, ?, ?, ?, ?)
+2026-12-08 23:16:24.782 DEBUG 28300 --- [           main] org.hibernate.SQL                        : insert into order_tag (order_id, tag_name, id) values (?, ?, ?)
+2026-12-08 23:16:24.782 DEBUG 28300 --- [           main] org.hibernate.SQL                        : insert into orders (created_at, customer_id, order_number, status, id) values (?, ?, ?, ?, ?)
+2026-12-08 23:16:24.783 DEBUG 28300 --- [           main] org.hibernate.SQL                        : insert into order_item (order_id, product_id, quantity, unit_price, id) values (?, ?, ?, ?, ?)
+2026-12-08 23:16:24.783 DEBUG 28300 --- [           main] org.hibernate.SQL                        : insert into order_tag (order_id, tag_name, id) values (?, ?, ?)
+2026-12-08 23:16:24.783 DEBUG 28300 --- [           main] org.hibernate.SQL                        : insert into orders (created_at, customer_id, order_number, status, id) values (?, ?, ?, ?, ?)
+2026-12-08 23:16:24.784 DEBUG 28300 --- [           main] org.hibernate.SQL                        : insert into order_item (order_id, product_id, quantity, unit_price, id) values (?, ?, ?, ?, ?)
+2026-12-08 23:16:24.785 DEBUG 28300 --- [           main] org.hibernate.SQL                        : insert into order_tag (order_id, tag_name, id) values (?, ?, ?)
+2026-12-08 23:16:24.785 DEBUG 28300 --- [           main] org.hibernate.SQL                        : insert into orders (created_at, customer_id, order_number, status, id) values (?, ?, ?, ?, ?)
+2026-12-08 23:16:24.786 DEBUG 28300 --- [           main] org.hibernate.SQL                        : insert into orders (created_at, customer_id, order_number, status, id) values (?, ?, ?, ?, ?)
+2026-12-08 23:16:24.787 DEBUG 28300 --- [           main] org.hibernate.SQL                        : insert into orders (created_at, customer_id, order_number, status, id) values (?, ?, ?, ?, ?)
+2026-12-08 23:16:24.787 DEBUG 28300 --- [           main] org.hibernate.SQL                        : insert into orders (created_at, customer_id, order_number, status, id) values (?, ?, ?, ?, ?)
+2026-12-08 23:16:24.788 DEBUG 28300 --- [           main] org.hibernate.SQL                        : insert into orders (created_at, customer_id, order_number, status, id) values (?, ?, ?, ?, ?)
+2026-12-08 23:16:24.788 DEBUG 28300 --- [           main] org.hibernate.SQL                        : insert into orders (created_at, customer_id, order_number, status, id) values (?, ?, ?, ?, ?)
+2026-12-08 23:16:24.789 DEBUG 28300 --- [           main] org.hibernate.SQL                        : insert into orders (created_at, customer_id, order_number, status, id) values (?, ?, ?, ?, ?)
+2026-12-08 23:16:24.790 DEBUG 28300 --- [           main] org.hibernate.SQL                        : insert into orders (created_at, customer_id, order_number, status, id) values (?, ?, ?, ?, ?)
+2026-12-08 23:16:24.790 DEBUG 28300 --- [           main] org.hibernate.SQL                        : insert into orders (created_at, customer_id, order_number, status, id) values (?, ?, ?, ?, ?)
+2026-12-08 23:16:24.791 DEBUG 28300 --- [           main] org.hibernate.SQL                        : insert into order_item (order_id, product_id, quantity, unit_price, id) values (?, ?, ?, ?, ?)
+2026-12-08 23:16:24.792 DEBUG 28300 --- [           main] org.hibernate.SQL                        : insert into orders (created_at, customer_id, order_number, status, id) values (?, ?, ?, ?, ?)
+2026-12-08 23:16:24.792 DEBUG 28300 --- [           main] org.hibernate.SQL                        : insert into order_item (order_id, product_id, quantity, unit_price, id) values (?, ?, ?, ?, ?)
+2026-12-08 23:16:24.792 DEBUG 28300 --- [           main] org.hibernate.SQL                        : insert into orders (created_at, customer_id, order_number, status, id) values (?, ?, ?, ?, ?)
+2026-12-08 23:16:24.792 DEBUG 28300 --- [           main] org.hibernate.SQL                        : insert into order_item (order_id, product_id, quantity, unit_price, id) values (?, ?, ?, ?, ?)
+2026-12-08 23:16:24.792 DEBUG 28300 --- [           main] org.hibernate.SQL                        : insert into orders (created_at, customer_id, order_number, status, id) values (?, ?, ?, ?, ?)
+2026-12-08 23:16:24.793 DEBUG 28300 --- [           main] org.hibernate.SQL                        : insert into order_item (order_id, product_id, quantity, unit_price, id) values (?, ?, ?, ?, ?)
+2026-12-08 23:16:24.793 DEBUG 28300 --- [           main] org.hibernate.SQL                        : insert into orders (created_at, customer_id, order_number, status, id) values (?, ?, ?, ?, ?)
+2026-12-08 23:16:24.793 DEBUG 28300 --- [           main] org.hibernate.SQL                        : insert into order_item (order_id, product_id, quantity, unit_price, id) values (?, ?, ?, ?, ?)
+2026-12-08 23:16:24.794 DEBUG 28300 --- [           main] org.hibernate.SQL                        : insert into orders (created_at, customer_id, order_number, status, id) values (?, ?, ?, ?, ?)
+2026-12-08 23:16:24.795 DEBUG 28300 --- [           main] org.hibernate.SQL                        : insert into order_item (order_id, product_id, quantity, unit_price, id) values (?, ?, ?, ?, ?)
+2026-12-08 23:16:24.795 DEBUG 28300 --- [           main] org.hibernate.SQL                        : insert into orders (created_at, customer_id, order_number, status, id) values (?, ?, ?, ?, ?)
+2026-12-08 23:16:24.796 DEBUG 28300 --- [           main] org.hibernate.SQL                        : insert into order_item (order_id, product_id, quantity, unit_price, id) values (?, ?, ?, ?, ?)
+2026-12-08 23:16:24.796 DEBUG 28300 --- [           main] org.hibernate.SQL                        : insert into orders (created_at, customer_id, order_number, status, id) values (?, ?, ?, ?, ?)
+2026-12-08 23:16:24.796 DEBUG 28300 --- [           main] org.hibernate.SQL                        : insert into order_item (order_id, product_id, quantity, unit_price, id) values (?, ?, ?, ?, ?)
+2026-12-08 23:16:24.798 DEBUG 28300 --- [           main] org.hibernate.SQL                        : insert into customer_label (customer_id, label) values (?, ?)
+2026-12-08 23:16:24.799 DEBUG 28300 --- [           main] org.hibernate.SQL                        : insert into customer_label (customer_id, label) values (?, ?)
+2026-12-08 23:16:24.800 DEBUG 28300 --- [           main] org.hibernate.SQL                        : insert into customer_label (customer_id, label) values (?, ?)
+2026-12-08 23:16:24.801 DEBUG 28300 --- [           main] org.hibernate.SQL                        : insert into customer_label (customer_id, label) values (?, ?)
+2026-12-08 23:16:24.801 DEBUG 28300 --- [           main] org.hibernate.SQL                        : insert into customer_label (customer_id, label) values (?, ?)
+2026-12-08 23:16:24.801 DEBUG 28300 --- [           main] org.hibernate.SQL                        : insert into customer_label (customer_id, label) values (?, ?)
+2026-12-08 23:16:24.802 DEBUG 28300 --- [           main] org.hibernate.SQL                        : insert into customer_label (customer_id, label) values (?, ?)
+2026-12-08 23:16:24.802 DEBUG 28300 --- [           main] org.hibernate.SQL                        : insert into customer_label (customer_id, label) values (?, ?)
+2026-12-08 23:16:24.802 DEBUG 28300 --- [           main] org.hibernate.SQL                        : insert into customer_label (customer_id, label) values (?, ?)
+2026-12-08 23:16:24.802 DEBUG 28300 --- [           main] org.hibernate.SQL                        : insert into customer_label (customer_id, label) values (?, ?)
+2026-12-08 23:16:24.802 DEBUG 28300 --- [           main] org.hibernate.SQL                        : insert into customer_label (customer_id, label) values (?, ?)
+2026-12-08 23:16:24.802 DEBUG 28300 --- [           main] org.hibernate.SQL                        : insert into customer_label (customer_id, label) values (?, ?)
+2026-12-08 23:16:24.802 DEBUG 28300 --- [           main] org.hibernate.SQL                        : insert into customer_label (customer_id, label) values (?, ?)
+2026-12-08 23:16:24.803 DEBUG 28300 --- [           main] org.hibernate.SQL                        : insert into customer_label (customer_id, label) values (?, ?)
+2026-12-08 23:16:24.803 DEBUG 28300 --- [           main] org.hibernate.SQL                        : insert into customer_label (customer_id, label) values (?, ?)
+2026-12-08 23:16:24.803 DEBUG 28300 --- [           main] org.hibernate.SQL                        : insert into customer_label (customer_id, label) values (?, ?)
+2026-12-08 23:16:24.803 DEBUG 28300 --- [           main] org.hibernate.SQL                        : insert into customer_label (customer_id, label) values (?, ?)
+2026-12-08 23:16:24.804 DEBUG 28300 --- [           main] org.hibernate.SQL                        : insert into customer_label (customer_id, label) values (?, ?)
+2026-12-08 23:16:24.805 DEBUG 28300 --- [           main] org.hibernate.SQL                        : insert into customer_label (customer_id, label) values (?, ?)
+2026-12-08 23:16:24.805 DEBUG 28300 --- [           main] org.hibernate.SQL                        : insert into customer_label (customer_id, label) values (?, ?)
+2026-12-08 23:16:24.830  INFO 28300 --- [           main] i.StatisticalLoggingSessionEventListener : Session Metrics {
+    50700 nanoseconds spent acquiring 1 JDBC connections;
+    0 nanoseconds spent releasing 0 JDBC connections;
+    4191500 nanoseconds spent preparing 116 JDBC statements;
+    22639500 nanoseconds spent executing 116 JDBC statements;
+    0 nanoseconds spent executing 0 JDBC batches;
+    0 nanoseconds spent performing 0 L2C puts;
+    0 nanoseconds spent performing 0 L2C hits;
+    0 nanoseconds spent performing 0 L2C misses;
+    97234900 nanoseconds spent executing 2 flushes (flushing a total of 168 entities and 144 collections);
+    0 nanoseconds spent executing 0 partial-flushes (flushing a total of 0 entities and 0 collections)
+}
+2026-12-08 23:16:24.832  INFO 28300 --- [     req-col-n1] com.acme.orders.ScenarioRunner           : SCENARIO START collection_n_plus_one
+2026-12-08 23:16:24.862 DEBUG 28300 --- [     req-col-n1] org.hibernate.SQL                        : select order0_.id as id1_7_, order0_.created_at as created_2_7_, order0_.customer_id as customer5_7_, order0_.order_number as order_nu3_7_, order0_.status as status4_7_ from orders order0_ where order0_.status=? limit ?
+2026-12-08 23:16:24.878 DEBUG 28300 --- [     req-col-n1] org.hibernate.SQL                        : select customer0_.id as id1_2_0_, customer0_.email as email2_2_0_, customer0_.name as name3_2_0_ from customer customer0_ where customer0_.id=?
+2026-12-08 23:16:24.885 DEBUG 28300 --- [     req-col-n1] org.hibernate.SQL                        : select customerpr0_.id as id1_4_0_, customerpr0_.customer_id as customer3_4_0_, customerpr0_.loyalty_tier as loyalty_2_4_0_ from customer_profile customerpr0_ where customerpr0_.customer_id=?
+2026-12-08 23:16:24.890 DEBUG 28300 --- [     req-col-n1] o.h.stat.internal.StatisticsImpl         : HHH000117: HQL: select generatedAlias0 from Order as generatedAlias0 where generatedAlias0.status=:param0, time: 30ms, rows: 10
+2026-12-08 23:16:24.896 DEBUG 28300 --- [     req-col-n1] org.hibernate.SQL                        : select count(order0_.id) as col_0_0_ from orders order0_ where order0_.status=?
+2026-12-08 23:16:24.898 DEBUG 28300 --- [     req-col-n1] o.h.stat.internal.StatisticsImpl         : HHH000117: HQL: select count(generatedAlias0) from Order as generatedAlias0 where generatedAlias0.status=:param0, time: 1ms, rows: 1
+2026-12-08 23:16:24.903 DEBUG 28300 --- [     req-col-n1] org.hibernate.SQL                        : select items0_.order_id as order_id4_5_0_, items0_.id as id1_5_0_, items0_.id as id1_5_1_, items0_.order_id as order_id4_5_1_, items0_.product_id as product_5_5_1_, items0_.quantity as quantity2_5_1_, items0_.unit_price as unit_pri3_5_1_ from order_item items0_ where items0_.order_id=?
+2026-12-08 23:16:24.914 DEBUG 28300 --- [     req-col-n1] org.hibernate.SQL                        : select items0_.order_id as order_id4_5_0_, items0_.id as id1_5_0_, items0_.id as id1_5_1_, items0_.order_id as order_id4_5_1_, items0_.product_id as product_5_5_1_, items0_.quantity as quantity2_5_1_, items0_.unit_price as unit_pri3_5_1_ from order_item items0_ where items0_.order_id=?
+2026-12-08 23:16:24.916 DEBUG 28300 --- [     req-col-n1] org.hibernate.SQL                        : select items0_.order_id as order_id4_5_0_, items0_.id as id1_5_0_, items0_.id as id1_5_1_, items0_.order_id as order_id4_5_1_, items0_.product_id as product_5_5_1_, items0_.quantity as quantity2_5_1_, items0_.unit_price as unit_pri3_5_1_ from order_item items0_ where items0_.order_id=?
+2026-12-08 23:16:24.917 DEBUG 28300 --- [     req-col-n1] org.hibernate.SQL                        : select items0_.order_id as order_id4_5_0_, items0_.id as id1_5_0_, items0_.id as id1_5_1_, items0_.order_id as order_id4_5_1_, items0_.product_id as product_5_5_1_, items0_.quantity as quantity2_5_1_, items0_.unit_price as unit_pri3_5_1_ from order_item items0_ where items0_.order_id=?
+2026-12-08 23:16:24.918 DEBUG 28300 --- [     req-col-n1] org.hibernate.SQL                        : select items0_.order_id as order_id4_5_0_, items0_.id as id1_5_0_, items0_.id as id1_5_1_, items0_.order_id as order_id4_5_1_, items0_.product_id as product_5_5_1_, items0_.quantity as quantity2_5_1_, items0_.unit_price as unit_pri3_5_1_ from order_item items0_ where items0_.order_id=?
+2026-12-08 23:16:24.919 DEBUG 28300 --- [     req-col-n1] org.hibernate.SQL                        : select items0_.order_id as order_id4_5_0_, items0_.id as id1_5_0_, items0_.id as id1_5_1_, items0_.order_id as order_id4_5_1_, items0_.product_id as product_5_5_1_, items0_.quantity as quantity2_5_1_, items0_.unit_price as unit_pri3_5_1_ from order_item items0_ where items0_.order_id=?
+2026-12-08 23:16:24.919 DEBUG 28300 --- [     req-col-n1] org.hibernate.SQL                        : select items0_.order_id as order_id4_5_0_, items0_.id as id1_5_0_, items0_.id as id1_5_1_, items0_.order_id as order_id4_5_1_, items0_.product_id as product_5_5_1_, items0_.quantity as quantity2_5_1_, items0_.unit_price as unit_pri3_5_1_ from order_item items0_ where items0_.order_id=?
+2026-12-08 23:16:24.920 DEBUG 28300 --- [     req-col-n1] org.hibernate.SQL                        : select items0_.order_id as order_id4_5_0_, items0_.id as id1_5_0_, items0_.id as id1_5_1_, items0_.order_id as order_id4_5_1_, items0_.product_id as product_5_5_1_, items0_.quantity as quantity2_5_1_, items0_.unit_price as unit_pri3_5_1_ from order_item items0_ where items0_.order_id=?
+2026-12-08 23:16:24.921 DEBUG 28300 --- [     req-col-n1] org.hibernate.SQL                        : select items0_.order_id as order_id4_5_0_, items0_.id as id1_5_0_, items0_.id as id1_5_1_, items0_.order_id as order_id4_5_1_, items0_.product_id as product_5_5_1_, items0_.quantity as quantity2_5_1_, items0_.unit_price as unit_pri3_5_1_ from order_item items0_ where items0_.order_id=?
+2026-12-08 23:16:24.922 DEBUG 28300 --- [     req-col-n1] org.hibernate.SQL                        : select items0_.order_id as order_id4_5_0_, items0_.id as id1_5_0_, items0_.id as id1_5_1_, items0_.order_id as order_id4_5_1_, items0_.product_id as product_5_5_1_, items0_.quantity as quantity2_5_1_, items0_.unit_price as unit_pri3_5_1_ from order_item items0_ where items0_.order_id=?
+2026-12-08 23:16:24.923  INFO 28300 --- [     req-col-n1] i.StatisticalLoggingSessionEventListener : Session Metrics {
+    26100 nanoseconds spent acquiring 1 JDBC connections;
+    0 nanoseconds spent releasing 0 JDBC connections;
+    2337900 nanoseconds spent preparing 14 JDBC statements;
+    3657800 nanoseconds spent executing 14 JDBC statements;
+    0 nanoseconds spent executing 0 JDBC batches;
+    0 nanoseconds spent performing 0 L2C puts;
+    0 nanoseconds spent performing 0 L2C hits;
+    0 nanoseconds spent performing 0 L2C misses;
+    0 nanoseconds spent executing 0 flushes (flushing a total of 0 entities and 0 collections);
+    24000 nanoseconds spent executing 2 partial-flushes (flushing a total of 0 entities and 0 collections)
+}
+2026-12-08 23:16:24.927  INFO 28300 --- [     req-col-n1] com.acme.orders.ScenarioRunner           : SCENARIO END collection_n_plus_one
+2026-12-08 23:16:24.930  INFO 28300 --- [   req-toone-n1] com.acme.orders.ScenarioRunner           : SCENARIO START to_one_n_plus_one
+2026-12-08 23:16:24.934 DEBUG 28300 --- [   req-toone-n1] org.hibernate.SQL                        : select order0_.id as id1_7_, order0_.created_at as created_2_7_, order0_.customer_id as customer5_7_, order0_.order_number as order_nu3_7_, order0_.status as status4_7_ from orders order0_ where order0_.status=?
+2026-12-08 23:16:24.936 DEBUG 28300 --- [   req-toone-n1] org.hibernate.SQL                        : select customer0_.id as id1_2_0_, customer0_.email as email2_2_0_, customer0_.name as name3_2_0_ from customer customer0_ where customer0_.id=?
+2026-12-08 23:16:24.936 DEBUG 28300 --- [   req-toone-n1] org.hibernate.SQL                        : select customerpr0_.id as id1_4_0_, customerpr0_.customer_id as customer3_4_0_, customerpr0_.loyalty_tier as loyalty_2_4_0_ from customer_profile customerpr0_ where customerpr0_.customer_id=?
+2026-12-08 23:16:24.937 DEBUG 28300 --- [   req-toone-n1] org.hibernate.SQL                        : select customer0_.id as id1_2_0_, customer0_.email as email2_2_0_, customer0_.name as name3_2_0_ from customer customer0_ where customer0_.id=?
+2026-12-08 23:16:24.937 DEBUG 28300 --- [   req-toone-n1] org.hibernate.SQL                        : select customerpr0_.id as id1_4_0_, customerpr0_.customer_id as customer3_4_0_, customerpr0_.loyalty_tier as loyalty_2_4_0_ from customer_profile customerpr0_ where customerpr0_.customer_id=?
+2026-12-08 23:16:24.938 DEBUG 28300 --- [   req-toone-n1] org.hibernate.SQL                        : select customer0_.id as id1_2_0_, customer0_.email as email2_2_0_, customer0_.name as name3_2_0_ from customer customer0_ where customer0_.id=?
+2026-12-08 23:16:24.938 DEBUG 28300 --- [   req-toone-n1] org.hibernate.SQL                        : select customerpr0_.id as id1_4_0_, customerpr0_.customer_id as customer3_4_0_, customerpr0_.loyalty_tier as loyalty_2_4_0_ from customer_profile customerpr0_ where customerpr0_.customer_id=?
+2026-12-08 23:16:24.939 DEBUG 28300 --- [   req-toone-n1] org.hibernate.SQL                        : select customer0_.id as id1_2_0_, customer0_.email as email2_2_0_, customer0_.name as name3_2_0_ from customer customer0_ where customer0_.id=?
+2026-12-08 23:16:24.940 DEBUG 28300 --- [   req-toone-n1] org.hibernate.SQL                        : select customerpr0_.id as id1_4_0_, customerpr0_.customer_id as customer3_4_0_, customerpr0_.loyalty_tier as loyalty_2_4_0_ from customer_profile customerpr0_ where customerpr0_.customer_id=?
+2026-12-08 23:16:24.940 DEBUG 28300 --- [   req-toone-n1] org.hibernate.SQL                        : select customer0_.id as id1_2_0_, customer0_.email as email2_2_0_, customer0_.name as name3_2_0_ from customer customer0_ where customer0_.id=?
+2026-12-08 23:16:24.941 DEBUG 28300 --- [   req-toone-n1] org.hibernate.SQL                        : select customerpr0_.id as id1_4_0_, customerpr0_.customer_id as customer3_4_0_, customerpr0_.loyalty_tier as loyalty_2_4_0_ from customer_profile customerpr0_ where customerpr0_.customer_id=?
+2026-12-08 23:16:24.941 DEBUG 28300 --- [   req-toone-n1] org.hibernate.SQL                        : select customer0_.id as id1_2_0_, customer0_.email as email2_2_0_, customer0_.name as name3_2_0_ from customer customer0_ where customer0_.id=?
+2026-12-08 23:16:24.942 DEBUG 28300 --- [   req-toone-n1] org.hibernate.SQL                        : select customerpr0_.id as id1_4_0_, customerpr0_.customer_id as customer3_4_0_, customerpr0_.loyalty_tier as loyalty_2_4_0_ from customer_profile customerpr0_ where customerpr0_.customer_id=?
+2026-12-08 23:16:24.942 DEBUG 28300 --- [   req-toone-n1] org.hibernate.SQL                        : select customer0_.id as id1_2_0_, customer0_.email as email2_2_0_, customer0_.name as name3_2_0_ from customer customer0_ where customer0_.id=?
+2026-12-08 23:16:24.943 DEBUG 28300 --- [   req-toone-n1] org.hibernate.SQL                        : select customerpr0_.id as id1_4_0_, customerpr0_.customer_id as customer3_4_0_, customerpr0_.loyalty_tier as loyalty_2_4_0_ from customer_profile customerpr0_ where customerpr0_.customer_id=?
+2026-12-08 23:16:24.944 DEBUG 28300 --- [   req-toone-n1] org.hibernate.SQL                        : select customer0_.id as id1_2_0_, customer0_.email as email2_2_0_, customer0_.name as name3_2_0_ from customer customer0_ where customer0_.id=?
+2026-12-08 23:16:24.944 DEBUG 28300 --- [   req-toone-n1] org.hibernate.SQL                        : select customerpr0_.id as id1_4_0_, customerpr0_.customer_id as customer3_4_0_, customerpr0_.loyalty_tier as loyalty_2_4_0_ from customer_profile customerpr0_ where customerpr0_.customer_id=?
+2026-12-08 23:16:24.944 DEBUG 28300 --- [   req-toone-n1] o.h.stat.internal.StatisticsImpl         : HHH000117: HQL: SELECT o FROM Order o WHERE o.status = :st, time: 10ms, rows: 8
+2026-12-08 23:16:24.945  INFO 28300 --- [   req-toone-n1] i.StatisticalLoggingSessionEventListener : Session Metrics {
+    26000 nanoseconds spent acquiring 1 JDBC connections;
+    0 nanoseconds spent releasing 0 JDBC connections;
+    632000 nanoseconds spent preparing 17 JDBC statements;
+    2214000 nanoseconds spent executing 17 JDBC statements;
+    0 nanoseconds spent executing 0 JDBC batches;
+    0 nanoseconds spent performing 0 L2C puts;
+    0 nanoseconds spent performing 0 L2C hits;
+    0 nanoseconds spent performing 0 L2C misses;
+    0 nanoseconds spent executing 0 flushes (flushing a total of 0 entities and 0 collections);
+    3600 nanoseconds spent executing 1 partial-flushes (flushing a total of 0 entities and 0 collections)
+}
+2026-12-08 23:16:24.945  INFO 28300 --- [   req-toone-n1] com.acme.orders.ScenarioRunner           : SCENARIO END to_one_n_plus_one
+2026-12-08 23:16:24.946  INFO 28300 --- [  req-nested-n1] com.acme.orders.ScenarioRunner           : SCENARIO START nested_n_plus_one
+2026-12-08 23:16:24.947 DEBUG 28300 --- [  req-nested-n1] org.hibernate.SQL                        : select order0_.id as id1_7_, order0_.created_at as created_2_7_, order0_.customer_id as customer5_7_, order0_.order_number as order_nu3_7_, order0_.status as status4_7_ from orders order0_ where order0_.status=?
+2026-12-08 23:16:24.948 DEBUG 28300 --- [  req-nested-n1] org.hibernate.SQL                        : select customer0_.id as id1_2_0_, customer0_.email as email2_2_0_, customer0_.name as name3_2_0_ from customer customer0_ where customer0_.id=?
+2026-12-08 23:16:24.949 DEBUG 28300 --- [  req-nested-n1] org.hibernate.SQL                        : select customerpr0_.id as id1_4_0_, customerpr0_.customer_id as customer3_4_0_, customerpr0_.loyalty_tier as loyalty_2_4_0_ from customer_profile customerpr0_ where customerpr0_.customer_id=?
+2026-12-08 23:16:24.950 DEBUG 28300 --- [  req-nested-n1] o.h.stat.internal.StatisticsImpl         : HHH000117: HQL: SELECT o FROM Order o WHERE o.status = :st, time: 3ms, rows: 8
+2026-12-08 23:16:24.951 DEBUG 28300 --- [  req-nested-n1] org.hibernate.SQL                        : select items0_.order_id as order_id4_5_0_, items0_.id as id1_5_0_, items0_.id as id1_5_1_, items0_.order_id as order_id4_5_1_, items0_.product_id as product_5_5_1_, items0_.quantity as quantity2_5_1_, items0_.unit_price as unit_pri3_5_1_ from order_item items0_ where items0_.order_id=?
+2026-12-08 23:16:24.952 DEBUG 28300 --- [  req-nested-n1] org.hibernate.SQL                        : select product0_.id as id1_8_0_, product0_.name as name2_8_0_, product0_.price as price3_8_0_, product0_.sku as sku4_8_0_ from product product0_ where product0_.id=?
+2026-12-08 23:16:24.953 DEBUG 28300 --- [  req-nested-n1] org.hibernate.SQL                        : select items0_.order_id as order_id4_5_0_, items0_.id as id1_5_0_, items0_.id as id1_5_1_, items0_.order_id as order_id4_5_1_, items0_.product_id as product_5_5_1_, items0_.quantity as quantity2_5_1_, items0_.unit_price as unit_pri3_5_1_ from order_item items0_ where items0_.order_id=?
+2026-12-08 23:16:24.954 DEBUG 28300 --- [  req-nested-n1] org.hibernate.SQL                        : select product0_.id as id1_8_0_, product0_.name as name2_8_0_, product0_.price as price3_8_0_, product0_.sku as sku4_8_0_ from product product0_ where product0_.id=?
+2026-12-08 23:16:24.955 DEBUG 28300 --- [  req-nested-n1] org.hibernate.SQL                        : select items0_.order_id as order_id4_5_0_, items0_.id as id1_5_0_, items0_.id as id1_5_1_, items0_.order_id as order_id4_5_1_, items0_.product_id as product_5_5_1_, items0_.quantity as quantity2_5_1_, items0_.unit_price as unit_pri3_5_1_ from order_item items0_ where items0_.order_id=?
+2026-12-08 23:16:24.956 DEBUG 28300 --- [  req-nested-n1] org.hibernate.SQL                        : select product0_.id as id1_8_0_, product0_.name as name2_8_0_, product0_.price as price3_8_0_, product0_.sku as sku4_8_0_ from product product0_ where product0_.id=?
+2026-12-08 23:16:24.956 DEBUG 28300 --- [  req-nested-n1] org.hibernate.SQL                        : select items0_.order_id as order_id4_5_0_, items0_.id as id1_5_0_, items0_.id as id1_5_1_, items0_.order_id as order_id4_5_1_, items0_.product_id as product_5_5_1_, items0_.quantity as quantity2_5_1_, items0_.unit_price as unit_pri3_5_1_ from order_item items0_ where items0_.order_id=?
+2026-12-08 23:16:24.957 DEBUG 28300 --- [  req-nested-n1] org.hibernate.SQL                        : select product0_.id as id1_8_0_, product0_.name as name2_8_0_, product0_.price as price3_8_0_, product0_.sku as sku4_8_0_ from product product0_ where product0_.id=?
+2026-12-08 23:16:24.957 DEBUG 28300 --- [  req-nested-n1] org.hibernate.SQL                        : select items0_.order_id as order_id4_5_0_, items0_.id as id1_5_0_, items0_.id as id1_5_1_, items0_.order_id as order_id4_5_1_, items0_.product_id as product_5_5_1_, items0_.quantity as quantity2_5_1_, items0_.unit_price as unit_pri3_5_1_ from order_item items0_ where items0_.order_id=?
+2026-12-08 23:16:24.958 DEBUG 28300 --- [  req-nested-n1] org.hibernate.SQL                        : select product0_.id as id1_8_0_, product0_.name as name2_8_0_, product0_.price as price3_8_0_, product0_.sku as sku4_8_0_ from product product0_ where product0_.id=?
+2026-12-08 23:16:24.958 DEBUG 28300 --- [  req-nested-n1] org.hibernate.SQL                        : select items0_.order_id as order_id4_5_0_, items0_.id as id1_5_0_, items0_.id as id1_5_1_, items0_.order_id as order_id4_5_1_, items0_.product_id as product_5_5_1_, items0_.quantity as quantity2_5_1_, items0_.unit_price as unit_pri3_5_1_ from order_item items0_ where items0_.order_id=?
+2026-12-08 23:16:24.959 DEBUG 28300 --- [  req-nested-n1] org.hibernate.SQL                        : select product0_.id as id1_8_0_, product0_.name as name2_8_0_, product0_.price as price3_8_0_, product0_.sku as sku4_8_0_ from product product0_ where product0_.id=?
+2026-12-08 23:16:24.959 DEBUG 28300 --- [  req-nested-n1] org.hibernate.SQL                        : select items0_.order_id as order_id4_5_0_, items0_.id as id1_5_0_, items0_.id as id1_5_1_, items0_.order_id as order_id4_5_1_, items0_.product_id as product_5_5_1_, items0_.quantity as quantity2_5_1_, items0_.unit_price as unit_pri3_5_1_ from order_item items0_ where items0_.order_id=?
+2026-12-08 23:16:24.959 DEBUG 28300 --- [  req-nested-n1] org.hibernate.SQL                        : select product0_.id as id1_8_0_, product0_.name as name2_8_0_, product0_.price as price3_8_0_, product0_.sku as sku4_8_0_ from product product0_ where product0_.id=?
+2026-12-08 23:16:24.960 DEBUG 28300 --- [  req-nested-n1] org.hibernate.SQL                        : select items0_.order_id as order_id4_5_0_, items0_.id as id1_5_0_, items0_.id as id1_5_1_, items0_.order_id as order_id4_5_1_, items0_.product_id as product_5_5_1_, items0_.quantity as quantity2_5_1_, items0_.unit_price as unit_pri3_5_1_ from order_item items0_ where items0_.order_id=?
+2026-12-08 23:16:24.961 DEBUG 28300 --- [  req-nested-n1] org.hibernate.SQL                        : select product0_.id as id1_8_0_, product0_.name as name2_8_0_, product0_.price as price3_8_0_, product0_.sku as sku4_8_0_ from product product0_ where product0_.id=?
+2026-12-08 23:16:24.961  INFO 28300 --- [  req-nested-n1] i.StatisticalLoggingSessionEventListener : Session Metrics {
+    21600 nanoseconds spent acquiring 1 JDBC connections;
+    0 nanoseconds spent releasing 0 JDBC connections;
+    607400 nanoseconds spent preparing 19 JDBC statements;
+    2514000 nanoseconds spent executing 19 JDBC statements;
+    0 nanoseconds spent executing 0 JDBC batches;
+    0 nanoseconds spent performing 0 L2C puts;
+    0 nanoseconds spent performing 0 L2C hits;
+    0 nanoseconds spent performing 0 L2C misses;
+    0 nanoseconds spent executing 0 flushes (flushing a total of 0 entities and 0 collections);
+    3500 nanoseconds spent executing 1 partial-flushes (flushing a total of 0 entities and 0 collections)
+}
+2026-12-08 23:16:24.962  INFO 28300 --- [  req-nested-n1] com.acme.orders.ScenarioRunner           : SCENARIO END nested_n_plus_one
+2026-12-08 23:16:24.964  INFO 28300 --- [   req-inv-1to1] com.acme.orders.ScenarioRunner           : SCENARIO START inverse_one_to_one
+2026-12-08 23:16:24.979 DEBUG 28300 --- [   req-inv-1to1] org.hibernate.SQL                        : select customer0_.id as id1_2_, customer0_.email as email2_2_, customer0_.name as name3_2_ from customer customer0_
+2026-12-08 23:16:24.982 DEBUG 28300 --- [   req-inv-1to1] org.hibernate.SQL                        : select customerpr0_.id as id1_4_0_, customerpr0_.customer_id as customer3_4_0_, customerpr0_.loyalty_tier as loyalty_2_4_0_ from customer_profile customerpr0_ where customerpr0_.customer_id=?
+2026-12-08 23:16:24.983 DEBUG 28300 --- [   req-inv-1to1] org.hibernate.SQL                        : select customerpr0_.id as id1_4_0_, customerpr0_.customer_id as customer3_4_0_, customerpr0_.loyalty_tier as loyalty_2_4_0_ from customer_profile customerpr0_ where customerpr0_.customer_id=?
+2026-12-08 23:16:24.985 DEBUG 28300 --- [   req-inv-1to1] org.hibernate.SQL                        : select customerpr0_.id as id1_4_0_, customerpr0_.customer_id as customer3_4_0_, customerpr0_.loyalty_tier as loyalty_2_4_0_ from customer_profile customerpr0_ where customerpr0_.customer_id=?
+2026-12-08 23:16:24.985 DEBUG 28300 --- [   req-inv-1to1] org.hibernate.SQL                        : select customerpr0_.id as id1_4_0_, customerpr0_.customer_id as customer3_4_0_, customerpr0_.loyalty_tier as loyalty_2_4_0_ from customer_profile customerpr0_ where customerpr0_.customer_id=?
+2026-12-08 23:16:24.992 DEBUG 28300 --- [   req-inv-1to1] org.hibernate.SQL                        : select customerpr0_.id as id1_4_0_, customerpr0_.customer_id as customer3_4_0_, customerpr0_.loyalty_tier as loyalty_2_4_0_ from customer_profile customerpr0_ where customerpr0_.customer_id=?
+2026-12-08 23:16:24.997 DEBUG 28300 --- [   req-inv-1to1] org.hibernate.SQL                        : select customerpr0_.id as id1_4_0_, customerpr0_.customer_id as customer3_4_0_, customerpr0_.loyalty_tier as loyalty_2_4_0_ from customer_profile customerpr0_ where customerpr0_.customer_id=?
+2026-12-08 23:16:25.001 DEBUG 28300 --- [   req-inv-1to1] org.hibernate.SQL                        : select customerpr0_.id as id1_4_0_, customerpr0_.customer_id as customer3_4_0_, customerpr0_.loyalty_tier as loyalty_2_4_0_ from customer_profile customerpr0_ where customerpr0_.customer_id=?
+2026-12-08 23:16:25.004 DEBUG 28300 --- [   req-inv-1to1] org.hibernate.SQL                        : select customerpr0_.id as id1_4_0_, customerpr0_.customer_id as customer3_4_0_, customerpr0_.loyalty_tier as loyalty_2_4_0_ from customer_profile customerpr0_ where customerpr0_.customer_id=?
+2026-12-08 23:16:25.014 DEBUG 28300 --- [   req-inv-1to1] org.hibernate.SQL                        : select customerpr0_.id as id1_4_0_, customerpr0_.customer_id as customer3_4_0_, customerpr0_.loyalty_tier as loyalty_2_4_0_ from customer_profile customerpr0_ where customerpr0_.customer_id=?
+2026-12-08 23:16:25.014 DEBUG 28300 --- [   req-inv-1to1] org.hibernate.SQL                        : select customerpr0_.id as id1_4_0_, customerpr0_.customer_id as customer3_4_0_, customerpr0_.loyalty_tier as loyalty_2_4_0_ from customer_profile customerpr0_ where customerpr0_.customer_id=?
+2026-12-08 23:16:25.015 DEBUG 28300 --- [   req-inv-1to1] o.h.stat.internal.StatisticsImpl         : HHH000117: HQL: select generatedAlias0 from Customer as generatedAlias0, time: 35ms, rows: 10
+2026-12-08 23:16:25.017  INFO 28300 --- [   req-inv-1to1] i.StatisticalLoggingSessionEventListener : Session Metrics {
+    50200 nanoseconds spent acquiring 1 JDBC connections;
+    0 nanoseconds spent releasing 0 JDBC connections;
+    3067300 nanoseconds spent preparing 11 JDBC statements;
+    2544500 nanoseconds spent executing 11 JDBC statements;
+    0 nanoseconds spent executing 0 JDBC batches;
+    0 nanoseconds spent performing 0 L2C puts;
+    0 nanoseconds spent performing 0 L2C hits;
+    0 nanoseconds spent performing 0 L2C misses;
+    0 nanoseconds spent executing 0 flushes (flushing a total of 0 entities and 0 collections);
+    3300 nanoseconds spent executing 1 partial-flushes (flushing a total of 0 entities and 0 collections)
+}
+2026-12-08 23:16:25.017  INFO 28300 --- [   req-inv-1to1] com.acme.orders.ScenarioRunner           : SCENARIO END inverse_one_to_one
+2026-12-08 23:16:25.046  INFO 28300 --- [    req-elem-n1] com.acme.orders.ScenarioRunner           : SCENARIO START element_collection_n_plus_one
+2026-12-08 23:16:25.049 DEBUG 28300 --- [    req-elem-n1] org.hibernate.SQL                        : select customer0_.id as id1_2_, customer0_.email as email2_2_, customer0_.name as name3_2_ from customer customer0_
+2026-12-08 23:16:25.061 DEBUG 28300 --- [    req-elem-n1] org.hibernate.SQL                        : select customerpr0_.id as id1_4_0_, customerpr0_.customer_id as customer3_4_0_, customerpr0_.loyalty_tier as loyalty_2_4_0_ from customer_profile customerpr0_ where customerpr0_.customer_id=?
+2026-12-08 23:16:25.061 DEBUG 28300 --- [    req-elem-n1] org.hibernate.SQL                        : select customerpr0_.id as id1_4_0_, customerpr0_.customer_id as customer3_4_0_, customerpr0_.loyalty_tier as loyalty_2_4_0_ from customer_profile customerpr0_ where customerpr0_.customer_id=?
+2026-12-08 23:16:25.062 DEBUG 28300 --- [    req-elem-n1] org.hibernate.SQL                        : select customerpr0_.id as id1_4_0_, customerpr0_.customer_id as customer3_4_0_, customerpr0_.loyalty_tier as loyalty_2_4_0_ from customer_profile customerpr0_ where customerpr0_.customer_id=?
+2026-12-08 23:16:25.062 DEBUG 28300 --- [    req-elem-n1] org.hibernate.SQL                        : select customerpr0_.id as id1_4_0_, customerpr0_.customer_id as customer3_4_0_, customerpr0_.loyalty_tier as loyalty_2_4_0_ from customer_profile customerpr0_ where customerpr0_.customer_id=?
+2026-12-08 23:16:25.063 DEBUG 28300 --- [    req-elem-n1] org.hibernate.SQL                        : select customerpr0_.id as id1_4_0_, customerpr0_.customer_id as customer3_4_0_, customerpr0_.loyalty_tier as loyalty_2_4_0_ from customer_profile customerpr0_ where customerpr0_.customer_id=?
+2026-12-08 23:16:25.064 DEBUG 28300 --- [    req-elem-n1] org.hibernate.SQL                        : select customerpr0_.id as id1_4_0_, customerpr0_.customer_id as customer3_4_0_, customerpr0_.loyalty_tier as loyalty_2_4_0_ from customer_profile customerpr0_ where customerpr0_.customer_id=?
+2026-12-08 23:16:25.065 DEBUG 28300 --- [    req-elem-n1] org.hibernate.SQL                        : select customerpr0_.id as id1_4_0_, customerpr0_.customer_id as customer3_4_0_, customerpr0_.loyalty_tier as loyalty_2_4_0_ from customer_profile customerpr0_ where customerpr0_.customer_id=?
+2026-12-08 23:16:25.065 DEBUG 28300 --- [    req-elem-n1] org.hibernate.SQL                        : select customerpr0_.id as id1_4_0_, customerpr0_.customer_id as customer3_4_0_, customerpr0_.loyalty_tier as loyalty_2_4_0_ from customer_profile customerpr0_ where customerpr0_.customer_id=?
+2026-12-08 23:16:25.065 DEBUG 28300 --- [    req-elem-n1] org.hibernate.SQL                        : select customerpr0_.id as id1_4_0_, customerpr0_.customer_id as customer3_4_0_, customerpr0_.loyalty_tier as loyalty_2_4_0_ from customer_profile customerpr0_ where customerpr0_.customer_id=?
+2026-12-08 23:16:25.065 DEBUG 28300 --- [    req-elem-n1] org.hibernate.SQL                        : select customerpr0_.id as id1_4_0_, customerpr0_.customer_id as customer3_4_0_, customerpr0_.loyalty_tier as loyalty_2_4_0_ from customer_profile customerpr0_ where customerpr0_.customer_id=?
+2026-12-08 23:16:25.067 DEBUG 28300 --- [    req-elem-n1] o.h.stat.internal.StatisticsImpl         : HHH000117: HQL: SELECT c FROM Customer c, time: 17ms, rows: 10
+2026-12-08 23:16:25.067 DEBUG 28300 --- [    req-elem-n1] org.hibernate.SQL                        : select labels0_.customer_id as customer1_3_0_, labels0_.label as label2_3_0_ from customer_label labels0_ where labels0_.customer_id=?
+2026-12-08 23:16:25.068 DEBUG 28300 --- [    req-elem-n1] org.hibernate.SQL                        : select labels0_.customer_id as customer1_3_0_, labels0_.label as label2_3_0_ from customer_label labels0_ where labels0_.customer_id=?
+2026-12-08 23:16:25.069 DEBUG 28300 --- [    req-elem-n1] org.hibernate.SQL                        : select labels0_.customer_id as customer1_3_0_, labels0_.label as label2_3_0_ from customer_label labels0_ where labels0_.customer_id=?
+2026-12-08 23:16:25.069 DEBUG 28300 --- [    req-elem-n1] org.hibernate.SQL                        : select labels0_.customer_id as customer1_3_0_, labels0_.label as label2_3_0_ from customer_label labels0_ where labels0_.customer_id=?
+2026-12-08 23:16:25.070 DEBUG 28300 --- [    req-elem-n1] org.hibernate.SQL                        : select labels0_.customer_id as customer1_3_0_, labels0_.label as label2_3_0_ from customer_label labels0_ where labels0_.customer_id=?
+2026-12-08 23:16:25.071 DEBUG 28300 --- [    req-elem-n1] org.hibernate.SQL                        : select labels0_.customer_id as customer1_3_0_, labels0_.label as label2_3_0_ from customer_label labels0_ where labels0_.customer_id=?
+2026-12-08 23:16:25.072 DEBUG 28300 --- [    req-elem-n1] org.hibernate.SQL                        : select labels0_.customer_id as customer1_3_0_, labels0_.label as label2_3_0_ from customer_label labels0_ where labels0_.customer_id=?
+2026-12-08 23:16:25.072 DEBUG 28300 --- [    req-elem-n1] org.hibernate.SQL                        : select labels0_.customer_id as customer1_3_0_, labels0_.label as label2_3_0_ from customer_label labels0_ where labels0_.customer_id=?
+2026-12-08 23:16:25.072 DEBUG 28300 --- [    req-elem-n1] org.hibernate.SQL                        : select labels0_.customer_id as customer1_3_0_, labels0_.label as label2_3_0_ from customer_label labels0_ where labels0_.customer_id=?
+2026-12-08 23:16:25.072 DEBUG 28300 --- [    req-elem-n1] org.hibernate.SQL                        : select labels0_.customer_id as customer1_3_0_, labels0_.label as label2_3_0_ from customer_label labels0_ where labels0_.customer_id=?
+2026-12-08 23:16:25.074  INFO 28300 --- [    req-elem-n1] i.StatisticalLoggingSessionEventListener : Session Metrics {
+    27400 nanoseconds spent acquiring 1 JDBC connections;
+    0 nanoseconds spent releasing 0 JDBC connections;
+    770200 nanoseconds spent preparing 21 JDBC statements;
+    5886700 nanoseconds spent executing 21 JDBC statements;
+    0 nanoseconds spent executing 0 JDBC batches;
+    0 nanoseconds spent performing 0 L2C puts;
+    0 nanoseconds spent performing 0 L2C hits;
+    0 nanoseconds spent performing 0 L2C misses;
+    0 nanoseconds spent executing 0 flushes (flushing a total of 0 entities and 0 collections);
+    4100 nanoseconds spent executing 1 partial-flushes (flushing a total of 0 entities and 0 collections)
+}
+2026-12-08 23:16:25.074  INFO 28300 --- [    req-elem-n1] com.acme.orders.ScenarioRunner           : SCENARIO END element_collection_n_plus_one
+2026-12-08 23:16:25.075  INFO 28300 --- [   req-paged-jf] com.acme.orders.ScenarioRunner           : SCENARIO START paged_collection_fetch
+2026-12-08 23:16:25.079  WARN 28300 --- [   req-paged-jf] o.h.h.internal.ast.QueryTranslatorImpl   : HHH000104: firstResult/maxResults specified with collection fetch; applying in memory!
+2026-12-08 23:16:25.079 DEBUG 28300 --- [   req-paged-jf] org.hibernate.SQL                        : select order0_.id as id1_7_0_, items1_.id as id1_5_1_, order0_.created_at as created_2_7_0_, order0_.customer_id as customer5_7_0_, order0_.order_number as order_nu3_7_0_, order0_.status as status4_7_0_, items1_.order_id as order_id4_5_1_, items1_.product_id as product_5_5_1_, items1_.quantity as quantity2_5_1_, items1_.unit_price as unit_pri3_5_1_, items1_.order_id as order_id4_5_0__, items1_.id as id1_5_0__ from orders order0_ inner join order_item items1_ on order0_.id=items1_.order_id where order0_.status=?
+2026-12-08 23:16:25.086 DEBUG 28300 --- [   req-paged-jf] org.hibernate.SQL                        : select customer0_.id as id1_2_0_, customer0_.email as email2_2_0_, customer0_.name as name3_2_0_ from customer customer0_ where customer0_.id=?
+2026-12-08 23:16:25.086 DEBUG 28300 --- [   req-paged-jf] org.hibernate.SQL                        : select customerpr0_.id as id1_4_0_, customerpr0_.customer_id as customer3_4_0_, customerpr0_.loyalty_tier as loyalty_2_4_0_ from customer_profile customerpr0_ where customerpr0_.customer_id=?
+2026-12-08 23:16:25.097 DEBUG 28300 --- [   req-paged-jf] o.h.stat.internal.StatisticsImpl         : HHH000117: HQL: SELECT o FROM Order o JOIN FETCH o.items WHERE o.status = :status, time: 18ms, rows: 10
+2026-12-08 23:16:25.098 DEBUG 28300 --- [   req-paged-jf] org.hibernate.SQL                        : select count(order0_.id) as col_0_0_ from orders order0_ where order0_.status=?
+2026-12-08 23:16:25.099 DEBUG 28300 --- [   req-paged-jf] o.h.stat.internal.StatisticsImpl         : HHH000117: HQL: SELECT count(o) FROM Order o WHERE o.status = :status, time: 0ms, rows: 1
+2026-12-08 23:16:25.125  WARN 28300 --- [   req-paged-jf] com.acme.orders.ScenarioService          : Caught expected two-bag exception: org.hibernate.loader.MultipleBagFetchException: cannot simultaneously fetch multiple bags: [com.acme.orders.entity.Order.items, com.acme.orders.entity.Order.tags]; nested exception is java.lang.IllegalArgumentException: org.hibernate.loader.MultipleBagFetchException: cannot simultaneously fetch multiple bags: [com.acme.orders.entity.Order.items, com.acme.orders.entity.Order.tags]
+2026-12-08 23:16:25.127  INFO 28300 --- [   req-paged-jf] i.StatisticalLoggingSessionEventListener : Session Metrics {
+    24100 nanoseconds spent acquiring 1 JDBC connections;
+    0 nanoseconds spent releasing 0 JDBC connections;
+    3188000 nanoseconds spent preparing 4 JDBC statements;
+    1217700 nanoseconds spent executing 4 JDBC statements;
+    0 nanoseconds spent executing 0 JDBC batches;
+    0 nanoseconds spent performing 0 L2C puts;
+    0 nanoseconds spent performing 0 L2C hits;
+    0 nanoseconds spent performing 0 L2C misses;
+    0 nanoseconds spent executing 0 flushes (flushing a total of 0 entities and 0 collections);
+    6900 nanoseconds spent executing 2 partial-flushes (flushing a total of 0 entities and 0 collections)
+}
+2026-12-08 23:16:25.127  INFO 28300 --- [   req-paged-jf] com.acme.orders.ScenarioRunner           : SCENARIO END paged_collection_fetch
+2026-12-08 23:16:25.141  INFO 28300 --- [   req-eg-fixed] com.acme.orders.ScenarioRunner           : SCENARIO START entity_graph_fixed
+2026-12-08 23:16:25.147 DEBUG 28300 --- [   req-eg-fixed] org.hibernate.SQL                        : select order0_.id as id1_7_0_, customer1_.id as id1_2_1_, items2_.id as id1_5_2_, order0_.created_at as created_2_7_0_, order0_.customer_id as customer5_7_0_, order0_.order_number as order_nu3_7_0_, order0_.status as status4_7_0_, customer1_.email as email2_2_1_, customer1_.name as name3_2_1_, items2_.order_id as order_id4_5_2_, items2_.product_id as product_5_5_2_, items2_.quantity as quantity2_5_2_, items2_.unit_price as unit_pri3_5_2_, items2_.order_id as order_id4_5_0__, items2_.id as id1_5_0__ from orders order0_ left outer join customer customer1_ on order0_.customer_id=customer1_.id left outer join order_item items2_ on order0_.id=items2_.order_id where order0_.status=?
+2026-12-08 23:16:25.151 DEBUG 28300 --- [   req-eg-fixed] org.hibernate.SQL                        : select customerpr0_.id as id1_4_0_, customerpr0_.customer_id as customer3_4_0_, customerpr0_.loyalty_tier as loyalty_2_4_0_ from customer_profile customerpr0_ where customerpr0_.customer_id=?
+2026-12-08 23:16:25.152 DEBUG 28300 --- [   req-eg-fixed] o.h.stat.internal.StatisticsImpl         : HHH000117: HQL: select generatedAlias0 from Order as generatedAlias0 where generatedAlias0.status=:param0, time: 5ms, rows: 10
+2026-12-08 23:16:25.153  INFO 28300 --- [   req-eg-fixed] i.StatisticalLoggingSessionEventListener : Session Metrics {
+    28600 nanoseconds spent acquiring 1 JDBC connections;
+    0 nanoseconds spent releasing 0 JDBC connections;
+    1326300 nanoseconds spent preparing 2 JDBC statements;
+    524500 nanoseconds spent executing 2 JDBC statements;
+    0 nanoseconds spent executing 0 JDBC batches;
+    0 nanoseconds spent performing 0 L2C puts;
+    0 nanoseconds spent performing 0 L2C hits;
+    0 nanoseconds spent performing 0 L2C misses;
+    0 nanoseconds spent executing 0 flushes (flushing a total of 0 entities and 0 collections);
+    3600 nanoseconds spent executing 1 partial-flushes (flushing a total of 0 entities and 0 collections)
+}
+2026-12-08 23:16:25.153  INFO 28300 --- [   req-eg-fixed] com.acme.orders.ScenarioRunner           : SCENARIO END entity_graph_fixed
+2026-12-08 23:16:25.165  INFO 28300 --- [    req-rep-qry] com.acme.orders.ScenarioRunner           : SCENARIO START repeated_identical_query
+2026-12-08 23:16:25.169 DEBUG 28300 --- [    req-rep-qry] org.hibernate.SQL                        : select order0_.id as id1_7_, order0_.created_at as created_2_7_, order0_.customer_id as customer5_7_, order0_.order_number as order_nu3_7_, order0_.status as status4_7_ from orders order0_ where order0_.order_number=?
+2026-12-08 23:16:25.169 DEBUG 28300 --- [    req-rep-qry] org.hibernate.SQL                        : select customer0_.id as id1_2_0_, customer0_.email as email2_2_0_, customer0_.name as name3_2_0_ from customer customer0_ where customer0_.id=?
+2026-12-08 23:16:25.170 DEBUG 28300 --- [    req-rep-qry] org.hibernate.SQL                        : select customerpr0_.id as id1_4_0_, customerpr0_.customer_id as customer3_4_0_, customerpr0_.loyalty_tier as loyalty_2_4_0_ from customer_profile customerpr0_ where customerpr0_.customer_id=?
+2026-12-08 23:16:25.170 DEBUG 28300 --- [    req-rep-qry] o.h.stat.internal.StatisticsImpl         : HHH000117: HQL: select generatedAlias0 from Order as generatedAlias0 where generatedAlias0.orderNumber=:param0, time: 2ms, rows: 1
+2026-12-08 23:16:25.171 DEBUG 28300 --- [    req-rep-qry] org.hibernate.SQL                        : select order0_.id as id1_7_, order0_.created_at as created_2_7_, order0_.customer_id as customer5_7_, order0_.order_number as order_nu3_7_, order0_.status as status4_7_ from orders order0_ where order0_.order_number=?
+2026-12-08 23:16:25.172 DEBUG 28300 --- [    req-rep-qry] o.h.stat.internal.StatisticsImpl         : HHH000117: HQL: select generatedAlias0 from Order as generatedAlias0 where generatedAlias0.orderNumber=:param0, time: 0ms, rows: 1
+2026-12-08 23:16:25.172 DEBUG 28300 --- [    req-rep-qry] org.hibernate.SQL                        : select order0_.id as id1_7_, order0_.created_at as created_2_7_, order0_.customer_id as customer5_7_, order0_.order_number as order_nu3_7_, order0_.status as status4_7_ from orders order0_ where order0_.order_number=?
+2026-12-08 23:16:25.173 DEBUG 28300 --- [    req-rep-qry] o.h.stat.internal.StatisticsImpl         : HHH000117: HQL: select generatedAlias0 from Order as generatedAlias0 where generatedAlias0.orderNumber=:param0, time: 0ms, rows: 1
+2026-12-08 23:16:25.174 DEBUG 28300 --- [    req-rep-qry] org.hibernate.SQL                        : select order0_.id as id1_7_, order0_.created_at as created_2_7_, order0_.customer_id as customer5_7_, order0_.order_number as order_nu3_7_, order0_.status as status4_7_ from orders order0_ where order0_.order_number=?
+2026-12-08 23:16:25.174 DEBUG 28300 --- [    req-rep-qry] o.h.stat.internal.StatisticsImpl         : HHH000117: HQL: select generatedAlias0 from Order as generatedAlias0 where generatedAlias0.orderNumber=:param0, time: 0ms, rows: 1
+2026-12-08 23:16:25.174 DEBUG 28300 --- [    req-rep-qry] org.hibernate.SQL                        : select order0_.id as id1_7_, order0_.created_at as created_2_7_, order0_.customer_id as customer5_7_, order0_.order_number as order_nu3_7_, order0_.status as status4_7_ from orders order0_ where order0_.order_number=?
+2026-12-08 23:16:25.174 DEBUG 28300 --- [    req-rep-qry] o.h.stat.internal.StatisticsImpl         : HHH000117: HQL: select generatedAlias0 from Order as generatedAlias0 where generatedAlias0.orderNumber=:param0, time: 0ms, rows: 1
+2026-12-08 23:16:25.175  INFO 28300 --- [    req-rep-qry] i.StatisticalLoggingSessionEventListener : Session Metrics {
+    31200 nanoseconds spent acquiring 1 JDBC connections;
+    0 nanoseconds spent releasing 0 JDBC connections;
+    586800 nanoseconds spent preparing 7 JDBC statements;
+    643400 nanoseconds spent executing 7 JDBC statements;
+    0 nanoseconds spent executing 0 JDBC batches;
+    0 nanoseconds spent performing 0 L2C puts;
+    0 nanoseconds spent performing 0 L2C hits;
+    0 nanoseconds spent performing 0 L2C misses;
+    0 nanoseconds spent executing 0 flushes (flushing a total of 0 entities and 0 collections);
+    16800 nanoseconds spent executing 5 partial-flushes (flushing a total of 0 entities and 0 collections)
+}
+2026-12-08 23:16:25.175  INFO 28300 --- [    req-rep-qry] com.acme.orders.ScenarioRunner           : SCENARIO END repeated_identical_query
+2026-12-08 23:16:25.184  INFO 28300 --- [     req-id-ins] com.acme.orders.ScenarioRunner           : SCENARIO START unbatched_identity_inserts
+2026-12-08 23:16:25.189 DEBUG 28300 --- [     req-id-ins] org.hibernate.SQL                        : insert into audit_entry (id, action, detail) values (default, ?, ?)
+2026-12-08 23:16:25.201 DEBUG 28300 --- [     req-id-ins] org.hibernate.SQL                        : insert into audit_entry (id, action, detail) values (default, ?, ?)
+2026-12-08 23:16:25.202 DEBUG 28300 --- [     req-id-ins] org.hibernate.SQL                        : insert into audit_entry (id, action, detail) values (default, ?, ?)
+2026-12-08 23:16:25.202 DEBUG 28300 --- [     req-id-ins] org.hibernate.SQL                        : insert into audit_entry (id, action, detail) values (default, ?, ?)
+2026-12-08 23:16:25.203 DEBUG 28300 --- [     req-id-ins] org.hibernate.SQL                        : insert into audit_entry (id, action, detail) values (default, ?, ?)
+2026-12-08 23:16:25.204 DEBUG 28300 --- [     req-id-ins] org.hibernate.SQL                        : insert into audit_entry (id, action, detail) values (default, ?, ?)
+2026-12-08 23:16:25.204 DEBUG 28300 --- [     req-id-ins] org.hibernate.SQL                        : insert into audit_entry (id, action, detail) values (default, ?, ?)
+2026-12-08 23:16:25.204 DEBUG 28300 --- [     req-id-ins] org.hibernate.SQL                        : insert into audit_entry (id, action, detail) values (default, ?, ?)
+2026-12-08 23:16:25.205 DEBUG 28300 --- [     req-id-ins] org.hibernate.SQL                        : insert into audit_entry (id, action, detail) values (default, ?, ?)
+2026-12-08 23:16:25.205 DEBUG 28300 --- [     req-id-ins] org.hibernate.SQL                        : insert into audit_entry (id, action, detail) values (default, ?, ?)
+2026-12-08 23:16:25.206 DEBUG 28300 --- [     req-id-ins] org.hibernate.SQL                        : insert into audit_entry (id, action, detail) values (default, ?, ?)
+2026-12-08 23:16:25.206 DEBUG 28300 --- [     req-id-ins] org.hibernate.SQL                        : insert into audit_entry (id, action, detail) values (default, ?, ?)
+2026-12-08 23:16:25.206 DEBUG 28300 --- [     req-id-ins] org.hibernate.SQL                        : insert into audit_entry (id, action, detail) values (default, ?, ?)
+2026-12-08 23:16:25.207 DEBUG 28300 --- [     req-id-ins] org.hibernate.SQL                        : insert into audit_entry (id, action, detail) values (default, ?, ?)
+2026-12-08 23:16:25.207 DEBUG 28300 --- [     req-id-ins] org.hibernate.SQL                        : insert into audit_entry (id, action, detail) values (default, ?, ?)
+2026-12-08 23:16:25.208 DEBUG 28300 --- [     req-id-ins] org.hibernate.SQL                        : insert into audit_entry (id, action, detail) values (default, ?, ?)
+2026-12-08 23:16:25.208 DEBUG 28300 --- [     req-id-ins] org.hibernate.SQL                        : insert into audit_entry (id, action, detail) values (default, ?, ?)
+2026-12-08 23:16:25.208 DEBUG 28300 --- [     req-id-ins] org.hibernate.SQL                        : insert into audit_entry (id, action, detail) values (default, ?, ?)
+2026-12-08 23:16:25.209 DEBUG 28300 --- [     req-id-ins] org.hibernate.SQL                        : insert into audit_entry (id, action, detail) values (default, ?, ?)
+2026-12-08 23:16:25.209 DEBUG 28300 --- [     req-id-ins] org.hibernate.SQL                        : insert into audit_entry (id, action, detail) values (default, ?, ?)
+2026-12-08 23:16:25.209 DEBUG 28300 --- [     req-id-ins] org.hibernate.SQL                        : insert into audit_entry (id, action, detail) values (default, ?, ?)
+2026-12-08 23:16:25.210 DEBUG 28300 --- [     req-id-ins] org.hibernate.SQL                        : insert into audit_entry (id, action, detail) values (default, ?, ?)
+2026-12-08 23:16:25.210 DEBUG 28300 --- [     req-id-ins] org.hibernate.SQL                        : insert into audit_entry (id, action, detail) values (default, ?, ?)
+2026-12-08 23:16:25.211 DEBUG 28300 --- [     req-id-ins] org.hibernate.SQL                        : insert into audit_entry (id, action, detail) values (default, ?, ?)
+2026-12-08 23:16:25.211 DEBUG 28300 --- [     req-id-ins] org.hibernate.SQL                        : insert into audit_entry (id, action, detail) values (default, ?, ?)
+2026-12-08 23:16:25.211 DEBUG 28300 --- [     req-id-ins] org.hibernate.SQL                        : insert into audit_entry (id, action, detail) values (default, ?, ?)
+2026-12-08 23:16:25.217 DEBUG 28300 --- [     req-id-ins] org.hibernate.SQL                        : insert into audit_entry (id, action, detail) values (default, ?, ?)
+2026-12-08 23:16:25.218 DEBUG 28300 --- [     req-id-ins] org.hibernate.SQL                        : insert into audit_entry (id, action, detail) values (default, ?, ?)
+2026-12-08 23:16:25.219 DEBUG 28300 --- [     req-id-ins] org.hibernate.SQL                        : insert into audit_entry (id, action, detail) values (default, ?, ?)
+2026-12-08 23:16:25.220 DEBUG 28300 --- [     req-id-ins] org.hibernate.SQL                        : insert into audit_entry (id, action, detail) values (default, ?, ?)
+2026-12-08 23:16:25.220 DEBUG 28300 --- [     req-id-ins] org.hibernate.SQL                        : insert into audit_entry (id, action, detail) values (default, ?, ?)
+2026-12-08 23:16:25.220 DEBUG 28300 --- [     req-id-ins] org.hibernate.SQL                        : insert into audit_entry (id, action, detail) values (default, ?, ?)
+2026-12-08 23:16:25.221 DEBUG 28300 --- [     req-id-ins] org.hibernate.SQL                        : insert into audit_entry (id, action, detail) values (default, ?, ?)
+2026-12-08 23:16:25.222 DEBUG 28300 --- [     req-id-ins] org.hibernate.SQL                        : insert into audit_entry (id, action, detail) values (default, ?, ?)
+2026-12-08 23:16:25.223 DEBUG 28300 --- [     req-id-ins] org.hibernate.SQL                        : insert into audit_entry (id, action, detail) values (default, ?, ?)
+2026-12-08 23:16:25.224 DEBUG 28300 --- [     req-id-ins] org.hibernate.SQL                        : insert into audit_entry (id, action, detail) values (default, ?, ?)
+2026-12-08 23:16:25.225 DEBUG 28300 --- [     req-id-ins] org.hibernate.SQL                        : insert into audit_entry (id, action, detail) values (default, ?, ?)
+2026-12-08 23:16:25.225 DEBUG 28300 --- [     req-id-ins] org.hibernate.SQL                        : insert into audit_entry (id, action, detail) values (default, ?, ?)
+2026-12-08 23:16:25.225 DEBUG 28300 --- [     req-id-ins] org.hibernate.SQL                        : insert into audit_entry (id, action, detail) values (default, ?, ?)
+2026-12-08 23:16:25.226 DEBUG 28300 --- [     req-id-ins] org.hibernate.SQL                        : insert into audit_entry (id, action, detail) values (default, ?, ?)
+2026-12-08 23:16:25.226 DEBUG 28300 --- [     req-id-ins] org.hibernate.SQL                        : insert into audit_entry (id, action, detail) values (default, ?, ?)
+2026-12-08 23:16:25.226 DEBUG 28300 --- [     req-id-ins] org.hibernate.SQL                        : insert into audit_entry (id, action, detail) values (default, ?, ?)
+2026-12-08 23:16:25.227 DEBUG 28300 --- [     req-id-ins] org.hibernate.SQL                        : insert into audit_entry (id, action, detail) values (default, ?, ?)
+2026-12-08 23:16:25.228 DEBUG 28300 --- [     req-id-ins] org.hibernate.SQL                        : insert into audit_entry (id, action, detail) values (default, ?, ?)
+2026-12-08 23:16:25.228 DEBUG 28300 --- [     req-id-ins] org.hibernate.SQL                        : insert into audit_entry (id, action, detail) values (default, ?, ?)
+2026-12-08 23:16:25.228 DEBUG 28300 --- [     req-id-ins] org.hibernate.SQL                        : insert into audit_entry (id, action, detail) values (default, ?, ?)
+2026-12-08 23:16:25.230 DEBUG 28300 --- [     req-id-ins] org.hibernate.SQL                        : insert into audit_entry (id, action, detail) values (default, ?, ?)
+2026-12-08 23:16:25.230 DEBUG 28300 --- [     req-id-ins] org.hibernate.SQL                        : insert into audit_entry (id, action, detail) values (default, ?, ?)
+2026-12-08 23:16:25.231 DEBUG 28300 --- [     req-id-ins] org.hibernate.SQL                        : insert into audit_entry (id, action, detail) values (default, ?, ?)
+2026-12-08 23:16:25.231 DEBUG 28300 --- [     req-id-ins] org.hibernate.SQL                        : insert into audit_entry (id, action, detail) values (default, ?, ?)
+2026-12-08 23:16:25.235  INFO 28300 --- [     req-id-ins] i.StatisticalLoggingSessionEventListener : Session Metrics {
+    27100 nanoseconds spent acquiring 1 JDBC connections;
+    0 nanoseconds spent releasing 0 JDBC connections;
+    1374600 nanoseconds spent preparing 50 JDBC statements;
+    12238900 nanoseconds spent executing 50 JDBC statements;
+    0 nanoseconds spent executing 0 JDBC batches;
+    0 nanoseconds spent performing 0 L2C puts;
+    0 nanoseconds spent performing 0 L2C hits;
+    0 nanoseconds spent performing 0 L2C misses;
+    2358800 nanoseconds spent executing 2 flushes (flushing a total of 100 entities and 0 collections);
+    0 nanoseconds spent executing 0 partial-flushes (flushing a total of 0 entities and 0 collections)
+}
+2026-12-08 23:16:25.235  INFO 28300 --- [     req-id-ins] com.acme.orders.ScenarioRunner           : SCENARIO END unbatched_identity_inserts
+2026-12-08 23:16:25.241  INFO 28300 --- [    req-seq-ins] com.acme.orders.ScenarioRunner           : SCENARIO START batched_sequence_inserts
+2026-12-08 23:16:25.246 DEBUG 28300 --- [    req-seq-ins] org.hibernate.SQL                        : call next value for batch_item_seq
+2026-12-08 23:16:25.248 DEBUG 28300 --- [    req-seq-ins] org.hibernate.SQL                        : call next value for batch_item_seq
+2026-12-08 23:16:25.269 DEBUG 28300 --- [    req-seq-ins] org.hibernate.SQL                        : insert into batch_item (code, qty, id) values (?, ?, ?)
+2026-12-08 23:16:25.269 DEBUG 28300 --- [    req-seq-ins] org.hibernate.SQL                        : insert into batch_item (code, qty, id) values (?, ?, ?)
+2026-12-08 23:16:25.269 DEBUG 28300 --- [    req-seq-ins] org.hibernate.SQL                        : insert into batch_item (code, qty, id) values (?, ?, ?)
+2026-12-08 23:16:25.269 DEBUG 28300 --- [    req-seq-ins] org.hibernate.SQL                        : insert into batch_item (code, qty, id) values (?, ?, ?)
+2026-12-08 23:16:25.270 DEBUG 28300 --- [    req-seq-ins] org.hibernate.SQL                        : insert into batch_item (code, qty, id) values (?, ?, ?)
+2026-12-08 23:16:25.270 DEBUG 28300 --- [    req-seq-ins] org.hibernate.SQL                        : insert into batch_item (code, qty, id) values (?, ?, ?)
+2026-12-08 23:16:25.270 DEBUG 28300 --- [    req-seq-ins] org.hibernate.SQL                        : insert into batch_item (code, qty, id) values (?, ?, ?)
+2026-12-08 23:16:25.270 DEBUG 28300 --- [    req-seq-ins] org.hibernate.SQL                        : insert into batch_item (code, qty, id) values (?, ?, ?)
+2026-12-08 23:16:25.270 DEBUG 28300 --- [    req-seq-ins] org.hibernate.SQL                        : insert into batch_item (code, qty, id) values (?, ?, ?)
+2026-12-08 23:16:25.270 DEBUG 28300 --- [    req-seq-ins] org.hibernate.SQL                        : insert into batch_item (code, qty, id) values (?, ?, ?)
+2026-12-08 23:16:25.270 DEBUG 28300 --- [    req-seq-ins] org.hibernate.SQL                        : insert into batch_item (code, qty, id) values (?, ?, ?)
+2026-12-08 23:16:25.271 DEBUG 28300 --- [    req-seq-ins] org.hibernate.SQL                        : insert into batch_item (code, qty, id) values (?, ?, ?)
+2026-12-08 23:16:25.271 DEBUG 28300 --- [    req-seq-ins] org.hibernate.SQL                        : insert into batch_item (code, qty, id) values (?, ?, ?)
+2026-12-08 23:16:25.271 DEBUG 28300 --- [    req-seq-ins] org.hibernate.SQL                        : insert into batch_item (code, qty, id) values (?, ?, ?)
+2026-12-08 23:16:25.271 DEBUG 28300 --- [    req-seq-ins] org.hibernate.SQL                        : insert into batch_item (code, qty, id) values (?, ?, ?)
+2026-12-08 23:16:25.271 DEBUG 28300 --- [    req-seq-ins] org.hibernate.SQL                        : insert into batch_item (code, qty, id) values (?, ?, ?)
+2026-12-08 23:16:25.272 DEBUG 28300 --- [    req-seq-ins] org.hibernate.SQL                        : insert into batch_item (code, qty, id) values (?, ?, ?)
+2026-12-08 23:16:25.272 DEBUG 28300 --- [    req-seq-ins] org.hibernate.SQL                        : insert into batch_item (code, qty, id) values (?, ?, ?)
+2026-12-08 23:16:25.272 DEBUG 28300 --- [    req-seq-ins] org.hibernate.SQL                        : insert into batch_item (code, qty, id) values (?, ?, ?)
+2026-12-08 23:16:25.272 DEBUG 28300 --- [    req-seq-ins] org.hibernate.SQL                        : insert into batch_item (code, qty, id) values (?, ?, ?)
+2026-12-08 23:16:25.274 DEBUG 28300 --- [    req-seq-ins] org.hibernate.SQL                        : insert into batch_item (code, qty, id) values (?, ?, ?)
+2026-12-08 23:16:25.274 DEBUG 28300 --- [    req-seq-ins] org.hibernate.SQL                        : insert into batch_item (code, qty, id) values (?, ?, ?)
+2026-12-08 23:16:25.274 DEBUG 28300 --- [    req-seq-ins] org.hibernate.SQL                        : insert into batch_item (code, qty, id) values (?, ?, ?)
+2026-12-08 23:16:25.274 DEBUG 28300 --- [    req-seq-ins] org.hibernate.SQL                        : insert into batch_item (code, qty, id) values (?, ?, ?)
+2026-12-08 23:16:25.274 DEBUG 28300 --- [    req-seq-ins] org.hibernate.SQL                        : insert into batch_item (code, qty, id) values (?, ?, ?)
+2026-12-08 23:16:25.274 DEBUG 28300 --- [    req-seq-ins] org.hibernate.SQL                        : insert into batch_item (code, qty, id) values (?, ?, ?)
+2026-12-08 23:16:25.274 DEBUG 28300 --- [    req-seq-ins] org.hibernate.SQL                        : insert into batch_item (code, qty, id) values (?, ?, ?)
+2026-12-08 23:16:25.275 DEBUG 28300 --- [    req-seq-ins] org.hibernate.SQL                        : insert into batch_item (code, qty, id) values (?, ?, ?)
+2026-12-08 23:16:25.275 DEBUG 28300 --- [    req-seq-ins] org.hibernate.SQL                        : insert into batch_item (code, qty, id) values (?, ?, ?)
+2026-12-08 23:16:25.275 DEBUG 28300 --- [    req-seq-ins] org.hibernate.SQL                        : insert into batch_item (code, qty, id) values (?, ?, ?)
+2026-12-08 23:16:25.275 DEBUG 28300 --- [    req-seq-ins] org.hibernate.SQL                        : insert into batch_item (code, qty, id) values (?, ?, ?)
+2026-12-08 23:16:25.275 DEBUG 28300 --- [    req-seq-ins] org.hibernate.SQL                        : insert into batch_item (code, qty, id) values (?, ?, ?)
+2026-12-08 23:16:25.275 DEBUG 28300 --- [    req-seq-ins] org.hibernate.SQL                        : insert into batch_item (code, qty, id) values (?, ?, ?)
+2026-12-08 23:16:25.275 DEBUG 28300 --- [    req-seq-ins] org.hibernate.SQL                        : insert into batch_item (code, qty, id) values (?, ?, ?)
+2026-12-08 23:16:25.275 DEBUG 28300 --- [    req-seq-ins] org.hibernate.SQL                        : insert into batch_item (code, qty, id) values (?, ?, ?)
+2026-12-08 23:16:25.276 DEBUG 28300 --- [    req-seq-ins] org.hibernate.SQL                        : insert into batch_item (code, qty, id) values (?, ?, ?)
+2026-12-08 23:16:25.276 DEBUG 28300 --- [    req-seq-ins] org.hibernate.SQL                        : insert into batch_item (code, qty, id) values (?, ?, ?)
+2026-12-08 23:16:25.276 DEBUG 28300 --- [    req-seq-ins] org.hibernate.SQL                        : insert into batch_item (code, qty, id) values (?, ?, ?)
+2026-12-08 23:16:25.276 DEBUG 28300 --- [    req-seq-ins] org.hibernate.SQL                        : insert into batch_item (code, qty, id) values (?, ?, ?)
+2026-12-08 23:16:25.276 DEBUG 28300 --- [    req-seq-ins] org.hibernate.SQL                        : insert into batch_item (code, qty, id) values (?, ?, ?)
+2026-12-08 23:16:25.276 DEBUG 28300 --- [    req-seq-ins] org.hibernate.SQL                        : insert into batch_item (code, qty, id) values (?, ?, ?)
+2026-12-08 23:16:25.277 DEBUG 28300 --- [    req-seq-ins] org.hibernate.SQL                        : insert into batch_item (code, qty, id) values (?, ?, ?)
+2026-12-08 23:16:25.277 DEBUG 28300 --- [    req-seq-ins] org.hibernate.SQL                        : insert into batch_item (code, qty, id) values (?, ?, ?)
+2026-12-08 23:16:25.277 DEBUG 28300 --- [    req-seq-ins] org.hibernate.SQL                        : insert into batch_item (code, qty, id) values (?, ?, ?)
+2026-12-08 23:16:25.278 DEBUG 28300 --- [    req-seq-ins] org.hibernate.SQL                        : insert into batch_item (code, qty, id) values (?, ?, ?)
+2026-12-08 23:16:25.278 DEBUG 28300 --- [    req-seq-ins] org.hibernate.SQL                        : insert into batch_item (code, qty, id) values (?, ?, ?)
+2026-12-08 23:16:25.278 DEBUG 28300 --- [    req-seq-ins] org.hibernate.SQL                        : insert into batch_item (code, qty, id) values (?, ?, ?)
+2026-12-08 23:16:25.278 DEBUG 28300 --- [    req-seq-ins] org.hibernate.SQL                        : insert into batch_item (code, qty, id) values (?, ?, ?)
+2026-12-08 23:16:25.278 DEBUG 28300 --- [    req-seq-ins] org.hibernate.SQL                        : insert into batch_item (code, qty, id) values (?, ?, ?)
+2026-12-08 23:16:25.279 DEBUG 28300 --- [    req-seq-ins] org.hibernate.SQL                        : insert into batch_item (code, qty, id) values (?, ?, ?)
+2026-12-08 23:16:25.281  INFO 28300 --- [    req-seq-ins] i.StatisticalLoggingSessionEventListener : Session Metrics {
+    29200 nanoseconds spent acquiring 1 JDBC connections;
+    0 nanoseconds spent releasing 0 JDBC connections;
+    885100 nanoseconds spent preparing 52 JDBC statements;
+    4738500 nanoseconds spent executing 52 JDBC statements;
+    0 nanoseconds spent executing 0 JDBC batches;
+    0 nanoseconds spent performing 0 L2C puts;
+    0 nanoseconds spent performing 0 L2C hits;
+    0 nanoseconds spent performing 0 L2C misses;
+    16683500 nanoseconds spent executing 2 flushes (flushing a total of 100 entities and 0 collections);
+    0 nanoseconds spent executing 0 partial-flushes (flushing a total of 0 entities and 0 collections)
+}
+2026-12-08 23:16:25.281  INFO 28300 --- [    req-seq-ins] com.acme.orders.ScenarioRunner           : SCENARIO END batched_sequence_inserts
+2026-12-08 23:16:25.282  INFO 28300 --- [           main] o.h.stat.internal.StatisticsImpl         : HHH000161: Logging statistics....
+2026-12-08 23:16:25.282  INFO 28300 --- [           main] o.h.stat.internal.StatisticsImpl         : HHH000251: Start time: 1796751983828
+2026-12-08 23:16:25.282  INFO 28300 --- [           main] o.h.stat.internal.StatisticsImpl         : HHH000242: Sessions opened: 33
+2026-12-08 23:16:25.282  INFO 28300 --- [           main] o.h.stat.internal.StatisticsImpl         : HHH000241: Sessions closed: 33
+2026-12-08 23:16:25.282  INFO 28300 --- [           main] o.h.stat.internal.StatisticsImpl         : HHH000266: Transactions: 11
+2026-12-08 23:16:25.282  INFO 28300 --- [           main] o.h.stat.internal.StatisticsImpl         : HHH000258: Successful transactions: 11
+2026-12-08 23:16:25.282  INFO 28300 --- [           main] o.h.stat.internal.StatisticsImpl         : HHH000187: Optimistic lock failures: 0
+2026-12-08 23:16:25.282  INFO 28300 --- [           main] o.h.stat.internal.StatisticsImpl         : HHH000105: Flushes: 6
+2026-12-08 23:16:25.282  INFO 28300 --- [           main] o.h.stat.internal.StatisticsImpl         : HHH000048: Connections obtained: 11
+2026-12-08 23:16:25.282  INFO 28300 --- [           main] o.h.stat.internal.StatisticsImpl         : HHH000253: Statements prepared: 313
+2026-12-08 23:16:25.282  INFO 28300 --- [           main] o.h.stat.internal.StatisticsImpl         : HHH000252: Statements closed: 0
+2026-12-08 23:16:25.282  INFO 28300 --- [           main] o.h.stat.internal.StatisticsImpl         : HHH000239: Second level cache puts: 0
+2026-12-08 23:16:25.282  INFO 28300 --- [           main] o.h.stat.internal.StatisticsImpl         : HHH000237: Second level cache hits: 0
+2026-12-08 23:16:25.282  INFO 28300 --- [           main] o.h.stat.internal.StatisticsImpl         : HHH000238: Second level cache misses: 0
+2026-12-08 23:16:25.282  INFO 28300 --- [           main] o.h.stat.internal.StatisticsImpl         : HHH000079: Entities loaded: 159
+2026-12-08 23:16:25.282  INFO 28300 --- [           main] o.h.stat.internal.StatisticsImpl         : HHH000080: Entities updated: 0
+2026-12-08 23:16:25.282  INFO 28300 --- [           main] o.h.stat.internal.StatisticsImpl         : HHH000078: Entities inserted: 184
+2026-12-08 23:16:25.282  INFO 28300 --- [           main] o.h.stat.internal.StatisticsImpl         : HHH000076: Entities deleted: 0
+2026-12-08 23:16:25.282  INFO 28300 --- [           main] o.h.stat.internal.StatisticsImpl         : HHH000077: Entities fetched (minimize this): 20
+2026-12-08 23:16:25.282  INFO 28300 --- [           main] o.h.stat.internal.StatisticsImpl         : HHH000033: Collections loaded: 48
+2026-12-08 23:16:25.282  INFO 28300 --- [           main] o.h.stat.internal.StatisticsImpl         : HHH000036: Collections updated: 0
+2026-12-08 23:16:25.282  INFO 28300 --- [           main] o.h.stat.internal.StatisticsImpl         : HHH000035: Collections removed: 0
+2026-12-08 23:16:25.282  INFO 28300 --- [           main] o.h.stat.internal.StatisticsImpl         : HHH000034: Collections recreated: 72
+2026-12-08 23:16:25.282  INFO 28300 --- [           main] o.h.stat.internal.StatisticsImpl         : HHH000032: Collections fetched (minimize this): 28
+2026-12-08 23:16:25.282  INFO 28300 --- [           main] o.h.stat.internal.StatisticsImpl         : HHH000438: NaturalId cache puts: 0
+2026-12-08 23:16:25.282  INFO 28300 --- [           main] o.h.stat.internal.StatisticsImpl         : HHH000439: NaturalId cache hits: 0
+2026-12-08 23:16:25.283  INFO 28300 --- [           main] o.h.stat.internal.StatisticsImpl         : HHH000440: NaturalId cache misses: 0
+2026-12-08 23:16:25.283  INFO 28300 --- [           main] o.h.stat.internal.StatisticsImpl         : HHH000441: Max NaturalId query time: 0ms
+2026-12-08 23:16:25.283  INFO 28300 --- [           main] o.h.stat.internal.StatisticsImpl         : HHH000442: NaturalId queries executed to database: 0
+2026-12-08 23:16:25.283  INFO 28300 --- [           main] o.h.stat.internal.StatisticsImpl         : HHH000210: Queries executed to database: 14
+2026-12-08 23:16:25.283  INFO 28300 --- [           main] o.h.stat.internal.StatisticsImpl         : HHH000215: Query cache puts: 0
+2026-12-08 23:16:25.283  INFO 28300 --- [           main] o.h.stat.internal.StatisticsImpl         : HHH000433: update timestamps cache puts: 0
+2026-12-08 23:16:25.283  INFO 28300 --- [           main] o.h.stat.internal.StatisticsImpl         : HHH000434: update timestamps cache hits: 0
+2026-12-08 23:16:25.283  INFO 28300 --- [           main] o.h.stat.internal.StatisticsImpl         : HHH000435: update timestamps cache misses: 0
+2026-12-08 23:16:25.283  INFO 28300 --- [           main] o.h.stat.internal.StatisticsImpl         : HHH000213: Query cache hits: 0
+2026-12-08 23:16:25.283  INFO 28300 --- [           main] o.h.stat.internal.StatisticsImpl         : HHH000214: Query cache misses: 0
+2026-12-08 23:16:25.283  INFO 28300 --- [           main] o.h.stat.internal.StatisticsImpl         : HHH000173: Max query time: 35ms
+2026-12-08 23:16:25.283  INFO 28300 --- [           main] o.h.stat.internal.StatisticsImpl         : HHH000492: Query plan cache hits: 9
+2026-12-08 23:16:25.283  INFO 28300 --- [           main] o.h.stat.internal.StatisticsImpl         : HHH000493: Query plan cache misses: 8
+2026-12-08 23:16:25.294  INFO 28300 --- [ionShutdownHook] j.LocalContainerEntityManagerFactoryBean : Closing JPA EntityManagerFactory for persistence unit 'default'
+2026-12-08 23:16:25.295  INFO 28300 --- [ionShutdownHook] com.zaxxer.hikari.HikariDataSource       : HikariPool-1 - Shutdown initiated...
+2026-12-08 23:16:25.299  INFO 28300 --- [ionShutdownHook] com.zaxxer.hikari.HikariDataSource       : HikariPool-1 - Shutdown completed.

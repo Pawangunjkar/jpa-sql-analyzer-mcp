@@ -1,0 +1,4 @@
+query,calls,total_exec_time,mean_exec_time,rows
+"select i1_0.id,i1_0.order_id,i1_0.product_id,i1_0.quantity,i1_0.unit_price from order_item i1_0 where i1_0.order_id = $1",200,380.4,1.902,600
+"select o1_0.id,o1_0.order_number,o1_0.status,o1_0.customer_id,o1_0.created_at from orders o1_0 where o1_0.status = $1 order by o1_0.created_at desc",10,142.5,14.25,200
+"select c1_0.id,c1_0.name,c1_0.email from customer c1_0",2,220.0,110.0,3000

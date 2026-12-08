@@ -1,0 +1,1070 @@
+
+  .   ____          _            __ _ _
+ /\\ / ___'_ __ _ _(_)_ __  __ _ \ \ \ \
+( ( )\___ | '_ | '_| | '_ \/ _` | \ \ \ \
+ \\/  ___)| |_)| | | | | || (_| |  ) ) ) )
+  '  |____| .__|_| |_|_| |_\__, | / / / /
+ =========|_|==============|___/=/_/_/_/
+ :: Spring Boot ::               (v2.7.18)
+
+2026-12-08 23:16:48.927  INFO 19192 --- [           main] com.acme.orders.OrdersBoot2Application   : Starting OrdersBoot2Application v1.0.0 using Java 25.0.1 on DEV-LAPTOP with PID 19192 (C:\AI_Workspaces\Anti_Workspace\jpa-sql-analyzer-mcp\tests\fixtures\apps\orders-boot2\target\orders-boot2-1.0.0.jar started by dev in C:\AI_Workspaces\Anti_Workspace\jpa-sql-analyzer-mcp\tests\fixtures\apps\orders-boot2)
+2026-12-08 23:16:48.930  INFO 19192 --- [           main] com.acme.orders.OrdersBoot2Application   : The following 2 profiles are active: "sql-binds", "batch-fixed"
+2026-12-08 23:16:49.432  INFO 19192 --- [           main] .s.d.r.c.RepositoryConfigurationDelegate : Bootstrapping Spring Data JPA repositories in DEFAULT mode.
+2026-12-08 23:16:49.517  INFO 19192 --- [           main] .s.d.r.c.RepositoryConfigurationDelegate : Finished Spring Data repository scanning in 75 ms. Found 5 JPA repository interfaces.
+2026-12-08 23:16:50.029  INFO 19192 --- [           main] o.f.c.internal.license.VersionPrinter    : Flyway Community Edition 8.5.13 by Redgate
+2026-12-08 23:16:50.029  INFO 19192 --- [           main] o.f.c.internal.license.VersionPrinter    : See what's new here: https://flywaydb.org/documentation/learnmore/releaseNotes#8.5.13
+2026-12-08 23:16:50.029  INFO 19192 --- [           main] o.f.c.internal.license.VersionPrinter    : 
+2026-12-08 23:16:50.040  INFO 19192 --- [           main] com.zaxxer.hikari.HikariDataSource       : HikariPool-1 - Starting...
+2026-12-08 23:16:50.329  INFO 19192 --- [           main] com.zaxxer.hikari.HikariDataSource       : HikariPool-1 - Start completed.
+2026-12-08 23:16:50.343  INFO 19192 --- [           main] o.f.c.i.database.base.BaseDatabaseType   : Database: jdbc:h2:mem:orders (H2 2.1)
+2026-12-08 23:16:50.379  WARN 19192 --- [           main] o.f.c.internal.database.base.Database    : Flyway upgrade recommended: H2 2.1.214 is newer than this version of Flyway and support has not been tested. The latest supported version of H2 is 2.1.210.
+2026-12-08 23:16:50.403  INFO 19192 --- [           main] o.f.core.internal.command.DbValidate     : Successfully validated 2 migrations (execution time 00:00.011s)
+2026-12-08 23:16:50.411  INFO 19192 --- [           main] o.f.c.i.s.JdbcTableSchemaHistory         : Creating Schema History table "public"."flyway_schema_history" ...
+2026-12-08 23:16:50.432  INFO 19192 --- [           main] o.f.core.internal.command.DbMigrate      : Current version of schema "public": << Empty Schema >>
+2026-12-08 23:16:50.439  INFO 19192 --- [           main] o.f.core.internal.command.DbMigrate      : Migrating schema "public" to version "1 - init"
+2026-12-08 23:16:50.471  INFO 19192 --- [           main] o.f.core.internal.command.DbMigrate      : Migrating schema "public" to version "2 - indexes"
+2026-12-08 23:16:50.475  INFO 19192 --- [           main] o.f.core.internal.command.DbMigrate      : Successfully applied 2 migrations to schema "public", now at version v2 (execution time 00:00.046s)
+2026-12-08 23:16:50.625  INFO 19192 --- [           main] o.hibernate.jpa.internal.util.LogHelper  : HHH000204: Processing PersistenceUnitInfo [name: default]
+2026-12-08 23:16:50.701  INFO 19192 --- [           main] org.hibernate.Version                    : HHH000412: Hibernate ORM core version 5.6.15.Final
+2026-12-08 23:16:50.880  INFO 19192 --- [           main] o.hibernate.annotations.common.Version   : HCANN000001: Hibernate Commons Annotations {5.1.2.Final}
+2026-12-08 23:16:51.037  INFO 19192 --- [           main] org.hibernate.dialect.Dialect            : HHH000400: Using dialect: org.hibernate.dialect.H2Dialect
+2026-12-08 23:16:51.871  INFO 19192 --- [           main] o.h.e.t.j.p.i.JtaPlatformInitiator       : HHH000490: Using JtaPlatform implementation: [org.hibernate.engine.transaction.jta.platform.internal.NoJtaPlatform]
+2026-12-08 23:16:51.883  INFO 19192 --- [           main] j.LocalContainerEntityManagerFactoryBean : Initialized JPA EntityManagerFactory for persistence unit 'default'
+2026-12-08 23:16:52.794  INFO 19192 --- [           main] com.acme.orders.OrdersBoot2Application   : Started OrdersBoot2Application in 4.408 seconds (JVM running for 4.873)
+2026-12-08 23:16:52.848 DEBUG 19192 --- [           main] org.hibernate.SQL                        : call next value for product_seq
+2026-12-08 23:16:52.876 DEBUG 19192 --- [           main] org.hibernate.SQL                        : call next value for product_seq
+2026-12-08 23:16:52.880 DEBUG 19192 --- [           main] org.hibernate.SQL                        : call next value for customer_seq
+2026-12-08 23:16:52.892 DEBUG 19192 --- [           main] org.hibernate.SQL                        : call next value for customer_profile_seq
+2026-12-08 23:16:52.894 DEBUG 19192 --- [           main] org.hibernate.SQL                        : call next value for customer_seq
+2026-12-08 23:16:52.895 DEBUG 19192 --- [           main] org.hibernate.SQL                        : call next value for customer_profile_seq
+2026-12-08 23:16:52.902 DEBUG 19192 --- [           main] org.hibernate.SQL                        : call next value for orders_seq
+2026-12-08 23:16:52.907 DEBUG 19192 --- [           main] org.hibernate.SQL                        : call next value for order_item_seq
+2026-12-08 23:16:52.908 DEBUG 19192 --- [           main] org.hibernate.SQL                        : call next value for order_tag_seq
+2026-12-08 23:16:52.911 DEBUG 19192 --- [           main] org.hibernate.SQL                        : call next value for orders_seq
+2026-12-08 23:16:52.912 DEBUG 19192 --- [           main] org.hibernate.SQL                        : call next value for order_item_seq
+2026-12-08 23:16:52.912 DEBUG 19192 --- [           main] org.hibernate.SQL                        : call next value for order_tag_seq
+2026-12-08 23:16:52.954 DEBUG 19192 --- [           main] org.hibernate.SQL                        : insert into product (name, price, sku, id) values (?, ?, ?, ?)
+2026-12-08 23:16:52.968 TRACE 19192 --- [           main] o.h.type.descriptor.sql.BasicBinder      : binding parameter [1] as [VARCHAR] - [Product 0]
+2026-12-08 23:16:52.969 TRACE 19192 --- [           main] o.h.type.descriptor.sql.BasicBinder      : binding parameter [2] as [NUMERIC] - [19.99]
+2026-12-08 23:16:52.970 TRACE 19192 --- [           main] o.h.type.descriptor.sql.BasicBinder      : binding parameter [3] as [VARCHAR] - [SKU-0]
+2026-12-08 23:16:52.971 TRACE 19192 --- [           main] o.h.type.descriptor.sql.BasicBinder      : binding parameter [4] as [BIGINT] - [1]
+2026-12-08 23:16:52.971 DEBUG 19192 --- [           main] org.hibernate.SQL                        : insert into product (name, price, sku, id) values (?, ?, ?, ?)
+2026-12-08 23:16:52.973 TRACE 19192 --- [           main] o.h.type.descriptor.sql.BasicBinder      : binding parameter [1] as [VARCHAR] - [Product 1]
+2026-12-08 23:16:52.973 TRACE 19192 --- [           main] o.h.type.descriptor.sql.BasicBinder      : binding parameter [2] as [NUMERIC] - [19.99]
+2026-12-08 23:16:52.973 TRACE 19192 --- [           main] o.h.type.descriptor.sql.BasicBinder      : binding parameter [3] as [VARCHAR] - [SKU-1]
+2026-12-08 23:16:52.973 TRACE 19192 --- [           main] o.h.type.descriptor.sql.BasicBinder      : binding parameter [4] as [BIGINT] - [2]
+2026-12-08 23:16:52.973 DEBUG 19192 --- [           main] org.hibernate.SQL                        : insert into product (name, price, sku, id) values (?, ?, ?, ?)
+2026-12-08 23:16:52.973 TRACE 19192 --- [           main] o.h.type.descriptor.sql.BasicBinder      : binding parameter [1] as [VARCHAR] - [Product 2]
+2026-12-08 23:16:52.973 TRACE 19192 --- [           main] o.h.type.descriptor.sql.BasicBinder      : binding parameter [2] as [NUMERIC] - [19.99]
+2026-12-08 23:16:52.973 TRACE 19192 --- [           main] o.h.type.descriptor.sql.BasicBinder      : binding parameter [3] as [VARCHAR] - [SKU-2]
+2026-12-08 23:16:52.974 TRACE 19192 --- [           main] o.h.type.descriptor.sql.BasicBinder      : binding parameter [4] as [BIGINT] - [3]
+2026-12-08 23:16:52.974 DEBUG 19192 --- [           main] org.hibernate.SQL                        : insert into product (name, price, sku, id) values (?, ?, ?, ?)
+2026-12-08 23:16:52.974 TRACE 19192 --- [           main] o.h.type.descriptor.sql.BasicBinder      : binding parameter [1] as [VARCHAR] - [Product 3]
+2026-12-08 23:16:52.974 TRACE 19192 --- [           main] o.h.type.descriptor.sql.BasicBinder      : binding parameter [2] as [NUMERIC] - [19.99]
+2026-12-08 23:16:52.974 TRACE 19192 --- [           main] o.h.type.descriptor.sql.BasicBinder      : binding parameter [3] as [VARCHAR] - [SKU-3]
+2026-12-08 23:16:52.974 TRACE 19192 --- [           main] o.h.type.descriptor.sql.BasicBinder      : binding parameter [4] as [BIGINT] - [4]
+2026-12-08 23:16:52.974 DEBUG 19192 --- [           main] org.hibernate.SQL                        : insert into product (name, price, sku, id) values (?, ?, ?, ?)
+2026-12-08 23:16:52.974 TRACE 19192 --- [           main] o.h.type.descriptor.sql.BasicBinder      : binding parameter [1] as [VARCHAR] - [Product 4]
+2026-12-08 23:16:52.974 TRACE 19192 --- [           main] o.h.type.descriptor.sql.BasicBinder      : binding parameter [2] as [NUMERIC] - [19.99]
+2026-12-08 23:16:52.974 TRACE 19192 --- [           main] o.h.type.descriptor.sql.BasicBinder      : binding parameter [3] as [VARCHAR] - [SKU-4]
+2026-12-08 23:16:52.974 TRACE 19192 --- [           main] o.h.type.descriptor.sql.BasicBinder      : binding parameter [4] as [BIGINT] - [5]
+2026-12-08 23:16:52.974 DEBUG 19192 --- [           main] org.hibernate.SQL                        : insert into product (name, price, sku, id) values (?, ?, ?, ?)
+2026-12-08 23:16:52.974 TRACE 19192 --- [           main] o.h.type.descriptor.sql.BasicBinder      : binding parameter [1] as [VARCHAR] - [Product 5]
+2026-12-08 23:16:52.974 TRACE 19192 --- [           main] o.h.type.descriptor.sql.BasicBinder      : binding parameter [2] as [NUMERIC] - [19.99]
+2026-12-08 23:16:52.974 TRACE 19192 --- [           main] o.h.type.descriptor.sql.BasicBinder      : binding parameter [3] as [VARCHAR] - [SKU-5]
+2026-12-08 23:16:52.974 TRACE 19192 --- [           main] o.h.type.descriptor.sql.BasicBinder      : binding parameter [4] as [BIGINT] - [6]
+2026-12-08 23:16:52.974 DEBUG 19192 --- [           main] org.hibernate.SQL                        : insert into product (name, price, sku, id) values (?, ?, ?, ?)
+2026-12-08 23:16:52.974 TRACE 19192 --- [           main] o.h.type.descriptor.sql.BasicBinder      : binding parameter [1] as [VARCHAR] - [Product 6]
+2026-12-08 23:16:52.974 TRACE 19192 --- [           main] o.h.type.descriptor.sql.BasicBinder      : binding parameter [2] as [NUMERIC] - [19.99]
+2026-12-08 23:16:52.974 TRACE 19192 --- [           main] o.h.type.descriptor.sql.BasicBinder      : binding parameter [3] as [VARCHAR] - [SKU-6]
+2026-12-08 23:16:52.974 TRACE 19192 --- [           main] o.h.type.descriptor.sql.BasicBinder      : binding parameter [4] as [BIGINT] - [7]
+2026-12-08 23:16:52.975 DEBUG 19192 --- [           main] org.hibernate.SQL                        : insert into product (name, price, sku, id) values (?, ?, ?, ?)
+2026-12-08 23:16:52.975 TRACE 19192 --- [           main] o.h.type.descriptor.sql.BasicBinder      : binding parameter [1] as [VARCHAR] - [Product 7]
+2026-12-08 23:16:52.975 TRACE 19192 --- [           main] o.h.type.descriptor.sql.BasicBinder      : binding parameter [2] as [NUMERIC] - [19.99]
+2026-12-08 23:16:52.975 TRACE 19192 --- [           main] o.h.type.descriptor.sql.BasicBinder      : binding parameter [3] as [VARCHAR] - [SKU-7]
+2026-12-08 23:16:52.975 TRACE 19192 --- [           main] o.h.type.descriptor.sql.BasicBinder      : binding parameter [4] as [BIGINT] - [8]
+2026-12-08 23:16:52.975 DEBUG 19192 --- [           main] org.hibernate.SQL                        : insert into product (name, price, sku, id) values (?, ?, ?, ?)
+2026-12-08 23:16:52.975 TRACE 19192 --- [           main] o.h.type.descriptor.sql.BasicBinder      : binding parameter [1] as [VARCHAR] - [Product 8]
+2026-12-08 23:16:52.975 TRACE 19192 --- [           main] o.h.type.descriptor.sql.BasicBinder      : binding parameter [2] as [NUMERIC] - [19.99]
+2026-12-08 23:16:52.975 TRACE 19192 --- [           main] o.h.type.descriptor.sql.BasicBinder      : binding parameter [3] as [VARCHAR] - [SKU-8]
+2026-12-08 23:16:52.975 TRACE 19192 --- [           main] o.h.type.descriptor.sql.BasicBinder      : binding parameter [4] as [BIGINT] - [9]
+2026-12-08 23:16:52.975 DEBUG 19192 --- [           main] org.hibernate.SQL                        : insert into product (name, price, sku, id) values (?, ?, ?, ?)
+2026-12-08 23:16:52.976 TRACE 19192 --- [           main] o.h.type.descriptor.sql.BasicBinder      : binding parameter [1] as [VARCHAR] - [Product 9]
+2026-12-08 23:16:52.976 TRACE 19192 --- [           main] o.h.type.descriptor.sql.BasicBinder      : binding parameter [2] as [NUMERIC] - [19.99]
+2026-12-08 23:16:52.976 TRACE 19192 --- [           main] o.h.type.descriptor.sql.BasicBinder      : binding parameter [3] as [VARCHAR] - [SKU-9]
+2026-12-08 23:16:52.976 TRACE 19192 --- [           main] o.h.type.descriptor.sql.BasicBinder      : binding parameter [4] as [BIGINT] - [10]
+2026-12-08 23:16:52.980 DEBUG 19192 --- [           main] org.hibernate.SQL                        : insert into customer (email, name, id) values (?, ?, ?)
+2026-12-08 23:16:52.980 TRACE 19192 --- [           main] o.h.type.descriptor.sql.BasicBinder      : binding parameter [1] as [VARCHAR] - [cust0@example.com]
+2026-12-08 23:16:52.980 TRACE 19192 --- [           main] o.h.type.descriptor.sql.BasicBinder      : binding parameter [2] as [VARCHAR] - [Customer 0]
+2026-12-08 23:16:52.980 TRACE 19192 --- [           main] o.h.type.descriptor.sql.BasicBinder      : binding parameter [3] as [BIGINT] - [1]
+2026-12-08 23:16:52.980 DEBUG 19192 --- [           main] org.hibernate.SQL                        : insert into customer (email, name, id) values (?, ?, ?)
+2026-12-08 23:16:52.981 TRACE 19192 --- [           main] o.h.type.descriptor.sql.BasicBinder      : binding parameter [1] as [VARCHAR] - [cust1@example.com]
+2026-12-08 23:16:52.981 TRACE 19192 --- [           main] o.h.type.descriptor.sql.BasicBinder      : binding parameter [2] as [VARCHAR] - [Customer 1]
+2026-12-08 23:16:52.981 TRACE 19192 --- [           main] o.h.type.descriptor.sql.BasicBinder      : binding parameter [3] as [BIGINT] - [2]
+2026-12-08 23:16:52.981 DEBUG 19192 --- [           main] org.hibernate.SQL                        : insert into customer (email, name, id) values (?, ?, ?)
+2026-12-08 23:16:52.981 TRACE 19192 --- [           main] o.h.type.descriptor.sql.BasicBinder      : binding parameter [1] as [VARCHAR] - [cust2@example.com]
+2026-12-08 23:16:52.981 TRACE 19192 --- [           main] o.h.type.descriptor.sql.BasicBinder      : binding parameter [2] as [VARCHAR] - [Customer 2]
+2026-12-08 23:16:52.981 TRACE 19192 --- [           main] o.h.type.descriptor.sql.BasicBinder      : binding parameter [3] as [BIGINT] - [3]
+2026-12-08 23:16:52.981 DEBUG 19192 --- [           main] org.hibernate.SQL                        : insert into customer (email, name, id) values (?, ?, ?)
+2026-12-08 23:16:52.981 TRACE 19192 --- [           main] o.h.type.descriptor.sql.BasicBinder      : binding parameter [1] as [VARCHAR] - [cust3@example.com]
+2026-12-08 23:16:52.981 TRACE 19192 --- [           main] o.h.type.descriptor.sql.BasicBinder      : binding parameter [2] as [VARCHAR] - [Customer 3]
+2026-12-08 23:16:52.981 TRACE 19192 --- [           main] o.h.type.descriptor.sql.BasicBinder      : binding parameter [3] as [BIGINT] - [4]
+2026-12-08 23:16:52.981 DEBUG 19192 --- [           main] org.hibernate.SQL                        : insert into customer (email, name, id) values (?, ?, ?)
+2026-12-08 23:16:52.981 TRACE 19192 --- [           main] o.h.type.descriptor.sql.BasicBinder      : binding parameter [1] as [VARCHAR] - [cust4@example.com]
+2026-12-08 23:16:52.981 TRACE 19192 --- [           main] o.h.type.descriptor.sql.BasicBinder      : binding parameter [2] as [VARCHAR] - [Customer 4]
+2026-12-08 23:16:52.981 TRACE 19192 --- [           main] o.h.type.descriptor.sql.BasicBinder      : binding parameter [3] as [BIGINT] - [5]
+2026-12-08 23:16:52.981 DEBUG 19192 --- [           main] org.hibernate.SQL                        : insert into customer (email, name, id) values (?, ?, ?)
+2026-12-08 23:16:52.981 TRACE 19192 --- [           main] o.h.type.descriptor.sql.BasicBinder      : binding parameter [1] as [VARCHAR] - [cust5@example.com]
+2026-12-08 23:16:52.983 TRACE 19192 --- [           main] o.h.type.descriptor.sql.BasicBinder      : binding parameter [2] as [VARCHAR] - [Customer 5]
+2026-12-08 23:16:52.983 TRACE 19192 --- [           main] o.h.type.descriptor.sql.BasicBinder      : binding parameter [3] as [BIGINT] - [6]
+2026-12-08 23:16:52.983 DEBUG 19192 --- [           main] org.hibernate.SQL                        : insert into customer (email, name, id) values (?, ?, ?)
+2026-12-08 23:16:52.983 TRACE 19192 --- [           main] o.h.type.descriptor.sql.BasicBinder      : binding parameter [1] as [VARCHAR] - [cust6@example.com]
+2026-12-08 23:16:52.983 TRACE 19192 --- [           main] o.h.type.descriptor.sql.BasicBinder      : binding parameter [2] as [VARCHAR] - [Customer 6]
+2026-12-08 23:16:52.983 TRACE 19192 --- [           main] o.h.type.descriptor.sql.BasicBinder      : binding parameter [3] as [BIGINT] - [7]
+2026-12-08 23:16:52.983 DEBUG 19192 --- [           main] org.hibernate.SQL                        : insert into customer (email, name, id) values (?, ?, ?)
+2026-12-08 23:16:52.983 TRACE 19192 --- [           main] o.h.type.descriptor.sql.BasicBinder      : binding parameter [1] as [VARCHAR] - [cust7@example.com]
+2026-12-08 23:16:52.983 TRACE 19192 --- [           main] o.h.type.descriptor.sql.BasicBinder      : binding parameter [2] as [VARCHAR] - [Customer 7]
+2026-12-08 23:16:52.983 TRACE 19192 --- [           main] o.h.type.descriptor.sql.BasicBinder      : binding parameter [3] as [BIGINT] - [8]
+2026-12-08 23:16:52.983 DEBUG 19192 --- [           main] org.hibernate.SQL                        : insert into customer (email, name, id) values (?, ?, ?)
+2026-12-08 23:16:52.984 TRACE 19192 --- [           main] o.h.type.descriptor.sql.BasicBinder      : binding parameter [1] as [VARCHAR] - [cust8@example.com]
+2026-12-08 23:16:52.984 TRACE 19192 --- [           main] o.h.type.descriptor.sql.BasicBinder      : binding parameter [2] as [VARCHAR] - [Customer 8]
+2026-12-08 23:16:52.984 TRACE 19192 --- [           main] o.h.type.descriptor.sql.BasicBinder      : binding parameter [3] as [BIGINT] - [9]
+2026-12-08 23:16:52.984 DEBUG 19192 --- [           main] org.hibernate.SQL                        : insert into customer (email, name, id) values (?, ?, ?)
+2026-12-08 23:16:52.984 TRACE 19192 --- [           main] o.h.type.descriptor.sql.BasicBinder      : binding parameter [1] as [VARCHAR] - [cust9@example.com]
+2026-12-08 23:16:52.984 TRACE 19192 --- [           main] o.h.type.descriptor.sql.BasicBinder      : binding parameter [2] as [VARCHAR] - [Customer 9]
+2026-12-08 23:16:52.984 TRACE 19192 --- [           main] o.h.type.descriptor.sql.BasicBinder      : binding parameter [3] as [BIGINT] - [10]
+2026-12-08 23:16:52.985 DEBUG 19192 --- [           main] org.hibernate.SQL                        : insert into customer_profile (customer_id, loyalty_tier, id) values (?, ?, ?)
+2026-12-08 23:16:52.985 TRACE 19192 --- [           main] o.h.type.descriptor.sql.BasicBinder      : binding parameter [1] as [BIGINT] - [1]
+2026-12-08 23:16:52.986 TRACE 19192 --- [           main] o.h.type.descriptor.sql.BasicBinder      : binding parameter [2] as [VARCHAR] - [GOLD]
+2026-12-08 23:16:52.986 TRACE 19192 --- [           main] o.h.type.descriptor.sql.BasicBinder      : binding parameter [3] as [BIGINT] - [1]
+2026-12-08 23:16:52.986 DEBUG 19192 --- [           main] org.hibernate.SQL                        : insert into customer_profile (customer_id, loyalty_tier, id) values (?, ?, ?)
+2026-12-08 23:16:52.986 TRACE 19192 --- [           main] o.h.type.descriptor.sql.BasicBinder      : binding parameter [1] as [BIGINT] - [2]
+2026-12-08 23:16:52.987 TRACE 19192 --- [           main] o.h.type.descriptor.sql.BasicBinder      : binding parameter [2] as [VARCHAR] - [SILVER]
+2026-12-08 23:16:52.987 TRACE 19192 --- [           main] o.h.type.descriptor.sql.BasicBinder      : binding parameter [3] as [BIGINT] - [2]
+2026-12-08 23:16:52.987 DEBUG 19192 --- [           main] org.hibernate.SQL                        : insert into customer_profile (customer_id, loyalty_tier, id) values (?, ?, ?)
+2026-12-08 23:16:52.987 TRACE 19192 --- [           main] o.h.type.descriptor.sql.BasicBinder      : binding parameter [1] as [BIGINT] - [3]
+2026-12-08 23:16:52.987 TRACE 19192 --- [           main] o.h.type.descriptor.sql.BasicBinder      : binding parameter [2] as [VARCHAR] - [GOLD]
+2026-12-08 23:16:52.987 TRACE 19192 --- [           main] o.h.type.descriptor.sql.BasicBinder      : binding parameter [3] as [BIGINT] - [3]
+2026-12-08 23:16:52.987 DEBUG 19192 --- [           main] org.hibernate.SQL                        : insert into customer_profile (customer_id, loyalty_tier, id) values (?, ?, ?)
+2026-12-08 23:16:52.987 TRACE 19192 --- [           main] o.h.type.descriptor.sql.BasicBinder      : binding parameter [1] as [BIGINT] - [4]
+2026-12-08 23:16:52.987 TRACE 19192 --- [           main] o.h.type.descriptor.sql.BasicBinder      : binding parameter [2] as [VARCHAR] - [SILVER]
+2026-12-08 23:16:52.987 TRACE 19192 --- [           main] o.h.type.descriptor.sql.BasicBinder      : binding parameter [3] as [BIGINT] - [4]
+2026-12-08 23:16:52.988 DEBUG 19192 --- [           main] org.hibernate.SQL                        : insert into customer_profile (customer_id, loyalty_tier, id) values (?, ?, ?)
+2026-12-08 23:16:52.988 TRACE 19192 --- [           main] o.h.type.descriptor.sql.BasicBinder      : binding parameter [1] as [BIGINT] - [5]
+2026-12-08 23:16:52.988 TRACE 19192 --- [           main] o.h.type.descriptor.sql.BasicBinder      : binding parameter [2] as [VARCHAR] - [GOLD]
+2026-12-08 23:16:52.988 TRACE 19192 --- [           main] o.h.type.descriptor.sql.BasicBinder      : binding parameter [3] as [BIGINT] - [5]
+2026-12-08 23:16:52.988 DEBUG 19192 --- [           main] org.hibernate.SQL                        : insert into customer_profile (customer_id, loyalty_tier, id) values (?, ?, ?)
+2026-12-08 23:16:52.988 TRACE 19192 --- [           main] o.h.type.descriptor.sql.BasicBinder      : binding parameter [1] as [BIGINT] - [6]
+2026-12-08 23:16:52.988 TRACE 19192 --- [           main] o.h.type.descriptor.sql.BasicBinder      : binding parameter [2] as [VARCHAR] - [SILVER]
+2026-12-08 23:16:52.988 TRACE 19192 --- [           main] o.h.type.descriptor.sql.BasicBinder      : binding parameter [3] as [BIGINT] - [6]
+2026-12-08 23:16:52.989 DEBUG 19192 --- [           main] org.hibernate.SQL                        : insert into customer_profile (customer_id, loyalty_tier, id) values (?, ?, ?)
+2026-12-08 23:16:52.989 TRACE 19192 --- [           main] o.h.type.descriptor.sql.BasicBinder      : binding parameter [1] as [BIGINT] - [7]
+2026-12-08 23:16:52.989 TRACE 19192 --- [           main] o.h.type.descriptor.sql.BasicBinder      : binding parameter [2] as [VARCHAR] - [GOLD]
+2026-12-08 23:16:52.989 TRACE 19192 --- [           main] o.h.type.descriptor.sql.BasicBinder      : binding parameter [3] as [BIGINT] - [7]
+2026-12-08 23:16:52.989 DEBUG 19192 --- [           main] org.hibernate.SQL                        : insert into customer_profile (customer_id, loyalty_tier, id) values (?, ?, ?)
+2026-12-08 23:16:52.989 TRACE 19192 --- [           main] o.h.type.descriptor.sql.BasicBinder      : binding parameter [1] as [BIGINT] - [8]
+2026-12-08 23:16:52.989 TRACE 19192 --- [           main] o.h.type.descriptor.sql.BasicBinder      : binding parameter [2] as [VARCHAR] - [SILVER]
+2026-12-08 23:16:52.989 TRACE 19192 --- [           main] o.h.type.descriptor.sql.BasicBinder      : binding parameter [3] as [BIGINT] - [8]
+2026-12-08 23:16:52.989 DEBUG 19192 --- [           main] org.hibernate.SQL                        : insert into customer_profile (customer_id, loyalty_tier, id) values (?, ?, ?)
+2026-12-08 23:16:52.989 TRACE 19192 --- [           main] o.h.type.descriptor.sql.BasicBinder      : binding parameter [1] as [BIGINT] - [9]
+2026-12-08 23:16:52.989 TRACE 19192 --- [           main] o.h.type.descriptor.sql.BasicBinder      : binding parameter [2] as [VARCHAR] - [GOLD]
+2026-12-08 23:16:52.989 TRACE 19192 --- [           main] o.h.type.descriptor.sql.BasicBinder      : binding parameter [3] as [BIGINT] - [9]
+2026-12-08 23:16:52.989 DEBUG 19192 --- [           main] org.hibernate.SQL                        : insert into customer_profile (customer_id, loyalty_tier, id) values (?, ?, ?)
+2026-12-08 23:16:52.989 TRACE 19192 --- [           main] o.h.type.descriptor.sql.BasicBinder      : binding parameter [1] as [BIGINT] - [10]
+2026-12-08 23:16:52.990 TRACE 19192 --- [           main] o.h.type.descriptor.sql.BasicBinder      : binding parameter [2] as [VARCHAR] - [SILVER]
+2026-12-08 23:16:52.990 TRACE 19192 --- [           main] o.h.type.descriptor.sql.BasicBinder      : binding parameter [3] as [BIGINT] - [10]
+2026-12-08 23:16:52.991 DEBUG 19192 --- [           main] org.hibernate.SQL                        : insert into orders (created_at, customer_id, order_number, status, id) values (?, ?, ?, ?, ?)
+2026-12-08 23:16:52.993 TRACE 19192 --- [           main] o.h.type.descriptor.sql.BasicBinder      : binding parameter [1] as [TIMESTAMP] - [2026-12-08T17:46:52.901189900Z]
+2026-12-08 23:16:52.994 TRACE 19192 --- [           main] o.h.type.descriptor.sql.BasicBinder      : binding parameter [2] as [BIGINT] - [1]
+2026-12-08 23:16:52.994 TRACE 19192 --- [           main] o.h.type.descriptor.sql.BasicBinder      : binding parameter [3] as [VARCHAR] - [ORD-OPEN-0]
+2026-12-08 23:16:52.994 TRACE 19192 --- [           main] o.h.type.descriptor.sql.BasicBinder      : binding parameter [4] as [VARCHAR] - [OPEN]
+2026-12-08 23:16:52.994 TRACE 19192 --- [           main] o.h.type.descriptor.sql.BasicBinder      : binding parameter [5] as [BIGINT] - [1]
+2026-12-08 23:16:52.994 DEBUG 19192 --- [           main] org.hibernate.SQL                        : insert into orders (created_at, customer_id, order_number, status, id) values (?, ?, ?, ?, ?)
+2026-12-08 23:16:52.994 TRACE 19192 --- [           main] o.h.type.descriptor.sql.BasicBinder      : binding parameter [1] as [TIMESTAMP] - [2026-12-08T17:46:52.910619600Z]
+2026-12-08 23:16:52.994 TRACE 19192 --- [           main] o.h.type.descriptor.sql.BasicBinder      : binding parameter [2] as [BIGINT] - [1]
+2026-12-08 23:16:52.994 TRACE 19192 --- [           main] o.h.type.descriptor.sql.BasicBinder      : binding parameter [3] as [VARCHAR] - [ORD-OPEN-1]
+2026-12-08 23:16:52.995 TRACE 19192 --- [           main] o.h.type.descriptor.sql.BasicBinder      : binding parameter [4] as [VARCHAR] - [OPEN]
+2026-12-08 23:16:52.995 TRACE 19192 --- [           main] o.h.type.descriptor.sql.BasicBinder      : binding parameter [5] as [BIGINT] - [2]
+2026-12-08 23:16:52.995 DEBUG 19192 --- [           main] org.hibernate.SQL                        : insert into orders (created_at, customer_id, order_number, status, id) values (?, ?, ?, ?, ?)
+2026-12-08 23:16:52.995 TRACE 19192 --- [           main] o.h.type.descriptor.sql.BasicBinder      : binding parameter [1] as [TIMESTAMP] - [2026-12-08T17:46:52.913309600Z]
+2026-12-08 23:16:52.995 TRACE 19192 --- [           main] o.h.type.descriptor.sql.BasicBinder      : binding parameter [2] as [BIGINT] - [1]
+2026-12-08 23:16:52.995 TRACE 19192 --- [           main] o.h.type.descriptor.sql.BasicBinder      : binding parameter [3] as [VARCHAR] - [ORD-OPEN-2]
+2026-12-08 23:16:52.995 TRACE 19192 --- [           main] o.h.type.descriptor.sql.BasicBinder      : binding parameter [4] as [VARCHAR] - [OPEN]
+2026-12-08 23:16:52.995 TRACE 19192 --- [           main] o.h.type.descriptor.sql.BasicBinder      : binding parameter [5] as [BIGINT] - [3]
+2026-12-08 23:16:52.995 DEBUG 19192 --- [           main] org.hibernate.SQL                        : insert into orders (created_at, customer_id, order_number, status, id) values (?, ?, ?, ?, ?)
+2026-12-08 23:16:52.996 TRACE 19192 --- [           main] o.h.type.descriptor.sql.BasicBinder      : binding parameter [1] as [TIMESTAMP] - [2026-12-08T17:46:52.915059300Z]
+2026-12-08 23:16:52.996 TRACE 19192 --- [           main] o.h.type.descriptor.sql.BasicBinder      : binding parameter [2] as [BIGINT] - [1]
+2026-12-08 23:16:52.996 TRACE 19192 --- [           main] o.h.type.descriptor.sql.BasicBinder      : binding parameter [3] as [VARCHAR] - [ORD-OPEN-3]
+2026-12-08 23:16:52.996 TRACE 19192 --- [           main] o.h.type.descriptor.sql.BasicBinder      : binding parameter [4] as [VARCHAR] - [OPEN]
+2026-12-08 23:16:52.996 TRACE 19192 --- [           main] o.h.type.descriptor.sql.BasicBinder      : binding parameter [5] as [BIGINT] - [4]
+2026-12-08 23:16:52.996 DEBUG 19192 --- [           main] org.hibernate.SQL                        : insert into orders (created_at, customer_id, order_number, status, id) values (?, ?, ?, ?, ?)
+2026-12-08 23:16:52.996 TRACE 19192 --- [           main] o.h.type.descriptor.sql.BasicBinder      : binding parameter [1] as [TIMESTAMP] - [2026-12-08T17:46:52.916191300Z]
+2026-12-08 23:16:52.996 TRACE 19192 --- [           main] o.h.type.descriptor.sql.BasicBinder      : binding parameter [2] as [BIGINT] - [1]
+2026-12-08 23:16:52.996 TRACE 19192 --- [           main] o.h.type.descriptor.sql.BasicBinder      : binding parameter [3] as [VARCHAR] - [ORD-OPEN-4]
+2026-12-08 23:16:52.997 TRACE 19192 --- [           main] o.h.type.descriptor.sql.BasicBinder      : binding parameter [4] as [VARCHAR] - [OPEN]
+2026-12-08 23:16:52.997 TRACE 19192 --- [           main] o.h.type.descriptor.sql.BasicBinder      : binding parameter [5] as [BIGINT] - [5]
+2026-12-08 23:16:52.997 DEBUG 19192 --- [           main] org.hibernate.SQL                        : insert into orders (created_at, customer_id, order_number, status, id) values (?, ?, ?, ?, ?)
+2026-12-08 23:16:52.997 TRACE 19192 --- [           main] o.h.type.descriptor.sql.BasicBinder      : binding parameter [1] as [TIMESTAMP] - [2026-12-08T17:46:52.917264500Z]
+2026-12-08 23:16:52.997 TRACE 19192 --- [           main] o.h.type.descriptor.sql.BasicBinder      : binding parameter [2] as [BIGINT] - [1]
+2026-12-08 23:16:52.997 TRACE 19192 --- [           main] o.h.type.descriptor.sql.BasicBinder      : binding parameter [3] as [VARCHAR] - [ORD-OPEN-5]
+2026-12-08 23:16:52.997 TRACE 19192 --- [           main] o.h.type.descriptor.sql.BasicBinder      : binding parameter [4] as [VARCHAR] - [OPEN]
+2026-12-08 23:16:52.997 TRACE 19192 --- [           main] o.h.type.descriptor.sql.BasicBinder      : binding parameter [5] as [BIGINT] - [6]
+2026-12-08 23:16:52.997 DEBUG 19192 --- [           main] org.hibernate.SQL                        : insert into orders (created_at, customer_id, order_number, status, id) values (?, ?, ?, ?, ?)
+2026-12-08 23:16:52.997 TRACE 19192 --- [           main] o.h.type.descriptor.sql.BasicBinder      : binding parameter [1] as [TIMESTAMP] - [2026-12-08T17:46:52.918378800Z]
+2026-12-08 23:16:52.998 TRACE 19192 --- [           main] o.h.type.descriptor.sql.BasicBinder      : binding parameter [2] as [BIGINT] - [1]
+2026-12-08 23:16:52.998 TRACE 19192 --- [           main] o.h.type.descriptor.sql.BasicBinder      : binding parameter [3] as [VARCHAR] - [ORD-OPEN-6]
+2026-12-08 23:16:52.998 TRACE 19192 --- [           main] o.h.type.descriptor.sql.BasicBinder      : binding parameter [4] as [VARCHAR] - [OPEN]
+2026-12-08 23:16:52.998 TRACE 19192 --- [           main] o.h.type.descriptor.sql.BasicBinder      : binding parameter [5] as [BIGINT] - [7]
+2026-12-08 23:16:52.998 DEBUG 19192 --- [           main] org.hibernate.SQL                        : insert into orders (created_at, customer_id, order_number, status, id) values (?, ?, ?, ?, ?)
+2026-12-08 23:16:52.998 TRACE 19192 --- [           main] o.h.type.descriptor.sql.BasicBinder      : binding parameter [1] as [TIMESTAMP] - [2026-12-08T17:46:52.919588600Z]
+2026-12-08 23:16:52.998 TRACE 19192 --- [           main] o.h.type.descriptor.sql.BasicBinder      : binding parameter [2] as [BIGINT] - [1]
+2026-12-08 23:16:52.998 TRACE 19192 --- [           main] o.h.type.descriptor.sql.BasicBinder      : binding parameter [3] as [VARCHAR] - [ORD-OPEN-7]
+2026-12-08 23:16:52.998 TRACE 19192 --- [           main] o.h.type.descriptor.sql.BasicBinder      : binding parameter [4] as [VARCHAR] - [OPEN]
+2026-12-08 23:16:52.998 TRACE 19192 --- [           main] o.h.type.descriptor.sql.BasicBinder      : binding parameter [5] as [BIGINT] - [8]
+2026-12-08 23:16:52.998 DEBUG 19192 --- [           main] org.hibernate.SQL                        : insert into orders (created_at, customer_id, order_number, status, id) values (?, ?, ?, ?, ?)
+2026-12-08 23:16:52.998 TRACE 19192 --- [           main] o.h.type.descriptor.sql.BasicBinder      : binding parameter [1] as [TIMESTAMP] - [2026-12-08T17:46:52.920262200Z]
+2026-12-08 23:16:52.998 TRACE 19192 --- [           main] o.h.type.descriptor.sql.BasicBinder      : binding parameter [2] as [BIGINT] - [1]
+2026-12-08 23:16:52.998 TRACE 19192 --- [           main] o.h.type.descriptor.sql.BasicBinder      : binding parameter [3] as [VARCHAR] - [ORD-OPEN-8]
+2026-12-08 23:16:52.998 TRACE 19192 --- [           main] o.h.type.descriptor.sql.BasicBinder      : binding parameter [4] as [VARCHAR] - [OPEN]
+2026-12-08 23:16:52.999 TRACE 19192 --- [           main] o.h.type.descriptor.sql.BasicBinder      : binding parameter [5] as [BIGINT] - [9]
+2026-12-08 23:16:52.999 DEBUG 19192 --- [           main] org.hibernate.SQL                        : insert into orders (created_at, customer_id, order_number, status, id) values (?, ?, ?, ?, ?)
+2026-12-08 23:16:52.999 TRACE 19192 --- [           main] o.h.type.descriptor.sql.BasicBinder      : binding parameter [1] as [TIMESTAMP] - [2026-12-08T17:46:52.922813300Z]
+2026-12-08 23:16:52.999 TRACE 19192 --- [           main] o.h.type.descriptor.sql.BasicBinder      : binding parameter [2] as [BIGINT] - [1]
+2026-12-08 23:16:52.999 TRACE 19192 --- [           main] o.h.type.descriptor.sql.BasicBinder      : binding parameter [3] as [VARCHAR] - [ORD-OPEN-9]
+2026-12-08 23:16:52.999 TRACE 19192 --- [           main] o.h.type.descriptor.sql.BasicBinder      : binding parameter [4] as [VARCHAR] - [OPEN]
+2026-12-08 23:16:52.999 TRACE 19192 --- [           main] o.h.type.descriptor.sql.BasicBinder      : binding parameter [5] as [BIGINT] - [10]
+2026-12-08 23:16:52.999 DEBUG 19192 --- [           main] org.hibernate.SQL                        : insert into orders (created_at, customer_id, order_number, status, id) values (?, ?, ?, ?, ?)
+2026-12-08 23:16:52.999 TRACE 19192 --- [           main] o.h.type.descriptor.sql.BasicBinder      : binding parameter [1] as [TIMESTAMP] - [2026-12-08T17:46:52.923885200Z]
+2026-12-08 23:16:52.999 TRACE 19192 --- [           main] o.h.type.descriptor.sql.BasicBinder      : binding parameter [2] as [BIGINT] - [1]
+2026-12-08 23:16:52.999 TRACE 19192 --- [           main] o.h.type.descriptor.sql.BasicBinder      : binding parameter [3] as [VARCHAR] - [ORD-TOONE-0]
+2026-12-08 23:16:52.999 TRACE 19192 --- [           main] o.h.type.descriptor.sql.BasicBinder      : binding parameter [4] as [VARCHAR] - [TO_ONE]
+2026-12-08 23:16:52.999 TRACE 19192 --- [           main] o.h.type.descriptor.sql.BasicBinder      : binding parameter [5] as [BIGINT] - [11]
+2026-12-08 23:16:52.999 DEBUG 19192 --- [           main] org.hibernate.SQL                        : insert into orders (created_at, customer_id, order_number, status, id) values (?, ?, ?, ?, ?)
+2026-12-08 23:16:53.000 TRACE 19192 --- [           main] o.h.type.descriptor.sql.BasicBinder      : binding parameter [1] as [TIMESTAMP] - [2026-12-08T17:46:52.924404700Z]
+2026-12-08 23:16:53.000 TRACE 19192 --- [           main] o.h.type.descriptor.sql.BasicBinder      : binding parameter [2] as [BIGINT] - [2]
+2026-12-08 23:16:53.000 TRACE 19192 --- [           main] o.h.type.descriptor.sql.BasicBinder      : binding parameter [3] as [VARCHAR] - [ORD-TOONE-1]
+2026-12-08 23:16:53.000 TRACE 19192 --- [           main] o.h.type.descriptor.sql.BasicBinder      : binding parameter [4] as [VARCHAR] - [TO_ONE]
+2026-12-08 23:16:53.000 TRACE 19192 --- [           main] o.h.type.descriptor.sql.BasicBinder      : binding parameter [5] as [BIGINT] - [12]
+2026-12-08 23:16:53.000 DEBUG 19192 --- [           main] org.hibernate.SQL                        : insert into orders (created_at, customer_id, order_number, status, id) values (?, ?, ?, ?, ?)
+2026-12-08 23:16:53.000 TRACE 19192 --- [           main] o.h.type.descriptor.sql.BasicBinder      : binding parameter [1] as [TIMESTAMP] - [2026-12-08T17:46:52.924943600Z]
+2026-12-08 23:16:53.000 TRACE 19192 --- [           main] o.h.type.descriptor.sql.BasicBinder      : binding parameter [2] as [BIGINT] - [3]
+2026-12-08 23:16:53.000 TRACE 19192 --- [           main] o.h.type.descriptor.sql.BasicBinder      : binding parameter [3] as [VARCHAR] - [ORD-TOONE-2]
+2026-12-08 23:16:53.000 TRACE 19192 --- [           main] o.h.type.descriptor.sql.BasicBinder      : binding parameter [4] as [VARCHAR] - [TO_ONE]
+2026-12-08 23:16:53.001 TRACE 19192 --- [           main] o.h.type.descriptor.sql.BasicBinder      : binding parameter [5] as [BIGINT] - [13]
+2026-12-08 23:16:53.001 DEBUG 19192 --- [           main] org.hibernate.SQL                        : insert into orders (created_at, customer_id, order_number, status, id) values (?, ?, ?, ?, ?)
+2026-12-08 23:16:53.001 TRACE 19192 --- [           main] o.h.type.descriptor.sql.BasicBinder      : binding parameter [1] as [TIMESTAMP] - [2026-12-08T17:46:52.925479500Z]
+2026-12-08 23:16:53.001 TRACE 19192 --- [           main] o.h.type.descriptor.sql.BasicBinder      : binding parameter [2] as [BIGINT] - [4]
+2026-12-08 23:16:53.001 TRACE 19192 --- [           main] o.h.type.descriptor.sql.BasicBinder      : binding parameter [3] as [VARCHAR] - [ORD-TOONE-3]
+2026-12-08 23:16:53.001 TRACE 19192 --- [           main] o.h.type.descriptor.sql.BasicBinder      : binding parameter [4] as [VARCHAR] - [TO_ONE]
+2026-12-08 23:16:53.001 TRACE 19192 --- [           main] o.h.type.descriptor.sql.BasicBinder      : binding parameter [5] as [BIGINT] - [14]
+2026-12-08 23:16:53.002 DEBUG 19192 --- [           main] org.hibernate.SQL                        : insert into orders (created_at, customer_id, order_number, status, id) values (?, ?, ?, ?, ?)
+2026-12-08 23:16:53.002 TRACE 19192 --- [           main] o.h.type.descriptor.sql.BasicBinder      : binding parameter [1] as [TIMESTAMP] - [2026-12-08T17:46:52.926081600Z]
+2026-12-08 23:16:53.002 TRACE 19192 --- [           main] o.h.type.descriptor.sql.BasicBinder      : binding parameter [2] as [BIGINT] - [5]
+2026-12-08 23:16:53.002 TRACE 19192 --- [           main] o.h.type.descriptor.sql.BasicBinder      : binding parameter [3] as [VARCHAR] - [ORD-TOONE-4]
+2026-12-08 23:16:53.002 TRACE 19192 --- [           main] o.h.type.descriptor.sql.BasicBinder      : binding parameter [4] as [VARCHAR] - [TO_ONE]
+2026-12-08 23:16:53.002 TRACE 19192 --- [           main] o.h.type.descriptor.sql.BasicBinder      : binding parameter [5] as [BIGINT] - [15]
+2026-12-08 23:16:53.004 DEBUG 19192 --- [           main] org.hibernate.SQL                        : insert into orders (created_at, customer_id, order_number, status, id) values (?, ?, ?, ?, ?)
+2026-12-08 23:16:53.005 TRACE 19192 --- [           main] o.h.type.descriptor.sql.BasicBinder      : binding parameter [1] as [TIMESTAMP] - [2026-12-08T17:46:52.926081600Z]
+2026-12-08 23:16:53.005 TRACE 19192 --- [           main] o.h.type.descriptor.sql.BasicBinder      : binding parameter [2] as [BIGINT] - [6]
+2026-12-08 23:16:53.005 TRACE 19192 --- [           main] o.h.type.descriptor.sql.BasicBinder      : binding parameter [3] as [VARCHAR] - [ORD-TOONE-5]
+2026-12-08 23:16:53.005 TRACE 19192 --- [           main] o.h.type.descriptor.sql.BasicBinder      : binding parameter [4] as [VARCHAR] - [TO_ONE]
+2026-12-08 23:16:53.005 TRACE 19192 --- [           main] o.h.type.descriptor.sql.BasicBinder      : binding parameter [5] as [BIGINT] - [16]
+2026-12-08 23:16:53.005 DEBUG 19192 --- [           main] org.hibernate.SQL                        : insert into orders (created_at, customer_id, order_number, status, id) values (?, ?, ?, ?, ?)
+2026-12-08 23:16:53.005 TRACE 19192 --- [           main] o.h.type.descriptor.sql.BasicBinder      : binding parameter [1] as [TIMESTAMP] - [2026-12-08T17:46:52.926081600Z]
+2026-12-08 23:16:53.006 TRACE 19192 --- [           main] o.h.type.descriptor.sql.BasicBinder      : binding parameter [2] as [BIGINT] - [7]
+2026-12-08 23:16:53.006 TRACE 19192 --- [           main] o.h.type.descriptor.sql.BasicBinder      : binding parameter [3] as [VARCHAR] - [ORD-TOONE-6]
+2026-12-08 23:16:53.006 TRACE 19192 --- [           main] o.h.type.descriptor.sql.BasicBinder      : binding parameter [4] as [VARCHAR] - [TO_ONE]
+2026-12-08 23:16:53.006 TRACE 19192 --- [           main] o.h.type.descriptor.sql.BasicBinder      : binding parameter [5] as [BIGINT] - [17]
+2026-12-08 23:16:53.006 DEBUG 19192 --- [           main] org.hibernate.SQL                        : insert into orders (created_at, customer_id, order_number, status, id) values (?, ?, ?, ?, ?)
+2026-12-08 23:16:53.006 TRACE 19192 --- [           main] o.h.type.descriptor.sql.BasicBinder      : binding parameter [1] as [TIMESTAMP] - [2026-12-08T17:46:52.927091200Z]
+2026-12-08 23:16:53.006 TRACE 19192 --- [           main] o.h.type.descriptor.sql.BasicBinder      : binding parameter [2] as [BIGINT] - [8]
+2026-12-08 23:16:53.006 TRACE 19192 --- [           main] o.h.type.descriptor.sql.BasicBinder      : binding parameter [3] as [VARCHAR] - [ORD-TOONE-7]
+2026-12-08 23:16:53.006 TRACE 19192 --- [           main] o.h.type.descriptor.sql.BasicBinder      : binding parameter [4] as [VARCHAR] - [TO_ONE]
+2026-12-08 23:16:53.006 TRACE 19192 --- [           main] o.h.type.descriptor.sql.BasicBinder      : binding parameter [5] as [BIGINT] - [18]
+2026-12-08 23:16:53.006 DEBUG 19192 --- [           main] org.hibernate.SQL                        : insert into orders (created_at, customer_id, order_number, status, id) values (?, ?, ?, ?, ?)
+2026-12-08 23:16:53.006 TRACE 19192 --- [           main] o.h.type.descriptor.sql.BasicBinder      : binding parameter [1] as [TIMESTAMP] - [2026-12-08T17:46:52.927091200Z]
+2026-12-08 23:16:53.006 TRACE 19192 --- [           main] o.h.type.descriptor.sql.BasicBinder      : binding parameter [2] as [BIGINT] - [1]
+2026-12-08 23:16:53.006 TRACE 19192 --- [           main] o.h.type.descriptor.sql.BasicBinder      : binding parameter [3] as [VARCHAR] - [ORD-NESTED-0]
+2026-12-08 23:16:53.006 TRACE 19192 --- [           main] o.h.type.descriptor.sql.BasicBinder      : binding parameter [4] as [VARCHAR] - [NESTED]
+2026-12-08 23:16:53.006 TRACE 19192 --- [           main] o.h.type.descriptor.sql.BasicBinder      : binding parameter [5] as [BIGINT] - [19]
+2026-12-08 23:16:53.007 DEBUG 19192 --- [           main] org.hibernate.SQL                        : insert into orders (created_at, customer_id, order_number, status, id) values (?, ?, ?, ?, ?)
+2026-12-08 23:16:53.007 TRACE 19192 --- [           main] o.h.type.descriptor.sql.BasicBinder      : binding parameter [1] as [TIMESTAMP] - [2026-12-08T17:46:52.927091200Z]
+2026-12-08 23:16:53.007 TRACE 19192 --- [           main] o.h.type.descriptor.sql.BasicBinder      : binding parameter [2] as [BIGINT] - [1]
+2026-12-08 23:16:53.007 TRACE 19192 --- [           main] o.h.type.descriptor.sql.BasicBinder      : binding parameter [3] as [VARCHAR] - [ORD-NESTED-1]
+2026-12-08 23:16:53.007 TRACE 19192 --- [           main] o.h.type.descriptor.sql.BasicBinder      : binding parameter [4] as [VARCHAR] - [NESTED]
+2026-12-08 23:16:53.007 TRACE 19192 --- [           main] o.h.type.descriptor.sql.BasicBinder      : binding parameter [5] as [BIGINT] - [20]
+2026-12-08 23:16:53.007 DEBUG 19192 --- [           main] org.hibernate.SQL                        : insert into orders (created_at, customer_id, order_number, status, id) values (?, ?, ?, ?, ?)
+2026-12-08 23:16:53.007 TRACE 19192 --- [           main] o.h.type.descriptor.sql.BasicBinder      : binding parameter [1] as [TIMESTAMP] - [2026-12-08T17:46:52.928092900Z]
+2026-12-08 23:16:53.007 TRACE 19192 --- [           main] o.h.type.descriptor.sql.BasicBinder      : binding parameter [2] as [BIGINT] - [1]
+2026-12-08 23:16:53.007 TRACE 19192 --- [           main] o.h.type.descriptor.sql.BasicBinder      : binding parameter [3] as [VARCHAR] - [ORD-NESTED-2]
+2026-12-08 23:16:53.007 TRACE 19192 --- [           main] o.h.type.descriptor.sql.BasicBinder      : binding parameter [4] as [VARCHAR] - [NESTED]
+2026-12-08 23:16:53.007 TRACE 19192 --- [           main] o.h.type.descriptor.sql.BasicBinder      : binding parameter [5] as [BIGINT] - [21]
+2026-12-08 23:16:53.007 DEBUG 19192 --- [           main] org.hibernate.SQL                        : insert into orders (created_at, customer_id, order_number, status, id) values (?, ?, ?, ?, ?)
+2026-12-08 23:16:53.007 TRACE 19192 --- [           main] o.h.type.descriptor.sql.BasicBinder      : binding parameter [1] as [TIMESTAMP] - [2026-12-08T17:46:52.928092900Z]
+2026-12-08 23:16:53.007 TRACE 19192 --- [           main] o.h.type.descriptor.sql.BasicBinder      : binding parameter [2] as [BIGINT] - [1]
+2026-12-08 23:16:53.007 TRACE 19192 --- [           main] o.h.type.descriptor.sql.BasicBinder      : binding parameter [3] as [VARCHAR] - [ORD-NESTED-3]
+2026-12-08 23:16:53.007 TRACE 19192 --- [           main] o.h.type.descriptor.sql.BasicBinder      : binding parameter [4] as [VARCHAR] - [NESTED]
+2026-12-08 23:16:53.007 TRACE 19192 --- [           main] o.h.type.descriptor.sql.BasicBinder      : binding parameter [5] as [BIGINT] - [22]
+2026-12-08 23:16:53.007 DEBUG 19192 --- [           main] org.hibernate.SQL                        : insert into orders (created_at, customer_id, order_number, status, id) values (?, ?, ?, ?, ?)
+2026-12-08 23:16:53.007 TRACE 19192 --- [           main] o.h.type.descriptor.sql.BasicBinder      : binding parameter [1] as [TIMESTAMP] - [2026-12-08T17:46:52.929091400Z]
+2026-12-08 23:16:53.007 TRACE 19192 --- [           main] o.h.type.descriptor.sql.BasicBinder      : binding parameter [2] as [BIGINT] - [1]
+2026-12-08 23:16:53.007 TRACE 19192 --- [           main] o.h.type.descriptor.sql.BasicBinder      : binding parameter [3] as [VARCHAR] - [ORD-NESTED-4]
+2026-12-08 23:16:53.007 TRACE 19192 --- [           main] o.h.type.descriptor.sql.BasicBinder      : binding parameter [4] as [VARCHAR] - [NESTED]
+2026-12-08 23:16:53.007 TRACE 19192 --- [           main] o.h.type.descriptor.sql.BasicBinder      : binding parameter [5] as [BIGINT] - [23]
+2026-12-08 23:16:53.007 DEBUG 19192 --- [           main] org.hibernate.SQL                        : insert into orders (created_at, customer_id, order_number, status, id) values (?, ?, ?, ?, ?)
+2026-12-08 23:16:53.007 TRACE 19192 --- [           main] o.h.type.descriptor.sql.BasicBinder      : binding parameter [1] as [TIMESTAMP] - [2026-12-08T17:46:52.929091400Z]
+2026-12-08 23:16:53.007 TRACE 19192 --- [           main] o.h.type.descriptor.sql.BasicBinder      : binding parameter [2] as [BIGINT] - [1]
+2026-12-08 23:16:53.007 TRACE 19192 --- [           main] o.h.type.descriptor.sql.BasicBinder      : binding parameter [3] as [VARCHAR] - [ORD-NESTED-5]
+2026-12-08 23:16:53.007 TRACE 19192 --- [           main] o.h.type.descriptor.sql.BasicBinder      : binding parameter [4] as [VARCHAR] - [NESTED]
+2026-12-08 23:16:53.009 TRACE 19192 --- [           main] o.h.type.descriptor.sql.BasicBinder      : binding parameter [5] as [BIGINT] - [24]
+2026-12-08 23:16:53.009 DEBUG 19192 --- [           main] org.hibernate.SQL                        : insert into orders (created_at, customer_id, order_number, status, id) values (?, ?, ?, ?, ?)
+2026-12-08 23:16:53.009 TRACE 19192 --- [           main] o.h.type.descriptor.sql.BasicBinder      : binding parameter [1] as [TIMESTAMP] - [2026-12-08T17:46:52.930093500Z]
+2026-12-08 23:16:53.009 TRACE 19192 --- [           main] o.h.type.descriptor.sql.BasicBinder      : binding parameter [2] as [BIGINT] - [1]
+2026-12-08 23:16:53.009 TRACE 19192 --- [           main] o.h.type.descriptor.sql.BasicBinder      : binding parameter [3] as [VARCHAR] - [ORD-NESTED-6]
+2026-12-08 23:16:53.009 TRACE 19192 --- [           main] o.h.type.descriptor.sql.BasicBinder      : binding parameter [4] as [VARCHAR] - [NESTED]
+2026-12-08 23:16:53.009 TRACE 19192 --- [           main] o.h.type.descriptor.sql.BasicBinder      : binding parameter [5] as [BIGINT] - [25]
+2026-12-08 23:16:53.017 DEBUG 19192 --- [           main] org.hibernate.SQL                        : insert into orders (created_at, customer_id, order_number, status, id) values (?, ?, ?, ?, ?)
+2026-12-08 23:16:53.017 TRACE 19192 --- [           main] o.h.type.descriptor.sql.BasicBinder      : binding parameter [1] as [TIMESTAMP] - [2026-12-08T17:46:52.930093500Z]
+2026-12-08 23:16:53.017 TRACE 19192 --- [           main] o.h.type.descriptor.sql.BasicBinder      : binding parameter [2] as [BIGINT] - [1]
+2026-12-08 23:16:53.017 TRACE 19192 --- [           main] o.h.type.descriptor.sql.BasicBinder      : binding parameter [3] as [VARCHAR] - [ORD-NESTED-7]
+2026-12-08 23:16:53.017 TRACE 19192 --- [           main] o.h.type.descriptor.sql.BasicBinder      : binding parameter [4] as [VARCHAR] - [NESTED]
+2026-12-08 23:16:53.017 TRACE 19192 --- [           main] o.h.type.descriptor.sql.BasicBinder      : binding parameter [5] as [BIGINT] - [26]
+2026-12-08 23:16:53.018 DEBUG 19192 --- [           main] org.hibernate.SQL                        : insert into order_item (order_id, product_id, quantity, unit_price, id) values (?, ?, ?, ?, ?)
+2026-12-08 23:16:53.018 TRACE 19192 --- [           main] o.h.type.descriptor.sql.BasicBinder      : binding parameter [1] as [BIGINT] - [1]
+2026-12-08 23:16:53.018 TRACE 19192 --- [           main] o.h.type.descriptor.sql.BasicBinder      : binding parameter [2] as [BIGINT] - [1]
+2026-12-08 23:16:53.019 TRACE 19192 --- [           main] o.h.type.descriptor.sql.BasicBinder      : binding parameter [3] as [INTEGER] - [2]
+2026-12-08 23:16:53.019 TRACE 19192 --- [           main] o.h.type.descriptor.sql.BasicBinder      : binding parameter [4] as [NUMERIC] - [19.99]
+2026-12-08 23:16:53.019 TRACE 19192 --- [           main] o.h.type.descriptor.sql.BasicBinder      : binding parameter [5] as [BIGINT] - [1]
+2026-12-08 23:16:53.019 DEBUG 19192 --- [           main] org.hibernate.SQL                        : insert into order_item (order_id, product_id, quantity, unit_price, id) values (?, ?, ?, ?, ?)
+2026-12-08 23:16:53.020 TRACE 19192 --- [           main] o.h.type.descriptor.sql.BasicBinder      : binding parameter [1] as [BIGINT] - [2]
+2026-12-08 23:16:53.020 TRACE 19192 --- [           main] o.h.type.descriptor.sql.BasicBinder      : binding parameter [2] as [BIGINT] - [2]
+2026-12-08 23:16:53.020 TRACE 19192 --- [           main] o.h.type.descriptor.sql.BasicBinder      : binding parameter [3] as [INTEGER] - [2]
+2026-12-08 23:16:53.020 TRACE 19192 --- [           main] o.h.type.descriptor.sql.BasicBinder      : binding parameter [4] as [NUMERIC] - [19.99]
+2026-12-08 23:16:53.020 TRACE 19192 --- [           main] o.h.type.descriptor.sql.BasicBinder      : binding parameter [5] as [BIGINT] - [2]
+2026-12-08 23:16:53.020 DEBUG 19192 --- [           main] org.hibernate.SQL                        : insert into order_item (order_id, product_id, quantity, unit_price, id) values (?, ?, ?, ?, ?)
+2026-12-08 23:16:53.020 TRACE 19192 --- [           main] o.h.type.descriptor.sql.BasicBinder      : binding parameter [1] as [BIGINT] - [3]
+2026-12-08 23:16:53.020 TRACE 19192 --- [           main] o.h.type.descriptor.sql.BasicBinder      : binding parameter [2] as [BIGINT] - [3]
+2026-12-08 23:16:53.020 TRACE 19192 --- [           main] o.h.type.descriptor.sql.BasicBinder      : binding parameter [3] as [INTEGER] - [2]
+2026-12-08 23:16:53.020 TRACE 19192 --- [           main] o.h.type.descriptor.sql.BasicBinder      : binding parameter [4] as [NUMERIC] - [19.99]
+2026-12-08 23:16:53.020 TRACE 19192 --- [           main] o.h.type.descriptor.sql.BasicBinder      : binding parameter [5] as [BIGINT] - [3]
+2026-12-08 23:16:53.021 DEBUG 19192 --- [           main] org.hibernate.SQL                        : insert into order_item (order_id, product_id, quantity, unit_price, id) values (?, ?, ?, ?, ?)
+2026-12-08 23:16:53.021 TRACE 19192 --- [           main] o.h.type.descriptor.sql.BasicBinder      : binding parameter [1] as [BIGINT] - [4]
+2026-12-08 23:16:53.021 TRACE 19192 --- [           main] o.h.type.descriptor.sql.BasicBinder      : binding parameter [2] as [BIGINT] - [4]
+2026-12-08 23:16:53.021 TRACE 19192 --- [           main] o.h.type.descriptor.sql.BasicBinder      : binding parameter [3] as [INTEGER] - [2]
+2026-12-08 23:16:53.021 TRACE 19192 --- [           main] o.h.type.descriptor.sql.BasicBinder      : binding parameter [4] as [NUMERIC] - [19.99]
+2026-12-08 23:16:53.021 TRACE 19192 --- [           main] o.h.type.descriptor.sql.BasicBinder      : binding parameter [5] as [BIGINT] - [4]
+2026-12-08 23:16:53.021 DEBUG 19192 --- [           main] org.hibernate.SQL                        : insert into order_item (order_id, product_id, quantity, unit_price, id) values (?, ?, ?, ?, ?)
+2026-12-08 23:16:53.021 TRACE 19192 --- [           main] o.h.type.descriptor.sql.BasicBinder      : binding parameter [1] as [BIGINT] - [5]
+2026-12-08 23:16:53.021 TRACE 19192 --- [           main] o.h.type.descriptor.sql.BasicBinder      : binding parameter [2] as [BIGINT] - [5]
+2026-12-08 23:16:53.021 TRACE 19192 --- [           main] o.h.type.descriptor.sql.BasicBinder      : binding parameter [3] as [INTEGER] - [2]
+2026-12-08 23:16:53.021 TRACE 19192 --- [           main] o.h.type.descriptor.sql.BasicBinder      : binding parameter [4] as [NUMERIC] - [19.99]
+2026-12-08 23:16:53.021 TRACE 19192 --- [           main] o.h.type.descriptor.sql.BasicBinder      : binding parameter [5] as [BIGINT] - [5]
+2026-12-08 23:16:53.021 DEBUG 19192 --- [           main] org.hibernate.SQL                        : insert into order_item (order_id, product_id, quantity, unit_price, id) values (?, ?, ?, ?, ?)
+2026-12-08 23:16:53.022 TRACE 19192 --- [           main] o.h.type.descriptor.sql.BasicBinder      : binding parameter [1] as [BIGINT] - [6]
+2026-12-08 23:16:53.022 TRACE 19192 --- [           main] o.h.type.descriptor.sql.BasicBinder      : binding parameter [2] as [BIGINT] - [6]
+2026-12-08 23:16:53.022 TRACE 19192 --- [           main] o.h.type.descriptor.sql.BasicBinder      : binding parameter [3] as [INTEGER] - [2]
+2026-12-08 23:16:53.022 TRACE 19192 --- [           main] o.h.type.descriptor.sql.BasicBinder      : binding parameter [4] as [NUMERIC] - [19.99]
+2026-12-08 23:16:53.022 TRACE 19192 --- [           main] o.h.type.descriptor.sql.BasicBinder      : binding parameter [5] as [BIGINT] - [6]
+2026-12-08 23:16:53.022 DEBUG 19192 --- [           main] org.hibernate.SQL                        : insert into order_item (order_id, product_id, quantity, unit_price, id) values (?, ?, ?, ?, ?)
+2026-12-08 23:16:53.022 TRACE 19192 --- [           main] o.h.type.descriptor.sql.BasicBinder      : binding parameter [1] as [BIGINT] - [7]
+2026-12-08 23:16:53.022 TRACE 19192 --- [           main] o.h.type.descriptor.sql.BasicBinder      : binding parameter [2] as [BIGINT] - [7]
+2026-12-08 23:16:53.022 TRACE 19192 --- [           main] o.h.type.descriptor.sql.BasicBinder      : binding parameter [3] as [INTEGER] - [2]
+2026-12-08 23:16:53.022 TRACE 19192 --- [           main] o.h.type.descriptor.sql.BasicBinder      : binding parameter [4] as [NUMERIC] - [19.99]
+2026-12-08 23:16:53.022 TRACE 19192 --- [           main] o.h.type.descriptor.sql.BasicBinder      : binding parameter [5] as [BIGINT] - [7]
+2026-12-08 23:16:53.022 DEBUG 19192 --- [           main] org.hibernate.SQL                        : insert into order_item (order_id, product_id, quantity, unit_price, id) values (?, ?, ?, ?, ?)
+2026-12-08 23:16:53.022 TRACE 19192 --- [           main] o.h.type.descriptor.sql.BasicBinder      : binding parameter [1] as [BIGINT] - [8]
+2026-12-08 23:16:53.022 TRACE 19192 --- [           main] o.h.type.descriptor.sql.BasicBinder      : binding parameter [2] as [BIGINT] - [8]
+2026-12-08 23:16:53.023 TRACE 19192 --- [           main] o.h.type.descriptor.sql.BasicBinder      : binding parameter [3] as [INTEGER] - [2]
+2026-12-08 23:16:53.023 TRACE 19192 --- [           main] o.h.type.descriptor.sql.BasicBinder      : binding parameter [4] as [NUMERIC] - [19.99]
+2026-12-08 23:16:53.023 TRACE 19192 --- [           main] o.h.type.descriptor.sql.BasicBinder      : binding parameter [5] as [BIGINT] - [8]
+2026-12-08 23:16:53.023 DEBUG 19192 --- [           main] org.hibernate.SQL                        : insert into order_item (order_id, product_id, quantity, unit_price, id) values (?, ?, ?, ?, ?)
+2026-12-08 23:16:53.023 TRACE 19192 --- [           main] o.h.type.descriptor.sql.BasicBinder      : binding parameter [1] as [BIGINT] - [9]
+2026-12-08 23:16:53.023 TRACE 19192 --- [           main] o.h.type.descriptor.sql.BasicBinder      : binding parameter [2] as [BIGINT] - [9]
+2026-12-08 23:16:53.023 TRACE 19192 --- [           main] o.h.type.descriptor.sql.BasicBinder      : binding parameter [3] as [INTEGER] - [2]
+2026-12-08 23:16:53.023 TRACE 19192 --- [           main] o.h.type.descriptor.sql.BasicBinder      : binding parameter [4] as [NUMERIC] - [19.99]
+2026-12-08 23:16:53.023 TRACE 19192 --- [           main] o.h.type.descriptor.sql.BasicBinder      : binding parameter [5] as [BIGINT] - [9]
+2026-12-08 23:16:53.023 DEBUG 19192 --- [           main] org.hibernate.SQL                        : insert into order_item (order_id, product_id, quantity, unit_price, id) values (?, ?, ?, ?, ?)
+2026-12-08 23:16:53.023 TRACE 19192 --- [           main] o.h.type.descriptor.sql.BasicBinder      : binding parameter [1] as [BIGINT] - [10]
+2026-12-08 23:16:53.023 TRACE 19192 --- [           main] o.h.type.descriptor.sql.BasicBinder      : binding parameter [2] as [BIGINT] - [10]
+2026-12-08 23:16:53.023 TRACE 19192 --- [           main] o.h.type.descriptor.sql.BasicBinder      : binding parameter [3] as [INTEGER] - [2]
+2026-12-08 23:16:53.023 TRACE 19192 --- [           main] o.h.type.descriptor.sql.BasicBinder      : binding parameter [4] as [NUMERIC] - [19.99]
+2026-12-08 23:16:53.023 TRACE 19192 --- [           main] o.h.type.descriptor.sql.BasicBinder      : binding parameter [5] as [BIGINT] - [10]
+2026-12-08 23:16:53.023 DEBUG 19192 --- [           main] org.hibernate.SQL                        : insert into order_item (order_id, product_id, quantity, unit_price, id) values (?, ?, ?, ?, ?)
+2026-12-08 23:16:53.023 TRACE 19192 --- [           main] o.h.type.descriptor.sql.BasicBinder      : binding parameter [1] as [BIGINT] - [19]
+2026-12-08 23:16:53.023 TRACE 19192 --- [           main] o.h.type.descriptor.sql.BasicBinder      : binding parameter [2] as [BIGINT] - [1]
+2026-12-08 23:16:53.024 TRACE 19192 --- [           main] o.h.type.descriptor.sql.BasicBinder      : binding parameter [3] as [INTEGER] - [1]
+2026-12-08 23:16:53.024 TRACE 19192 --- [           main] o.h.type.descriptor.sql.BasicBinder      : binding parameter [4] as [NUMERIC] - [9.99]
+2026-12-08 23:16:53.024 TRACE 19192 --- [           main] o.h.type.descriptor.sql.BasicBinder      : binding parameter [5] as [BIGINT] - [11]
+2026-12-08 23:16:53.024 DEBUG 19192 --- [           main] org.hibernate.SQL                        : insert into order_item (order_id, product_id, quantity, unit_price, id) values (?, ?, ?, ?, ?)
+2026-12-08 23:16:53.024 TRACE 19192 --- [           main] o.h.type.descriptor.sql.BasicBinder      : binding parameter [1] as [BIGINT] - [20]
+2026-12-08 23:16:53.024 TRACE 19192 --- [           main] o.h.type.descriptor.sql.BasicBinder      : binding parameter [2] as [BIGINT] - [2]
+2026-12-08 23:16:53.024 TRACE 19192 --- [           main] o.h.type.descriptor.sql.BasicBinder      : binding parameter [3] as [INTEGER] - [1]
+2026-12-08 23:16:53.024 TRACE 19192 --- [           main] o.h.type.descriptor.sql.BasicBinder      : binding parameter [4] as [NUMERIC] - [9.99]
+2026-12-08 23:16:53.024 TRACE 19192 --- [           main] o.h.type.descriptor.sql.BasicBinder      : binding parameter [5] as [BIGINT] - [12]
+2026-12-08 23:16:53.024 DEBUG 19192 --- [           main] org.hibernate.SQL                        : insert into order_item (order_id, product_id, quantity, unit_price, id) values (?, ?, ?, ?, ?)
+2026-12-08 23:16:53.024 TRACE 19192 --- [           main] o.h.type.descriptor.sql.BasicBinder      : binding parameter [1] as [BIGINT] - [21]
+2026-12-08 23:16:53.024 TRACE 19192 --- [           main] o.h.type.descriptor.sql.BasicBinder      : binding parameter [2] as [BIGINT] - [3]
+2026-12-08 23:16:53.024 TRACE 19192 --- [           main] o.h.type.descriptor.sql.BasicBinder      : binding parameter [3] as [INTEGER] - [1]
+2026-12-08 23:16:53.024 TRACE 19192 --- [           main] o.h.type.descriptor.sql.BasicBinder      : binding parameter [4] as [NUMERIC] - [9.99]
+2026-12-08 23:16:53.024 TRACE 19192 --- [           main] o.h.type.descriptor.sql.BasicBinder      : binding parameter [5] as [BIGINT] - [13]
+2026-12-08 23:16:53.024 DEBUG 19192 --- [           main] org.hibernate.SQL                        : insert into order_item (order_id, product_id, quantity, unit_price, id) values (?, ?, ?, ?, ?)
+2026-12-08 23:16:53.024 TRACE 19192 --- [           main] o.h.type.descriptor.sql.BasicBinder      : binding parameter [1] as [BIGINT] - [22]
+2026-12-08 23:16:53.024 TRACE 19192 --- [           main] o.h.type.descriptor.sql.BasicBinder      : binding parameter [2] as [BIGINT] - [4]
+2026-12-08 23:16:53.024 TRACE 19192 --- [           main] o.h.type.descriptor.sql.BasicBinder      : binding parameter [3] as [INTEGER] - [1]
+2026-12-08 23:16:53.024 TRACE 19192 --- [           main] o.h.type.descriptor.sql.BasicBinder      : binding parameter [4] as [NUMERIC] - [9.99]
+2026-12-08 23:16:53.024 TRACE 19192 --- [           main] o.h.type.descriptor.sql.BasicBinder      : binding parameter [5] as [BIGINT] - [14]
+2026-12-08 23:16:53.024 DEBUG 19192 --- [           main] org.hibernate.SQL                        : insert into order_item (order_id, product_id, quantity, unit_price, id) values (?, ?, ?, ?, ?)
+2026-12-08 23:16:53.024 TRACE 19192 --- [           main] o.h.type.descriptor.sql.BasicBinder      : binding parameter [1] as [BIGINT] - [23]
+2026-12-08 23:16:53.024 TRACE 19192 --- [           main] o.h.type.descriptor.sql.BasicBinder      : binding parameter [2] as [BIGINT] - [5]
+2026-12-08 23:16:53.024 TRACE 19192 --- [           main] o.h.type.descriptor.sql.BasicBinder      : binding parameter [3] as [INTEGER] - [1]
+2026-12-08 23:16:53.024 TRACE 19192 --- [           main] o.h.type.descriptor.sql.BasicBinder      : binding parameter [4] as [NUMERIC] - [9.99]
+2026-12-08 23:16:53.024 TRACE 19192 --- [           main] o.h.type.descriptor.sql.BasicBinder      : binding parameter [5] as [BIGINT] - [15]
+2026-12-08 23:16:53.024 DEBUG 19192 --- [           main] org.hibernate.SQL                        : insert into order_item (order_id, product_id, quantity, unit_price, id) values (?, ?, ?, ?, ?)
+2026-12-08 23:16:53.024 TRACE 19192 --- [           main] o.h.type.descriptor.sql.BasicBinder      : binding parameter [1] as [BIGINT] - [24]
+2026-12-08 23:16:53.024 TRACE 19192 --- [           main] o.h.type.descriptor.sql.BasicBinder      : binding parameter [2] as [BIGINT] - [6]
+2026-12-08 23:16:53.024 TRACE 19192 --- [           main] o.h.type.descriptor.sql.BasicBinder      : binding parameter [3] as [INTEGER] - [1]
+2026-12-08 23:16:53.025 TRACE 19192 --- [           main] o.h.type.descriptor.sql.BasicBinder      : binding parameter [4] as [NUMERIC] - [9.99]
+2026-12-08 23:16:53.025 TRACE 19192 --- [           main] o.h.type.descriptor.sql.BasicBinder      : binding parameter [5] as [BIGINT] - [16]
+2026-12-08 23:16:53.025 DEBUG 19192 --- [           main] org.hibernate.SQL                        : insert into order_item (order_id, product_id, quantity, unit_price, id) values (?, ?, ?, ?, ?)
+2026-12-08 23:16:53.025 TRACE 19192 --- [           main] o.h.type.descriptor.sql.BasicBinder      : binding parameter [1] as [BIGINT] - [25]
+2026-12-08 23:16:53.025 TRACE 19192 --- [           main] o.h.type.descriptor.sql.BasicBinder      : binding parameter [2] as [BIGINT] - [7]
+2026-12-08 23:16:53.025 TRACE 19192 --- [           main] o.h.type.descriptor.sql.BasicBinder      : binding parameter [3] as [INTEGER] - [1]
+2026-12-08 23:16:53.025 TRACE 19192 --- [           main] o.h.type.descriptor.sql.BasicBinder      : binding parameter [4] as [NUMERIC] - [9.99]
+2026-12-08 23:16:53.025 TRACE 19192 --- [           main] o.h.type.descriptor.sql.BasicBinder      : binding parameter [5] as [BIGINT] - [17]
+2026-12-08 23:16:53.025 DEBUG 19192 --- [           main] org.hibernate.SQL                        : insert into order_item (order_id, product_id, quantity, unit_price, id) values (?, ?, ?, ?, ?)
+2026-12-08 23:16:53.025 TRACE 19192 --- [           main] o.h.type.descriptor.sql.BasicBinder      : binding parameter [1] as [BIGINT] - [26]
+2026-12-08 23:16:53.025 TRACE 19192 --- [           main] o.h.type.descriptor.sql.BasicBinder      : binding parameter [2] as [BIGINT] - [8]
+2026-12-08 23:16:53.025 TRACE 19192 --- [           main] o.h.type.descriptor.sql.BasicBinder      : binding parameter [3] as [INTEGER] - [1]
+2026-12-08 23:16:53.025 TRACE 19192 --- [           main] o.h.type.descriptor.sql.BasicBinder      : binding parameter [4] as [NUMERIC] - [9.99]
+2026-12-08 23:16:53.025 TRACE 19192 --- [           main] o.h.type.descriptor.sql.BasicBinder      : binding parameter [5] as [BIGINT] - [18]
+2026-12-08 23:16:53.027 DEBUG 19192 --- [           main] org.hibernate.SQL                        : insert into order_tag (order_id, tag_name, id) values (?, ?, ?)
+2026-12-08 23:16:53.027 TRACE 19192 --- [           main] o.h.type.descriptor.sql.BasicBinder      : binding parameter [1] as [BIGINT] - [1]
+2026-12-08 23:16:53.027 TRACE 19192 --- [           main] o.h.type.descriptor.sql.BasicBinder      : binding parameter [2] as [VARCHAR] - [priority]
+2026-12-08 23:16:53.027 TRACE 19192 --- [           main] o.h.type.descriptor.sql.BasicBinder      : binding parameter [3] as [BIGINT] - [1]
+2026-12-08 23:16:53.027 DEBUG 19192 --- [           main] org.hibernate.SQL                        : insert into order_tag (order_id, tag_name, id) values (?, ?, ?)
+2026-12-08 23:16:53.027 TRACE 19192 --- [           main] o.h.type.descriptor.sql.BasicBinder      : binding parameter [1] as [BIGINT] - [2]
+2026-12-08 23:16:53.027 TRACE 19192 --- [           main] o.h.type.descriptor.sql.BasicBinder      : binding parameter [2] as [VARCHAR] - [priority]
+2026-12-08 23:16:53.028 TRACE 19192 --- [           main] o.h.type.descriptor.sql.BasicBinder      : binding parameter [3] as [BIGINT] - [2]
+2026-12-08 23:16:53.028 DEBUG 19192 --- [           main] org.hibernate.SQL                        : insert into order_tag (order_id, tag_name, id) values (?, ?, ?)
+2026-12-08 23:16:53.028 TRACE 19192 --- [           main] o.h.type.descriptor.sql.BasicBinder      : binding parameter [1] as [BIGINT] - [3]
+2026-12-08 23:16:53.028 TRACE 19192 --- [           main] o.h.type.descriptor.sql.BasicBinder      : binding parameter [2] as [VARCHAR] - [priority]
+2026-12-08 23:16:53.028 TRACE 19192 --- [           main] o.h.type.descriptor.sql.BasicBinder      : binding parameter [3] as [BIGINT] - [3]
+2026-12-08 23:16:53.028 DEBUG 19192 --- [           main] org.hibernate.SQL                        : insert into order_tag (order_id, tag_name, id) values (?, ?, ?)
+2026-12-08 23:16:53.028 TRACE 19192 --- [           main] o.h.type.descriptor.sql.BasicBinder      : binding parameter [1] as [BIGINT] - [4]
+2026-12-08 23:16:53.028 TRACE 19192 --- [           main] o.h.type.descriptor.sql.BasicBinder      : binding parameter [2] as [VARCHAR] - [priority]
+2026-12-08 23:16:53.028 TRACE 19192 --- [           main] o.h.type.descriptor.sql.BasicBinder      : binding parameter [3] as [BIGINT] - [4]
+2026-12-08 23:16:53.028 DEBUG 19192 --- [           main] org.hibernate.SQL                        : insert into order_tag (order_id, tag_name, id) values (?, ?, ?)
+2026-12-08 23:16:53.028 TRACE 19192 --- [           main] o.h.type.descriptor.sql.BasicBinder      : binding parameter [1] as [BIGINT] - [5]
+2026-12-08 23:16:53.028 TRACE 19192 --- [           main] o.h.type.descriptor.sql.BasicBinder      : binding parameter [2] as [VARCHAR] - [priority]
+2026-12-08 23:16:53.028 TRACE 19192 --- [           main] o.h.type.descriptor.sql.BasicBinder      : binding parameter [3] as [BIGINT] - [5]
+2026-12-08 23:16:53.028 DEBUG 19192 --- [           main] org.hibernate.SQL                        : insert into order_tag (order_id, tag_name, id) values (?, ?, ?)
+2026-12-08 23:16:53.028 TRACE 19192 --- [           main] o.h.type.descriptor.sql.BasicBinder      : binding parameter [1] as [BIGINT] - [6]
+2026-12-08 23:16:53.028 TRACE 19192 --- [           main] o.h.type.descriptor.sql.BasicBinder      : binding parameter [2] as [VARCHAR] - [priority]
+2026-12-08 23:16:53.028 TRACE 19192 --- [           main] o.h.type.descriptor.sql.BasicBinder      : binding parameter [3] as [BIGINT] - [6]
+2026-12-08 23:16:53.029 DEBUG 19192 --- [           main] org.hibernate.SQL                        : insert into order_tag (order_id, tag_name, id) values (?, ?, ?)
+2026-12-08 23:16:53.029 TRACE 19192 --- [           main] o.h.type.descriptor.sql.BasicBinder      : binding parameter [1] as [BIGINT] - [7]
+2026-12-08 23:16:53.029 TRACE 19192 --- [           main] o.h.type.descriptor.sql.BasicBinder      : binding parameter [2] as [VARCHAR] - [priority]
+2026-12-08 23:16:53.029 TRACE 19192 --- [           main] o.h.type.descriptor.sql.BasicBinder      : binding parameter [3] as [BIGINT] - [7]
+2026-12-08 23:16:53.029 DEBUG 19192 --- [           main] org.hibernate.SQL                        : insert into order_tag (order_id, tag_name, id) values (?, ?, ?)
+2026-12-08 23:16:53.029 TRACE 19192 --- [           main] o.h.type.descriptor.sql.BasicBinder      : binding parameter [1] as [BIGINT] - [8]
+2026-12-08 23:16:53.029 TRACE 19192 --- [           main] o.h.type.descriptor.sql.BasicBinder      : binding parameter [2] as [VARCHAR] - [priority]
+2026-12-08 23:16:53.029 TRACE 19192 --- [           main] o.h.type.descriptor.sql.BasicBinder      : binding parameter [3] as [BIGINT] - [8]
+2026-12-08 23:16:53.029 DEBUG 19192 --- [           main] org.hibernate.SQL                        : insert into order_tag (order_id, tag_name, id) values (?, ?, ?)
+2026-12-08 23:16:53.029 TRACE 19192 --- [           main] o.h.type.descriptor.sql.BasicBinder      : binding parameter [1] as [BIGINT] - [9]
+2026-12-08 23:16:53.029 TRACE 19192 --- [           main] o.h.type.descriptor.sql.BasicBinder      : binding parameter [2] as [VARCHAR] - [priority]
+2026-12-08 23:16:53.029 TRACE 19192 --- [           main] o.h.type.descriptor.sql.BasicBinder      : binding parameter [3] as [BIGINT] - [9]
+2026-12-08 23:16:53.029 DEBUG 19192 --- [           main] org.hibernate.SQL                        : insert into order_tag (order_id, tag_name, id) values (?, ?, ?)
+2026-12-08 23:16:53.029 TRACE 19192 --- [           main] o.h.type.descriptor.sql.BasicBinder      : binding parameter [1] as [BIGINT] - [10]
+2026-12-08 23:16:53.029 TRACE 19192 --- [           main] o.h.type.descriptor.sql.BasicBinder      : binding parameter [2] as [VARCHAR] - [priority]
+2026-12-08 23:16:53.029 TRACE 19192 --- [           main] o.h.type.descriptor.sql.BasicBinder      : binding parameter [3] as [BIGINT] - [10]
+2026-12-08 23:16:53.033 DEBUG 19192 --- [           main] org.hibernate.SQL                        : insert into customer_label (customer_id, label) values (?, ?)
+2026-12-08 23:16:53.033 TRACE 19192 --- [           main] o.h.type.descriptor.sql.BasicBinder      : binding parameter [1] as [BIGINT] - [1]
+2026-12-08 23:16:53.033 TRACE 19192 --- [           main] o.h.type.descriptor.sql.BasicBinder      : binding parameter [2] as [VARCHAR] - [tier-0]
+2026-12-08 23:16:53.033 DEBUG 19192 --- [           main] org.hibernate.SQL                        : insert into customer_label (customer_id, label) values (?, ?)
+2026-12-08 23:16:53.033 TRACE 19192 --- [           main] o.h.type.descriptor.sql.BasicBinder      : binding parameter [1] as [BIGINT] - [1]
+2026-12-08 23:16:53.033 TRACE 19192 --- [           main] o.h.type.descriptor.sql.BasicBinder      : binding parameter [2] as [VARCHAR] - [region-west]
+2026-12-08 23:16:53.034 DEBUG 19192 --- [           main] org.hibernate.SQL                        : insert into customer_label (customer_id, label) values (?, ?)
+2026-12-08 23:16:53.034 TRACE 19192 --- [           main] o.h.type.descriptor.sql.BasicBinder      : binding parameter [1] as [BIGINT] - [2]
+2026-12-08 23:16:53.034 TRACE 19192 --- [           main] o.h.type.descriptor.sql.BasicBinder      : binding parameter [2] as [VARCHAR] - [tier-1]
+2026-12-08 23:16:53.034 DEBUG 19192 --- [           main] org.hibernate.SQL                        : insert into customer_label (customer_id, label) values (?, ?)
+2026-12-08 23:16:53.034 TRACE 19192 --- [           main] o.h.type.descriptor.sql.BasicBinder      : binding parameter [1] as [BIGINT] - [2]
+2026-12-08 23:16:53.034 TRACE 19192 --- [           main] o.h.type.descriptor.sql.BasicBinder      : binding parameter [2] as [VARCHAR] - [region-west]
+2026-12-08 23:16:53.034 DEBUG 19192 --- [           main] org.hibernate.SQL                        : insert into customer_label (customer_id, label) values (?, ?)
+2026-12-08 23:16:53.034 TRACE 19192 --- [           main] o.h.type.descriptor.sql.BasicBinder      : binding parameter [1] as [BIGINT] - [3]
+2026-12-08 23:16:53.034 TRACE 19192 --- [           main] o.h.type.descriptor.sql.BasicBinder      : binding parameter [2] as [VARCHAR] - [tier-2]
+2026-12-08 23:16:53.034 DEBUG 19192 --- [           main] org.hibernate.SQL                        : insert into customer_label (customer_id, label) values (?, ?)
+2026-12-08 23:16:53.034 TRACE 19192 --- [           main] o.h.type.descriptor.sql.BasicBinder      : binding parameter [1] as [BIGINT] - [3]
+2026-12-08 23:16:53.034 TRACE 19192 --- [           main] o.h.type.descriptor.sql.BasicBinder      : binding parameter [2] as [VARCHAR] - [region-west]
+2026-12-08 23:16:53.034 DEBUG 19192 --- [           main] org.hibernate.SQL                        : insert into customer_label (customer_id, label) values (?, ?)
+2026-12-08 23:16:53.034 TRACE 19192 --- [           main] o.h.type.descriptor.sql.BasicBinder      : binding parameter [1] as [BIGINT] - [4]
+2026-12-08 23:16:53.034 TRACE 19192 --- [           main] o.h.type.descriptor.sql.BasicBinder      : binding parameter [2] as [VARCHAR] - [tier-0]
+2026-12-08 23:16:53.034 DEBUG 19192 --- [           main] org.hibernate.SQL                        : insert into customer_label (customer_id, label) values (?, ?)
+2026-12-08 23:16:53.034 TRACE 19192 --- [           main] o.h.type.descriptor.sql.BasicBinder      : binding parameter [1] as [BIGINT] - [4]
+2026-12-08 23:16:53.034 TRACE 19192 --- [           main] o.h.type.descriptor.sql.BasicBinder      : binding parameter [2] as [VARCHAR] - [region-west]
+2026-12-08 23:16:53.034 DEBUG 19192 --- [           main] org.hibernate.SQL                        : insert into customer_label (customer_id, label) values (?, ?)
+2026-12-08 23:16:53.034 TRACE 19192 --- [           main] o.h.type.descriptor.sql.BasicBinder      : binding parameter [1] as [BIGINT] - [5]
+2026-12-08 23:16:53.034 TRACE 19192 --- [           main] o.h.type.descriptor.sql.BasicBinder      : binding parameter [2] as [VARCHAR] - [tier-1]
+2026-12-08 23:16:53.034 DEBUG 19192 --- [           main] org.hibernate.SQL                        : insert into customer_label (customer_id, label) values (?, ?)
+2026-12-08 23:16:53.034 TRACE 19192 --- [           main] o.h.type.descriptor.sql.BasicBinder      : binding parameter [1] as [BIGINT] - [5]
+2026-12-08 23:16:53.034 TRACE 19192 --- [           main] o.h.type.descriptor.sql.BasicBinder      : binding parameter [2] as [VARCHAR] - [region-west]
+2026-12-08 23:16:53.034 DEBUG 19192 --- [           main] org.hibernate.SQL                        : insert into customer_label (customer_id, label) values (?, ?)
+2026-12-08 23:16:53.034 TRACE 19192 --- [           main] o.h.type.descriptor.sql.BasicBinder      : binding parameter [1] as [BIGINT] - [6]
+2026-12-08 23:16:53.034 TRACE 19192 --- [           main] o.h.type.descriptor.sql.BasicBinder      : binding parameter [2] as [VARCHAR] - [tier-2]
+2026-12-08 23:16:53.034 DEBUG 19192 --- [           main] org.hibernate.SQL                        : insert into customer_label (customer_id, label) values (?, ?)
+2026-12-08 23:16:53.036 TRACE 19192 --- [           main] o.h.type.descriptor.sql.BasicBinder      : binding parameter [1] as [BIGINT] - [6]
+2026-12-08 23:16:53.036 TRACE 19192 --- [           main] o.h.type.descriptor.sql.BasicBinder      : binding parameter [2] as [VARCHAR] - [region-west]
+2026-12-08 23:16:53.036 DEBUG 19192 --- [           main] org.hibernate.SQL                        : insert into customer_label (customer_id, label) values (?, ?)
+2026-12-08 23:16:53.036 TRACE 19192 --- [           main] o.h.type.descriptor.sql.BasicBinder      : binding parameter [1] as [BIGINT] - [7]
+2026-12-08 23:16:53.036 TRACE 19192 --- [           main] o.h.type.descriptor.sql.BasicBinder      : binding parameter [2] as [VARCHAR] - [tier-0]
+2026-12-08 23:16:53.036 DEBUG 19192 --- [           main] org.hibernate.SQL                        : insert into customer_label (customer_id, label) values (?, ?)
+2026-12-08 23:16:53.036 TRACE 19192 --- [           main] o.h.type.descriptor.sql.BasicBinder      : binding parameter [1] as [BIGINT] - [7]
+2026-12-08 23:16:53.036 TRACE 19192 --- [           main] o.h.type.descriptor.sql.BasicBinder      : binding parameter [2] as [VARCHAR] - [region-west]
+2026-12-08 23:16:53.036 DEBUG 19192 --- [           main] org.hibernate.SQL                        : insert into customer_label (customer_id, label) values (?, ?)
+2026-12-08 23:16:53.036 TRACE 19192 --- [           main] o.h.type.descriptor.sql.BasicBinder      : binding parameter [1] as [BIGINT] - [8]
+2026-12-08 23:16:53.036 TRACE 19192 --- [           main] o.h.type.descriptor.sql.BasicBinder      : binding parameter [2] as [VARCHAR] - [tier-1]
+2026-12-08 23:16:53.036 DEBUG 19192 --- [           main] org.hibernate.SQL                        : insert into customer_label (customer_id, label) values (?, ?)
+2026-12-08 23:16:53.036 TRACE 19192 --- [           main] o.h.type.descriptor.sql.BasicBinder      : binding parameter [1] as [BIGINT] - [8]
+2026-12-08 23:16:53.036 TRACE 19192 --- [           main] o.h.type.descriptor.sql.BasicBinder      : binding parameter [2] as [VARCHAR] - [region-west]
+2026-12-08 23:16:53.036 DEBUG 19192 --- [           main] org.hibernate.SQL                        : insert into customer_label (customer_id, label) values (?, ?)
+2026-12-08 23:16:53.036 TRACE 19192 --- [           main] o.h.type.descriptor.sql.BasicBinder      : binding parameter [1] as [BIGINT] - [9]
+2026-12-08 23:16:53.036 TRACE 19192 --- [           main] o.h.type.descriptor.sql.BasicBinder      : binding parameter [2] as [VARCHAR] - [tier-2]
+2026-12-08 23:16:53.036 DEBUG 19192 --- [           main] org.hibernate.SQL                        : insert into customer_label (customer_id, label) values (?, ?)
+2026-12-08 23:16:53.036 TRACE 19192 --- [           main] o.h.type.descriptor.sql.BasicBinder      : binding parameter [1] as [BIGINT] - [9]
+2026-12-08 23:16:53.036 TRACE 19192 --- [           main] o.h.type.descriptor.sql.BasicBinder      : binding parameter [2] as [VARCHAR] - [region-west]
+2026-12-08 23:16:53.036 DEBUG 19192 --- [           main] org.hibernate.SQL                        : insert into customer_label (customer_id, label) values (?, ?)
+2026-12-08 23:16:53.036 TRACE 19192 --- [           main] o.h.type.descriptor.sql.BasicBinder      : binding parameter [1] as [BIGINT] - [10]
+2026-12-08 23:16:53.036 TRACE 19192 --- [           main] o.h.type.descriptor.sql.BasicBinder      : binding parameter [2] as [VARCHAR] - [tier-0]
+2026-12-08 23:16:53.036 DEBUG 19192 --- [           main] org.hibernate.SQL                        : insert into customer_label (customer_id, label) values (?, ?)
+2026-12-08 23:16:53.036 TRACE 19192 --- [           main] o.h.type.descriptor.sql.BasicBinder      : binding parameter [1] as [BIGINT] - [10]
+2026-12-08 23:16:53.036 TRACE 19192 --- [           main] o.h.type.descriptor.sql.BasicBinder      : binding parameter [2] as [VARCHAR] - [region-west]
+2026-12-08 23:16:53.051  INFO 19192 --- [     req-col-n1] com.acme.orders.ScenarioRunner           : SCENARIO START collection_n_plus_one
+2026-12-08 23:16:53.074 DEBUG 19192 --- [     req-col-n1] org.hibernate.SQL                        : select order0_.id as id1_7_, order0_.created_at as created_2_7_, order0_.customer_id as customer5_7_, order0_.order_number as order_nu3_7_, order0_.status as status4_7_ from orders order0_ where order0_.status=? limit ?
+2026-12-08 23:16:53.075 TRACE 19192 --- [     req-col-n1] o.h.type.descriptor.sql.BasicBinder      : binding parameter [1] as [VARCHAR] - [OPEN]
+2026-12-08 23:16:53.088 DEBUG 19192 --- [     req-col-n1] org.hibernate.SQL                        : select customer0_.id as id1_2_0_, customer0_.email as email2_2_0_, customer0_.name as name3_2_0_ from customer customer0_ where customer0_.id=?
+2026-12-08 23:16:53.088 TRACE 19192 --- [     req-col-n1] o.h.type.descriptor.sql.BasicBinder      : binding parameter [1] as [BIGINT] - [1]
+2026-12-08 23:16:53.093 DEBUG 19192 --- [     req-col-n1] org.hibernate.SQL                        : select customerpr0_.id as id1_4_0_, customerpr0_.customer_id as customer3_4_0_, customerpr0_.loyalty_tier as loyalty_2_4_0_ from customer_profile customerpr0_ where customerpr0_.customer_id=?
+2026-12-08 23:16:53.094 TRACE 19192 --- [     req-col-n1] o.h.type.descriptor.sql.BasicBinder      : binding parameter [1] as [BIGINT] - [1]
+2026-12-08 23:16:53.102 DEBUG 19192 --- [     req-col-n1] org.hibernate.SQL                        : select count(order0_.id) as col_0_0_ from orders order0_ where order0_.status=?
+2026-12-08 23:16:53.102 TRACE 19192 --- [     req-col-n1] o.h.type.descriptor.sql.BasicBinder      : binding parameter [1] as [VARCHAR] - [OPEN]
+2026-12-08 23:16:53.107 DEBUG 19192 --- [     req-col-n1] org.hibernate.SQL                        : select items0_.order_id as order_id4_5_1_, items0_.id as id1_5_1_, items0_.id as id1_5_0_, items0_.order_id as order_id4_5_0_, items0_.product_id as product_5_5_0_, items0_.quantity as quantity2_5_0_, items0_.unit_price as unit_pri3_5_0_ from order_item items0_ where items0_.order_id in (?, ?, ?, ?, ?)
+2026-12-08 23:16:53.108 TRACE 19192 --- [     req-col-n1] o.h.type.descriptor.sql.BasicBinder      : binding parameter [1] as [BIGINT] - [1]
+2026-12-08 23:16:53.108 TRACE 19192 --- [     req-col-n1] o.h.type.descriptor.sql.BasicBinder      : binding parameter [2] as [BIGINT] - [2]
+2026-12-08 23:16:53.108 TRACE 19192 --- [     req-col-n1] o.h.type.descriptor.sql.BasicBinder      : binding parameter [3] as [BIGINT] - [3]
+2026-12-08 23:16:53.108 TRACE 19192 --- [     req-col-n1] o.h.type.descriptor.sql.BasicBinder      : binding parameter [4] as [BIGINT] - [4]
+2026-12-08 23:16:53.108 TRACE 19192 --- [     req-col-n1] o.h.type.descriptor.sql.BasicBinder      : binding parameter [5] as [BIGINT] - [5]
+2026-12-08 23:16:53.119 DEBUG 19192 --- [     req-col-n1] org.hibernate.SQL                        : select items0_.order_id as order_id4_5_1_, items0_.id as id1_5_1_, items0_.id as id1_5_0_, items0_.order_id as order_id4_5_0_, items0_.product_id as product_5_5_0_, items0_.quantity as quantity2_5_0_, items0_.unit_price as unit_pri3_5_0_ from order_item items0_ where items0_.order_id in (?, ?, ?, ?, ?)
+2026-12-08 23:16:53.119 TRACE 19192 --- [     req-col-n1] o.h.type.descriptor.sql.BasicBinder      : binding parameter [1] as [BIGINT] - [6]
+2026-12-08 23:16:53.120 TRACE 19192 --- [     req-col-n1] o.h.type.descriptor.sql.BasicBinder      : binding parameter [2] as [BIGINT] - [7]
+2026-12-08 23:16:53.121 TRACE 19192 --- [     req-col-n1] o.h.type.descriptor.sql.BasicBinder      : binding parameter [3] as [BIGINT] - [8]
+2026-12-08 23:16:53.121 TRACE 19192 --- [     req-col-n1] o.h.type.descriptor.sql.BasicBinder      : binding parameter [4] as [BIGINT] - [9]
+2026-12-08 23:16:53.121 TRACE 19192 --- [     req-col-n1] o.h.type.descriptor.sql.BasicBinder      : binding parameter [5] as [BIGINT] - [10]
+2026-12-08 23:16:53.126  INFO 19192 --- [     req-col-n1] com.acme.orders.ScenarioRunner           : SCENARIO END collection_n_plus_one
+2026-12-08 23:16:53.127  INFO 19192 --- [   req-toone-n1] com.acme.orders.ScenarioRunner           : SCENARIO START to_one_n_plus_one
+2026-12-08 23:16:53.131 DEBUG 19192 --- [   req-toone-n1] org.hibernate.SQL                        : select order0_.id as id1_7_, order0_.created_at as created_2_7_, order0_.customer_id as customer5_7_, order0_.order_number as order_nu3_7_, order0_.status as status4_7_ from orders order0_ where order0_.status=?
+2026-12-08 23:16:53.131 TRACE 19192 --- [   req-toone-n1] o.h.type.descriptor.sql.BasicBinder      : binding parameter [1] as [VARCHAR] - [TO_ONE]
+2026-12-08 23:16:53.133 DEBUG 19192 --- [   req-toone-n1] org.hibernate.SQL                        : select customer0_.id as id1_2_0_, customer0_.email as email2_2_0_, customer0_.name as name3_2_0_ from customer customer0_ where customer0_.id in (?, ?, ?, ?, ?)
+2026-12-08 23:16:53.134 TRACE 19192 --- [   req-toone-n1] o.h.type.descriptor.sql.BasicBinder      : binding parameter [1] as [BIGINT] - [1]
+2026-12-08 23:16:53.134 TRACE 19192 --- [   req-toone-n1] o.h.type.descriptor.sql.BasicBinder      : binding parameter [2] as [BIGINT] - [2]
+2026-12-08 23:16:53.134 TRACE 19192 --- [   req-toone-n1] o.h.type.descriptor.sql.BasicBinder      : binding parameter [3] as [BIGINT] - [3]
+2026-12-08 23:16:53.134 TRACE 19192 --- [   req-toone-n1] o.h.type.descriptor.sql.BasicBinder      : binding parameter [4] as [BIGINT] - [4]
+2026-12-08 23:16:53.134 TRACE 19192 --- [   req-toone-n1] o.h.type.descriptor.sql.BasicBinder      : binding parameter [5] as [BIGINT] - [5]
+2026-12-08 23:16:53.135 DEBUG 19192 --- [   req-toone-n1] org.hibernate.SQL                        : select customerpr0_.id as id1_4_0_, customerpr0_.customer_id as customer3_4_0_, customerpr0_.loyalty_tier as loyalty_2_4_0_ from customer_profile customerpr0_ where customerpr0_.customer_id=?
+2026-12-08 23:16:53.136 TRACE 19192 --- [   req-toone-n1] o.h.type.descriptor.sql.BasicBinder      : binding parameter [1] as [BIGINT] - [1]
+2026-12-08 23:16:53.136 DEBUG 19192 --- [   req-toone-n1] org.hibernate.SQL                        : select customerpr0_.id as id1_4_0_, customerpr0_.customer_id as customer3_4_0_, customerpr0_.loyalty_tier as loyalty_2_4_0_ from customer_profile customerpr0_ where customerpr0_.customer_id=?
+2026-12-08 23:16:53.136 TRACE 19192 --- [   req-toone-n1] o.h.type.descriptor.sql.BasicBinder      : binding parameter [1] as [BIGINT] - [2]
+2026-12-08 23:16:53.137 DEBUG 19192 --- [   req-toone-n1] org.hibernate.SQL                        : select customerpr0_.id as id1_4_0_, customerpr0_.customer_id as customer3_4_0_, customerpr0_.loyalty_tier as loyalty_2_4_0_ from customer_profile customerpr0_ where customerpr0_.customer_id=?
+2026-12-08 23:16:53.137 TRACE 19192 --- [   req-toone-n1] o.h.type.descriptor.sql.BasicBinder      : binding parameter [1] as [BIGINT] - [3]
+2026-12-08 23:16:53.138 DEBUG 19192 --- [   req-toone-n1] org.hibernate.SQL                        : select customerpr0_.id as id1_4_0_, customerpr0_.customer_id as customer3_4_0_, customerpr0_.loyalty_tier as loyalty_2_4_0_ from customer_profile customerpr0_ where customerpr0_.customer_id=?
+2026-12-08 23:16:53.138 TRACE 19192 --- [   req-toone-n1] o.h.type.descriptor.sql.BasicBinder      : binding parameter [1] as [BIGINT] - [4]
+2026-12-08 23:16:53.139 DEBUG 19192 --- [   req-toone-n1] org.hibernate.SQL                        : select customerpr0_.id as id1_4_0_, customerpr0_.customer_id as customer3_4_0_, customerpr0_.loyalty_tier as loyalty_2_4_0_ from customer_profile customerpr0_ where customerpr0_.customer_id=?
+2026-12-08 23:16:53.139 TRACE 19192 --- [   req-toone-n1] o.h.type.descriptor.sql.BasicBinder      : binding parameter [1] as [BIGINT] - [5]
+2026-12-08 23:16:53.141 DEBUG 19192 --- [   req-toone-n1] org.hibernate.SQL                        : select customer0_.id as id1_2_0_, customer0_.email as email2_2_0_, customer0_.name as name3_2_0_ from customer customer0_ where customer0_.id in (?, ?, ?)
+2026-12-08 23:16:53.142 TRACE 19192 --- [   req-toone-n1] o.h.type.descriptor.sql.BasicBinder      : binding parameter [1] as [BIGINT] - [6]
+2026-12-08 23:16:53.142 TRACE 19192 --- [   req-toone-n1] o.h.type.descriptor.sql.BasicBinder      : binding parameter [2] as [BIGINT] - [7]
+2026-12-08 23:16:53.142 TRACE 19192 --- [   req-toone-n1] o.h.type.descriptor.sql.BasicBinder      : binding parameter [3] as [BIGINT] - [8]
+2026-12-08 23:16:53.142 DEBUG 19192 --- [   req-toone-n1] org.hibernate.SQL                        : select customerpr0_.id as id1_4_0_, customerpr0_.customer_id as customer3_4_0_, customerpr0_.loyalty_tier as loyalty_2_4_0_ from customer_profile customerpr0_ where customerpr0_.customer_id=?
+2026-12-08 23:16:53.142 TRACE 19192 --- [   req-toone-n1] o.h.type.descriptor.sql.BasicBinder      : binding parameter [1] as [BIGINT] - [6]
+2026-12-08 23:16:53.143 DEBUG 19192 --- [   req-toone-n1] org.hibernate.SQL                        : select customerpr0_.id as id1_4_0_, customerpr0_.customer_id as customer3_4_0_, customerpr0_.loyalty_tier as loyalty_2_4_0_ from customer_profile customerpr0_ where customerpr0_.customer_id=?
+2026-12-08 23:16:53.143 TRACE 19192 --- [   req-toone-n1] o.h.type.descriptor.sql.BasicBinder      : binding parameter [1] as [BIGINT] - [7]
+2026-12-08 23:16:53.143 DEBUG 19192 --- [   req-toone-n1] org.hibernate.SQL                        : select customerpr0_.id as id1_4_0_, customerpr0_.customer_id as customer3_4_0_, customerpr0_.loyalty_tier as loyalty_2_4_0_ from customer_profile customerpr0_ where customerpr0_.customer_id=?
+2026-12-08 23:16:53.144 TRACE 19192 --- [   req-toone-n1] o.h.type.descriptor.sql.BasicBinder      : binding parameter [1] as [BIGINT] - [8]
+2026-12-08 23:16:53.144  INFO 19192 --- [   req-toone-n1] com.acme.orders.ScenarioRunner           : SCENARIO END to_one_n_plus_one
+2026-12-08 23:16:53.146  INFO 19192 --- [  req-nested-n1] com.acme.orders.ScenarioRunner           : SCENARIO START nested_n_plus_one
+2026-12-08 23:16:53.147 DEBUG 19192 --- [  req-nested-n1] org.hibernate.SQL                        : select order0_.id as id1_7_, order0_.created_at as created_2_7_, order0_.customer_id as customer5_7_, order0_.order_number as order_nu3_7_, order0_.status as status4_7_ from orders order0_ where order0_.status=?
+2026-12-08 23:16:53.147 TRACE 19192 --- [  req-nested-n1] o.h.type.descriptor.sql.BasicBinder      : binding parameter [1] as [VARCHAR] - [NESTED]
+2026-12-08 23:16:53.149 DEBUG 19192 --- [  req-nested-n1] org.hibernate.SQL                        : select customer0_.id as id1_2_0_, customer0_.email as email2_2_0_, customer0_.name as name3_2_0_ from customer customer0_ where customer0_.id=?
+2026-12-08 23:16:53.149 TRACE 19192 --- [  req-nested-n1] o.h.type.descriptor.sql.BasicBinder      : binding parameter [1] as [BIGINT] - [1]
+2026-12-08 23:16:53.149 DEBUG 19192 --- [  req-nested-n1] org.hibernate.SQL                        : select customerpr0_.id as id1_4_0_, customerpr0_.customer_id as customer3_4_0_, customerpr0_.loyalty_tier as loyalty_2_4_0_ from customer_profile customerpr0_ where customerpr0_.customer_id=?
+2026-12-08 23:16:53.149 TRACE 19192 --- [  req-nested-n1] o.h.type.descriptor.sql.BasicBinder      : binding parameter [1] as [BIGINT] - [1]
+2026-12-08 23:16:53.151 DEBUG 19192 --- [  req-nested-n1] org.hibernate.SQL                        : select items0_.order_id as order_id4_5_1_, items0_.id as id1_5_1_, items0_.id as id1_5_0_, items0_.order_id as order_id4_5_0_, items0_.product_id as product_5_5_0_, items0_.quantity as quantity2_5_0_, items0_.unit_price as unit_pri3_5_0_ from order_item items0_ where items0_.order_id in (?, ?, ?, ?, ?)
+2026-12-08 23:16:53.151 TRACE 19192 --- [  req-nested-n1] o.h.type.descriptor.sql.BasicBinder      : binding parameter [1] as [BIGINT] - [19]
+2026-12-08 23:16:53.151 TRACE 19192 --- [  req-nested-n1] o.h.type.descriptor.sql.BasicBinder      : binding parameter [2] as [BIGINT] - [20]
+2026-12-08 23:16:53.151 TRACE 19192 --- [  req-nested-n1] o.h.type.descriptor.sql.BasicBinder      : binding parameter [3] as [BIGINT] - [21]
+2026-12-08 23:16:53.151 TRACE 19192 --- [  req-nested-n1] o.h.type.descriptor.sql.BasicBinder      : binding parameter [4] as [BIGINT] - [22]
+2026-12-08 23:16:53.151 TRACE 19192 --- [  req-nested-n1] o.h.type.descriptor.sql.BasicBinder      : binding parameter [5] as [BIGINT] - [23]
+2026-12-08 23:16:53.153 DEBUG 19192 --- [  req-nested-n1] org.hibernate.SQL                        : select product0_.id as id1_8_0_, product0_.name as name2_8_0_, product0_.price as price3_8_0_, product0_.sku as sku4_8_0_ from product product0_ where product0_.id in (?, ?, ?, ?, ?)
+2026-12-08 23:16:53.154 TRACE 19192 --- [  req-nested-n1] o.h.type.descriptor.sql.BasicBinder      : binding parameter [1] as [BIGINT] - [1]
+2026-12-08 23:16:53.154 TRACE 19192 --- [  req-nested-n1] o.h.type.descriptor.sql.BasicBinder      : binding parameter [2] as [BIGINT] - [2]
+2026-12-08 23:16:53.154 TRACE 19192 --- [  req-nested-n1] o.h.type.descriptor.sql.BasicBinder      : binding parameter [3] as [BIGINT] - [3]
+2026-12-08 23:16:53.154 TRACE 19192 --- [  req-nested-n1] o.h.type.descriptor.sql.BasicBinder      : binding parameter [4] as [BIGINT] - [4]
+2026-12-08 23:16:53.155 TRACE 19192 --- [  req-nested-n1] o.h.type.descriptor.sql.BasicBinder      : binding parameter [5] as [BIGINT] - [5]
+2026-12-08 23:16:53.155 DEBUG 19192 --- [  req-nested-n1] org.hibernate.SQL                        : select items0_.order_id as order_id4_5_1_, items0_.id as id1_5_1_, items0_.id as id1_5_0_, items0_.order_id as order_id4_5_0_, items0_.product_id as product_5_5_0_, items0_.quantity as quantity2_5_0_, items0_.unit_price as unit_pri3_5_0_ from order_item items0_ where items0_.order_id in (?, ?, ?)
+2026-12-08 23:16:53.156 TRACE 19192 --- [  req-nested-n1] o.h.type.descriptor.sql.BasicBinder      : binding parameter [1] as [BIGINT] - [24]
+2026-12-08 23:16:53.156 TRACE 19192 --- [  req-nested-n1] o.h.type.descriptor.sql.BasicBinder      : binding parameter [2] as [BIGINT] - [25]
+2026-12-08 23:16:53.156 TRACE 19192 --- [  req-nested-n1] o.h.type.descriptor.sql.BasicBinder      : binding parameter [3] as [BIGINT] - [26]
+2026-12-08 23:16:53.157 DEBUG 19192 --- [  req-nested-n1] org.hibernate.SQL                        : select product0_.id as id1_8_0_, product0_.name as name2_8_0_, product0_.price as price3_8_0_, product0_.sku as sku4_8_0_ from product product0_ where product0_.id in (?, ?, ?)
+2026-12-08 23:16:53.158 TRACE 19192 --- [  req-nested-n1] o.h.type.descriptor.sql.BasicBinder      : binding parameter [1] as [BIGINT] - [6]
+2026-12-08 23:16:53.158 TRACE 19192 --- [  req-nested-n1] o.h.type.descriptor.sql.BasicBinder      : binding parameter [2] as [BIGINT] - [7]
+2026-12-08 23:16:53.158 TRACE 19192 --- [  req-nested-n1] o.h.type.descriptor.sql.BasicBinder      : binding parameter [3] as [BIGINT] - [8]
+2026-12-08 23:16:53.159  INFO 19192 --- [  req-nested-n1] com.acme.orders.ScenarioRunner           : SCENARIO END nested_n_plus_one
+2026-12-08 23:16:53.160  INFO 19192 --- [   req-inv-1to1] com.acme.orders.ScenarioRunner           : SCENARIO START inverse_one_to_one
+2026-12-08 23:16:53.166 DEBUG 19192 --- [   req-inv-1to1] org.hibernate.SQL                        : select customer0_.id as id1_2_, customer0_.email as email2_2_, customer0_.name as name3_2_ from customer customer0_
+2026-12-08 23:16:53.167 DEBUG 19192 --- [   req-inv-1to1] org.hibernate.SQL                        : select customerpr0_.id as id1_4_0_, customerpr0_.customer_id as customer3_4_0_, customerpr0_.loyalty_tier as loyalty_2_4_0_ from customer_profile customerpr0_ where customerpr0_.customer_id=?
+2026-12-08 23:16:53.167 TRACE 19192 --- [   req-inv-1to1] o.h.type.descriptor.sql.BasicBinder      : binding parameter [1] as [BIGINT] - [1]
+2026-12-08 23:16:53.168 DEBUG 19192 --- [   req-inv-1to1] org.hibernate.SQL                        : select customerpr0_.id as id1_4_0_, customerpr0_.customer_id as customer3_4_0_, customerpr0_.loyalty_tier as loyalty_2_4_0_ from customer_profile customerpr0_ where customerpr0_.customer_id=?
+2026-12-08 23:16:53.168 TRACE 19192 --- [   req-inv-1to1] o.h.type.descriptor.sql.BasicBinder      : binding parameter [1] as [BIGINT] - [2]
+2026-12-08 23:16:53.168 DEBUG 19192 --- [   req-inv-1to1] org.hibernate.SQL                        : select customerpr0_.id as id1_4_0_, customerpr0_.customer_id as customer3_4_0_, customerpr0_.loyalty_tier as loyalty_2_4_0_ from customer_profile customerpr0_ where customerpr0_.customer_id=?
+2026-12-08 23:16:53.168 TRACE 19192 --- [   req-inv-1to1] o.h.type.descriptor.sql.BasicBinder      : binding parameter [1] as [BIGINT] - [3]
+2026-12-08 23:16:53.169 DEBUG 19192 --- [   req-inv-1to1] org.hibernate.SQL                        : select customerpr0_.id as id1_4_0_, customerpr0_.customer_id as customer3_4_0_, customerpr0_.loyalty_tier as loyalty_2_4_0_ from customer_profile customerpr0_ where customerpr0_.customer_id=?
+2026-12-08 23:16:53.169 TRACE 19192 --- [   req-inv-1to1] o.h.type.descriptor.sql.BasicBinder      : binding parameter [1] as [BIGINT] - [4]
+2026-12-08 23:16:53.170 DEBUG 19192 --- [   req-inv-1to1] org.hibernate.SQL                        : select customerpr0_.id as id1_4_0_, customerpr0_.customer_id as customer3_4_0_, customerpr0_.loyalty_tier as loyalty_2_4_0_ from customer_profile customerpr0_ where customerpr0_.customer_id=?
+2026-12-08 23:16:53.171 TRACE 19192 --- [   req-inv-1to1] o.h.type.descriptor.sql.BasicBinder      : binding parameter [1] as [BIGINT] - [5]
+2026-12-08 23:16:53.172 DEBUG 19192 --- [   req-inv-1to1] org.hibernate.SQL                        : select customerpr0_.id as id1_4_0_, customerpr0_.customer_id as customer3_4_0_, customerpr0_.loyalty_tier as loyalty_2_4_0_ from customer_profile customerpr0_ where customerpr0_.customer_id=?
+2026-12-08 23:16:53.172 TRACE 19192 --- [   req-inv-1to1] o.h.type.descriptor.sql.BasicBinder      : binding parameter [1] as [BIGINT] - [6]
+2026-12-08 23:16:53.173 DEBUG 19192 --- [   req-inv-1to1] org.hibernate.SQL                        : select customerpr0_.id as id1_4_0_, customerpr0_.customer_id as customer3_4_0_, customerpr0_.loyalty_tier as loyalty_2_4_0_ from customer_profile customerpr0_ where customerpr0_.customer_id=?
+2026-12-08 23:16:53.173 TRACE 19192 --- [   req-inv-1to1] o.h.type.descriptor.sql.BasicBinder      : binding parameter [1] as [BIGINT] - [7]
+2026-12-08 23:16:53.174 DEBUG 19192 --- [   req-inv-1to1] org.hibernate.SQL                        : select customerpr0_.id as id1_4_0_, customerpr0_.customer_id as customer3_4_0_, customerpr0_.loyalty_tier as loyalty_2_4_0_ from customer_profile customerpr0_ where customerpr0_.customer_id=?
+2026-12-08 23:16:53.174 TRACE 19192 --- [   req-inv-1to1] o.h.type.descriptor.sql.BasicBinder      : binding parameter [1] as [BIGINT] - [8]
+2026-12-08 23:16:53.174 DEBUG 19192 --- [   req-inv-1to1] org.hibernate.SQL                        : select customerpr0_.id as id1_4_0_, customerpr0_.customer_id as customer3_4_0_, customerpr0_.loyalty_tier as loyalty_2_4_0_ from customer_profile customerpr0_ where customerpr0_.customer_id=?
+2026-12-08 23:16:53.174 TRACE 19192 --- [   req-inv-1to1] o.h.type.descriptor.sql.BasicBinder      : binding parameter [1] as [BIGINT] - [9]
+2026-12-08 23:16:53.174 DEBUG 19192 --- [   req-inv-1to1] org.hibernate.SQL                        : select customerpr0_.id as id1_4_0_, customerpr0_.customer_id as customer3_4_0_, customerpr0_.loyalty_tier as loyalty_2_4_0_ from customer_profile customerpr0_ where customerpr0_.customer_id=?
+2026-12-08 23:16:53.174 TRACE 19192 --- [   req-inv-1to1] o.h.type.descriptor.sql.BasicBinder      : binding parameter [1] as [BIGINT] - [10]
+2026-12-08 23:16:53.177  INFO 19192 --- [   req-inv-1to1] com.acme.orders.ScenarioRunner           : SCENARIO END inverse_one_to_one
+2026-12-08 23:16:53.177  INFO 19192 --- [    req-elem-n1] com.acme.orders.ScenarioRunner           : SCENARIO START element_collection_n_plus_one
+2026-12-08 23:16:53.179 DEBUG 19192 --- [    req-elem-n1] org.hibernate.SQL                        : select customer0_.id as id1_2_, customer0_.email as email2_2_, customer0_.name as name3_2_ from customer customer0_
+2026-12-08 23:16:53.180 DEBUG 19192 --- [    req-elem-n1] org.hibernate.SQL                        : select customerpr0_.id as id1_4_0_, customerpr0_.customer_id as customer3_4_0_, customerpr0_.loyalty_tier as loyalty_2_4_0_ from customer_profile customerpr0_ where customerpr0_.customer_id=?
+2026-12-08 23:16:53.180 TRACE 19192 --- [    req-elem-n1] o.h.type.descriptor.sql.BasicBinder      : binding parameter [1] as [BIGINT] - [1]
+2026-12-08 23:16:53.181 DEBUG 19192 --- [    req-elem-n1] org.hibernate.SQL                        : select customerpr0_.id as id1_4_0_, customerpr0_.customer_id as customer3_4_0_, customerpr0_.loyalty_tier as loyalty_2_4_0_ from customer_profile customerpr0_ where customerpr0_.customer_id=?
+2026-12-08 23:16:53.181 TRACE 19192 --- [    req-elem-n1] o.h.type.descriptor.sql.BasicBinder      : binding parameter [1] as [BIGINT] - [2]
+2026-12-08 23:16:53.181 DEBUG 19192 --- [    req-elem-n1] org.hibernate.SQL                        : select customerpr0_.id as id1_4_0_, customerpr0_.customer_id as customer3_4_0_, customerpr0_.loyalty_tier as loyalty_2_4_0_ from customer_profile customerpr0_ where customerpr0_.customer_id=?
+2026-12-08 23:16:53.181 TRACE 19192 --- [    req-elem-n1] o.h.type.descriptor.sql.BasicBinder      : binding parameter [1] as [BIGINT] - [3]
+2026-12-08 23:16:53.182 DEBUG 19192 --- [    req-elem-n1] org.hibernate.SQL                        : select customerpr0_.id as id1_4_0_, customerpr0_.customer_id as customer3_4_0_, customerpr0_.loyalty_tier as loyalty_2_4_0_ from customer_profile customerpr0_ where customerpr0_.customer_id=?
+2026-12-08 23:16:53.182 TRACE 19192 --- [    req-elem-n1] o.h.type.descriptor.sql.BasicBinder      : binding parameter [1] as [BIGINT] - [4]
+2026-12-08 23:16:53.182 DEBUG 19192 --- [    req-elem-n1] org.hibernate.SQL                        : select customerpr0_.id as id1_4_0_, customerpr0_.customer_id as customer3_4_0_, customerpr0_.loyalty_tier as loyalty_2_4_0_ from customer_profile customerpr0_ where customerpr0_.customer_id=?
+2026-12-08 23:16:53.182 TRACE 19192 --- [    req-elem-n1] o.h.type.descriptor.sql.BasicBinder      : binding parameter [1] as [BIGINT] - [5]
+2026-12-08 23:16:53.182 DEBUG 19192 --- [    req-elem-n1] org.hibernate.SQL                        : select customerpr0_.id as id1_4_0_, customerpr0_.customer_id as customer3_4_0_, customerpr0_.loyalty_tier as loyalty_2_4_0_ from customer_profile customerpr0_ where customerpr0_.customer_id=?
+2026-12-08 23:16:53.182 TRACE 19192 --- [    req-elem-n1] o.h.type.descriptor.sql.BasicBinder      : binding parameter [1] as [BIGINT] - [6]
+2026-12-08 23:16:53.183 DEBUG 19192 --- [    req-elem-n1] org.hibernate.SQL                        : select customerpr0_.id as id1_4_0_, customerpr0_.customer_id as customer3_4_0_, customerpr0_.loyalty_tier as loyalty_2_4_0_ from customer_profile customerpr0_ where customerpr0_.customer_id=?
+2026-12-08 23:16:53.184 TRACE 19192 --- [    req-elem-n1] o.h.type.descriptor.sql.BasicBinder      : binding parameter [1] as [BIGINT] - [7]
+2026-12-08 23:16:53.185 DEBUG 19192 --- [    req-elem-n1] org.hibernate.SQL                        : select customerpr0_.id as id1_4_0_, customerpr0_.customer_id as customer3_4_0_, customerpr0_.loyalty_tier as loyalty_2_4_0_ from customer_profile customerpr0_ where customerpr0_.customer_id=?
+2026-12-08 23:16:53.185 TRACE 19192 --- [    req-elem-n1] o.h.type.descriptor.sql.BasicBinder      : binding parameter [1] as [BIGINT] - [8]
+2026-12-08 23:16:53.185 DEBUG 19192 --- [    req-elem-n1] org.hibernate.SQL                        : select customerpr0_.id as id1_4_0_, customerpr0_.customer_id as customer3_4_0_, customerpr0_.loyalty_tier as loyalty_2_4_0_ from customer_profile customerpr0_ where customerpr0_.customer_id=?
+2026-12-08 23:16:53.185 TRACE 19192 --- [    req-elem-n1] o.h.type.descriptor.sql.BasicBinder      : binding parameter [1] as [BIGINT] - [9]
+2026-12-08 23:16:53.186 DEBUG 19192 --- [    req-elem-n1] org.hibernate.SQL                        : select customerpr0_.id as id1_4_0_, customerpr0_.customer_id as customer3_4_0_, customerpr0_.loyalty_tier as loyalty_2_4_0_ from customer_profile customerpr0_ where customerpr0_.customer_id=?
+2026-12-08 23:16:53.186 TRACE 19192 --- [    req-elem-n1] o.h.type.descriptor.sql.BasicBinder      : binding parameter [1] as [BIGINT] - [10]
+2026-12-08 23:16:53.187 DEBUG 19192 --- [    req-elem-n1] org.hibernate.SQL                        : select labels0_.customer_id as customer1_3_0_, labels0_.label as label2_3_0_ from customer_label labels0_ where labels0_.customer_id in (?, ?, ?, ?, ?)
+2026-12-08 23:16:53.188 TRACE 19192 --- [    req-elem-n1] o.h.type.descriptor.sql.BasicBinder      : binding parameter [1] as [BIGINT] - [1]
+2026-12-08 23:16:53.189 TRACE 19192 --- [    req-elem-n1] o.h.type.descriptor.sql.BasicBinder      : binding parameter [2] as [BIGINT] - [2]
+2026-12-08 23:16:53.189 TRACE 19192 --- [    req-elem-n1] o.h.type.descriptor.sql.BasicBinder      : binding parameter [3] as [BIGINT] - [3]
+2026-12-08 23:16:53.189 TRACE 19192 --- [    req-elem-n1] o.h.type.descriptor.sql.BasicBinder      : binding parameter [4] as [BIGINT] - [4]
+2026-12-08 23:16:53.189 TRACE 19192 --- [    req-elem-n1] o.h.type.descriptor.sql.BasicBinder      : binding parameter [5] as [BIGINT] - [5]
+2026-12-08 23:16:53.190 DEBUG 19192 --- [    req-elem-n1] org.hibernate.SQL                        : select labels0_.customer_id as customer1_3_0_, labels0_.label as label2_3_0_ from customer_label labels0_ where labels0_.customer_id in (?, ?, ?, ?, ?)
+2026-12-08 23:16:53.190 TRACE 19192 --- [    req-elem-n1] o.h.type.descriptor.sql.BasicBinder      : binding parameter [1] as [BIGINT] - [6]
+2026-12-08 23:16:53.190 TRACE 19192 --- [    req-elem-n1] o.h.type.descriptor.sql.BasicBinder      : binding parameter [2] as [BIGINT] - [7]
+2026-12-08 23:16:53.190 TRACE 19192 --- [    req-elem-n1] o.h.type.descriptor.sql.BasicBinder      : binding parameter [3] as [BIGINT] - [8]
+2026-12-08 23:16:53.190 TRACE 19192 --- [    req-elem-n1] o.h.type.descriptor.sql.BasicBinder      : binding parameter [4] as [BIGINT] - [9]
+2026-12-08 23:16:53.190 TRACE 19192 --- [    req-elem-n1] o.h.type.descriptor.sql.BasicBinder      : binding parameter [5] as [BIGINT] - [10]
+2026-12-08 23:16:53.191  INFO 19192 --- [    req-elem-n1] com.acme.orders.ScenarioRunner           : SCENARIO END element_collection_n_plus_one
+2026-12-08 23:16:53.192  INFO 19192 --- [   req-paged-jf] com.acme.orders.ScenarioRunner           : SCENARIO START paged_collection_fetch
+2026-12-08 23:16:53.195  WARN 19192 --- [   req-paged-jf] o.h.h.internal.ast.QueryTranslatorImpl   : HHH000104: firstResult/maxResults specified with collection fetch; applying in memory!
+2026-12-08 23:16:53.195 DEBUG 19192 --- [   req-paged-jf] org.hibernate.SQL                        : select order0_.id as id1_7_0_, items1_.id as id1_5_1_, order0_.created_at as created_2_7_0_, order0_.customer_id as customer5_7_0_, order0_.order_number as order_nu3_7_0_, order0_.status as status4_7_0_, items1_.order_id as order_id4_5_1_, items1_.product_id as product_5_5_1_, items1_.quantity as quantity2_5_1_, items1_.unit_price as unit_pri3_5_1_, items1_.order_id as order_id4_5_0__, items1_.id as id1_5_0__ from orders order0_ inner join order_item items1_ on order0_.id=items1_.order_id where order0_.status=?
+2026-12-08 23:16:53.196 TRACE 19192 --- [   req-paged-jf] o.h.type.descriptor.sql.BasicBinder      : binding parameter [1] as [VARCHAR] - [OPEN]
+2026-12-08 23:16:53.200 DEBUG 19192 --- [   req-paged-jf] org.hibernate.SQL                        : select customer0_.id as id1_2_0_, customer0_.email as email2_2_0_, customer0_.name as name3_2_0_ from customer customer0_ where customer0_.id=?
+2026-12-08 23:16:53.200 TRACE 19192 --- [   req-paged-jf] o.h.type.descriptor.sql.BasicBinder      : binding parameter [1] as [BIGINT] - [1]
+2026-12-08 23:16:53.201 DEBUG 19192 --- [   req-paged-jf] org.hibernate.SQL                        : select customerpr0_.id as id1_4_0_, customerpr0_.customer_id as customer3_4_0_, customerpr0_.loyalty_tier as loyalty_2_4_0_ from customer_profile customerpr0_ where customerpr0_.customer_id=?
+2026-12-08 23:16:53.201 TRACE 19192 --- [   req-paged-jf] o.h.type.descriptor.sql.BasicBinder      : binding parameter [1] as [BIGINT] - [1]
+2026-12-08 23:16:53.203 DEBUG 19192 --- [   req-paged-jf] org.hibernate.SQL                        : select count(order0_.id) as col_0_0_ from orders order0_ where order0_.status=?
+2026-12-08 23:16:53.204 TRACE 19192 --- [   req-paged-jf] o.h.type.descriptor.sql.BasicBinder      : binding parameter [1] as [VARCHAR] - [OPEN]
+2026-12-08 23:16:53.217  WARN 19192 --- [   req-paged-jf] com.acme.orders.ScenarioService          : Caught expected two-bag exception: org.hibernate.loader.MultipleBagFetchException: cannot simultaneously fetch multiple bags: [com.acme.orders.entity.Order.items, com.acme.orders.entity.Order.tags]; nested exception is java.lang.IllegalArgumentException: org.hibernate.loader.MultipleBagFetchException: cannot simultaneously fetch multiple bags: [com.acme.orders.entity.Order.items, com.acme.orders.entity.Order.tags]
+2026-12-08 23:16:53.217  INFO 19192 --- [   req-paged-jf] com.acme.orders.ScenarioRunner           : SCENARIO END paged_collection_fetch
+2026-12-08 23:16:53.224  INFO 19192 --- [   req-eg-fixed] com.acme.orders.ScenarioRunner           : SCENARIO START entity_graph_fixed
+2026-12-08 23:16:53.236 DEBUG 19192 --- [   req-eg-fixed] org.hibernate.SQL                        : select order0_.id as id1_7_0_, items1_.id as id1_5_1_, customer2_.id as id1_2_2_, order0_.created_at as created_2_7_0_, order0_.customer_id as customer5_7_0_, order0_.order_number as order_nu3_7_0_, order0_.status as status4_7_0_, items1_.order_id as order_id4_5_1_, items1_.product_id as product_5_5_1_, items1_.quantity as quantity2_5_1_, items1_.unit_price as unit_pri3_5_1_, items1_.order_id as order_id4_5_0__, items1_.id as id1_5_0__, customer2_.email as email2_2_2_, customer2_.name as name3_2_2_ from orders order0_ left outer join order_item items1_ on order0_.id=items1_.order_id left outer join customer customer2_ on order0_.customer_id=customer2_.id where order0_.status=?
+2026-12-08 23:16:53.240 TRACE 19192 --- [   req-eg-fixed] o.h.type.descriptor.sql.BasicBinder      : binding parameter [1] as [VARCHAR] - [OPEN]
+2026-12-08 23:16:53.252 DEBUG 19192 --- [   req-eg-fixed] org.hibernate.SQL                        : select customerpr0_.id as id1_4_0_, customerpr0_.customer_id as customer3_4_0_, customerpr0_.loyalty_tier as loyalty_2_4_0_ from customer_profile customerpr0_ where customerpr0_.customer_id=?
+2026-12-08 23:16:53.252 TRACE 19192 --- [   req-eg-fixed] o.h.type.descriptor.sql.BasicBinder      : binding parameter [1] as [BIGINT] - [1]
+2026-12-08 23:16:53.256  INFO 19192 --- [   req-eg-fixed] com.acme.orders.ScenarioRunner           : SCENARIO END entity_graph_fixed
+2026-12-08 23:16:53.257  INFO 19192 --- [    req-rep-qry] com.acme.orders.ScenarioRunner           : SCENARIO START repeated_identical_query
+2026-12-08 23:16:53.260 DEBUG 19192 --- [    req-rep-qry] org.hibernate.SQL                        : select order0_.id as id1_7_, order0_.created_at as created_2_7_, order0_.customer_id as customer5_7_, order0_.order_number as order_nu3_7_, order0_.status as status4_7_ from orders order0_ where order0_.order_number=?
+2026-12-08 23:16:53.262 TRACE 19192 --- [    req-rep-qry] o.h.type.descriptor.sql.BasicBinder      : binding parameter [1] as [VARCHAR] - [ORD-OPEN-0]
+2026-12-08 23:16:53.262 DEBUG 19192 --- [    req-rep-qry] org.hibernate.SQL                        : select customer0_.id as id1_2_0_, customer0_.email as email2_2_0_, customer0_.name as name3_2_0_ from customer customer0_ where customer0_.id=?
+2026-12-08 23:16:53.262 TRACE 19192 --- [    req-rep-qry] o.h.type.descriptor.sql.BasicBinder      : binding parameter [1] as [BIGINT] - [1]
+2026-12-08 23:16:53.264 DEBUG 19192 --- [    req-rep-qry] org.hibernate.SQL                        : select customerpr0_.id as id1_4_0_, customerpr0_.customer_id as customer3_4_0_, customerpr0_.loyalty_tier as loyalty_2_4_0_ from customer_profile customerpr0_ where customerpr0_.customer_id=?
+2026-12-08 23:16:53.264 TRACE 19192 --- [    req-rep-qry] o.h.type.descriptor.sql.BasicBinder      : binding parameter [1] as [BIGINT] - [1]
+2026-12-08 23:16:53.265 DEBUG 19192 --- [    req-rep-qry] org.hibernate.SQL                        : select order0_.id as id1_7_, order0_.created_at as created_2_7_, order0_.customer_id as customer5_7_, order0_.order_number as order_nu3_7_, order0_.status as status4_7_ from orders order0_ where order0_.order_number=?
+2026-12-08 23:16:53.265 TRACE 19192 --- [    req-rep-qry] o.h.type.descriptor.sql.BasicBinder      : binding parameter [1] as [VARCHAR] - [ORD-OPEN-0]
+2026-12-08 23:16:53.266 DEBUG 19192 --- [    req-rep-qry] org.hibernate.SQL                        : select order0_.id as id1_7_, order0_.created_at as created_2_7_, order0_.customer_id as customer5_7_, order0_.order_number as order_nu3_7_, order0_.status as status4_7_ from orders order0_ where order0_.order_number=?
+2026-12-08 23:16:53.266 TRACE 19192 --- [    req-rep-qry] o.h.type.descriptor.sql.BasicBinder      : binding parameter [1] as [VARCHAR] - [ORD-OPEN-0]
+2026-12-08 23:16:53.267 DEBUG 19192 --- [    req-rep-qry] org.hibernate.SQL                        : select order0_.id as id1_7_, order0_.created_at as created_2_7_, order0_.customer_id as customer5_7_, order0_.order_number as order_nu3_7_, order0_.status as status4_7_ from orders order0_ where order0_.order_number=?
+2026-12-08 23:16:53.267 TRACE 19192 --- [    req-rep-qry] o.h.type.descriptor.sql.BasicBinder      : binding parameter [1] as [VARCHAR] - [ORD-OPEN-0]
+2026-12-08 23:16:53.268 DEBUG 19192 --- [    req-rep-qry] org.hibernate.SQL                        : select order0_.id as id1_7_, order0_.created_at as created_2_7_, order0_.customer_id as customer5_7_, order0_.order_number as order_nu3_7_, order0_.status as status4_7_ from orders order0_ where order0_.order_number=?
+2026-12-08 23:16:53.268 TRACE 19192 --- [    req-rep-qry] o.h.type.descriptor.sql.BasicBinder      : binding parameter [1] as [VARCHAR] - [ORD-OPEN-0]
+2026-12-08 23:16:53.269  INFO 19192 --- [    req-rep-qry] com.acme.orders.ScenarioRunner           : SCENARIO END repeated_identical_query
+2026-12-08 23:16:53.269  INFO 19192 --- [     req-id-ins] com.acme.orders.ScenarioRunner           : SCENARIO START unbatched_identity_inserts
+2026-12-08 23:16:53.273 DEBUG 19192 --- [     req-id-ins] org.hibernate.SQL                        : insert into audit_entry (id, action, detail) values (default, ?, ?)
+2026-12-08 23:16:53.274 TRACE 19192 --- [     req-id-ins] o.h.type.descriptor.sql.BasicBinder      : binding parameter [1] as [VARCHAR] - [CREATE]
+2026-12-08 23:16:53.274 TRACE 19192 --- [     req-id-ins] o.h.type.descriptor.sql.BasicBinder      : binding parameter [2] as [VARCHAR] - [audit-detail-0]
+2026-12-08 23:16:53.277 DEBUG 19192 --- [     req-id-ins] org.hibernate.SQL                        : insert into audit_entry (id, action, detail) values (default, ?, ?)
+2026-12-08 23:16:53.278 TRACE 19192 --- [     req-id-ins] o.h.type.descriptor.sql.BasicBinder      : binding parameter [1] as [VARCHAR] - [CREATE]
+2026-12-08 23:16:53.278 TRACE 19192 --- [     req-id-ins] o.h.type.descriptor.sql.BasicBinder      : binding parameter [2] as [VARCHAR] - [audit-detail-1]
+2026-12-08 23:16:53.278 DEBUG 19192 --- [     req-id-ins] org.hibernate.SQL                        : insert into audit_entry (id, action, detail) values (default, ?, ?)
+2026-12-08 23:16:53.278 TRACE 19192 --- [     req-id-ins] o.h.type.descriptor.sql.BasicBinder      : binding parameter [1] as [VARCHAR] - [CREATE]
+2026-12-08 23:16:53.278 TRACE 19192 --- [     req-id-ins] o.h.type.descriptor.sql.BasicBinder      : binding parameter [2] as [VARCHAR] - [audit-detail-2]
+2026-12-08 23:16:53.279 DEBUG 19192 --- [     req-id-ins] org.hibernate.SQL                        : insert into audit_entry (id, action, detail) values (default, ?, ?)
+2026-12-08 23:16:53.279 TRACE 19192 --- [     req-id-ins] o.h.type.descriptor.sql.BasicBinder      : binding parameter [1] as [VARCHAR] - [CREATE]
+2026-12-08 23:16:53.279 TRACE 19192 --- [     req-id-ins] o.h.type.descriptor.sql.BasicBinder      : binding parameter [2] as [VARCHAR] - [audit-detail-3]
+2026-12-08 23:16:53.279 DEBUG 19192 --- [     req-id-ins] org.hibernate.SQL                        : insert into audit_entry (id, action, detail) values (default, ?, ?)
+2026-12-08 23:16:53.279 TRACE 19192 --- [     req-id-ins] o.h.type.descriptor.sql.BasicBinder      : binding parameter [1] as [VARCHAR] - [CREATE]
+2026-12-08 23:16:53.279 TRACE 19192 --- [     req-id-ins] o.h.type.descriptor.sql.BasicBinder      : binding parameter [2] as [VARCHAR] - [audit-detail-4]
+2026-12-08 23:16:53.280 DEBUG 19192 --- [     req-id-ins] org.hibernate.SQL                        : insert into audit_entry (id, action, detail) values (default, ?, ?)
+2026-12-08 23:16:53.280 TRACE 19192 --- [     req-id-ins] o.h.type.descriptor.sql.BasicBinder      : binding parameter [1] as [VARCHAR] - [CREATE]
+2026-12-08 23:16:53.280 TRACE 19192 --- [     req-id-ins] o.h.type.descriptor.sql.BasicBinder      : binding parameter [2] as [VARCHAR] - [audit-detail-5]
+2026-12-08 23:16:53.281 DEBUG 19192 --- [     req-id-ins] org.hibernate.SQL                        : insert into audit_entry (id, action, detail) values (default, ?, ?)
+2026-12-08 23:16:53.281 TRACE 19192 --- [     req-id-ins] o.h.type.descriptor.sql.BasicBinder      : binding parameter [1] as [VARCHAR] - [CREATE]
+2026-12-08 23:16:53.281 TRACE 19192 --- [     req-id-ins] o.h.type.descriptor.sql.BasicBinder      : binding parameter [2] as [VARCHAR] - [audit-detail-6]
+2026-12-08 23:16:53.281 DEBUG 19192 --- [     req-id-ins] org.hibernate.SQL                        : insert into audit_entry (id, action, detail) values (default, ?, ?)
+2026-12-08 23:16:53.281 TRACE 19192 --- [     req-id-ins] o.h.type.descriptor.sql.BasicBinder      : binding parameter [1] as [VARCHAR] - [CREATE]
+2026-12-08 23:16:53.281 TRACE 19192 --- [     req-id-ins] o.h.type.descriptor.sql.BasicBinder      : binding parameter [2] as [VARCHAR] - [audit-detail-7]
+2026-12-08 23:16:53.281 DEBUG 19192 --- [     req-id-ins] org.hibernate.SQL                        : insert into audit_entry (id, action, detail) values (default, ?, ?)
+2026-12-08 23:16:53.282 TRACE 19192 --- [     req-id-ins] o.h.type.descriptor.sql.BasicBinder      : binding parameter [1] as [VARCHAR] - [CREATE]
+2026-12-08 23:16:53.282 TRACE 19192 --- [     req-id-ins] o.h.type.descriptor.sql.BasicBinder      : binding parameter [2] as [VARCHAR] - [audit-detail-8]
+2026-12-08 23:16:53.282 DEBUG 19192 --- [     req-id-ins] org.hibernate.SQL                        : insert into audit_entry (id, action, detail) values (default, ?, ?)
+2026-12-08 23:16:53.282 TRACE 19192 --- [     req-id-ins] o.h.type.descriptor.sql.BasicBinder      : binding parameter [1] as [VARCHAR] - [CREATE]
+2026-12-08 23:16:53.282 TRACE 19192 --- [     req-id-ins] o.h.type.descriptor.sql.BasicBinder      : binding parameter [2] as [VARCHAR] - [audit-detail-9]
+2026-12-08 23:16:53.282 DEBUG 19192 --- [     req-id-ins] org.hibernate.SQL                        : insert into audit_entry (id, action, detail) values (default, ?, ?)
+2026-12-08 23:16:53.282 TRACE 19192 --- [     req-id-ins] o.h.type.descriptor.sql.BasicBinder      : binding parameter [1] as [VARCHAR] - [CREATE]
+2026-12-08 23:16:53.282 TRACE 19192 --- [     req-id-ins] o.h.type.descriptor.sql.BasicBinder      : binding parameter [2] as [VARCHAR] - [audit-detail-10]
+2026-12-08 23:16:53.283 DEBUG 19192 --- [     req-id-ins] org.hibernate.SQL                        : insert into audit_entry (id, action, detail) values (default, ?, ?)
+2026-12-08 23:16:53.283 TRACE 19192 --- [     req-id-ins] o.h.type.descriptor.sql.BasicBinder      : binding parameter [1] as [VARCHAR] - [CREATE]
+2026-12-08 23:16:53.283 TRACE 19192 --- [     req-id-ins] o.h.type.descriptor.sql.BasicBinder      : binding parameter [2] as [VARCHAR] - [audit-detail-11]
+2026-12-08 23:16:53.283 DEBUG 19192 --- [     req-id-ins] org.hibernate.SQL                        : insert into audit_entry (id, action, detail) values (default, ?, ?)
+2026-12-08 23:16:53.284 TRACE 19192 --- [     req-id-ins] o.h.type.descriptor.sql.BasicBinder      : binding parameter [1] as [VARCHAR] - [CREATE]
+2026-12-08 23:16:53.284 TRACE 19192 --- [     req-id-ins] o.h.type.descriptor.sql.BasicBinder      : binding parameter [2] as [VARCHAR] - [audit-detail-12]
+2026-12-08 23:16:53.284 DEBUG 19192 --- [     req-id-ins] org.hibernate.SQL                        : insert into audit_entry (id, action, detail) values (default, ?, ?)
+2026-12-08 23:16:53.284 TRACE 19192 --- [     req-id-ins] o.h.type.descriptor.sql.BasicBinder      : binding parameter [1] as [VARCHAR] - [CREATE]
+2026-12-08 23:16:53.284 TRACE 19192 --- [     req-id-ins] o.h.type.descriptor.sql.BasicBinder      : binding parameter [2] as [VARCHAR] - [audit-detail-13]
+2026-12-08 23:16:53.285 DEBUG 19192 --- [     req-id-ins] org.hibernate.SQL                        : insert into audit_entry (id, action, detail) values (default, ?, ?)
+2026-12-08 23:16:53.285 TRACE 19192 --- [     req-id-ins] o.h.type.descriptor.sql.BasicBinder      : binding parameter [1] as [VARCHAR] - [CREATE]
+2026-12-08 23:16:53.285 TRACE 19192 --- [     req-id-ins] o.h.type.descriptor.sql.BasicBinder      : binding parameter [2] as [VARCHAR] - [audit-detail-14]
+2026-12-08 23:16:53.285 DEBUG 19192 --- [     req-id-ins] org.hibernate.SQL                        : insert into audit_entry (id, action, detail) values (default, ?, ?)
+2026-12-08 23:16:53.286 TRACE 19192 --- [     req-id-ins] o.h.type.descriptor.sql.BasicBinder      : binding parameter [1] as [VARCHAR] - [CREATE]
+2026-12-08 23:16:53.286 TRACE 19192 --- [     req-id-ins] o.h.type.descriptor.sql.BasicBinder      : binding parameter [2] as [VARCHAR] - [audit-detail-15]
+2026-12-08 23:16:53.286 DEBUG 19192 --- [     req-id-ins] org.hibernate.SQL                        : insert into audit_entry (id, action, detail) values (default, ?, ?)
+2026-12-08 23:16:53.286 TRACE 19192 --- [     req-id-ins] o.h.type.descriptor.sql.BasicBinder      : binding parameter [1] as [VARCHAR] - [CREATE]
+2026-12-08 23:16:53.286 TRACE 19192 --- [     req-id-ins] o.h.type.descriptor.sql.BasicBinder      : binding parameter [2] as [VARCHAR] - [audit-detail-16]
+2026-12-08 23:16:53.286 DEBUG 19192 --- [     req-id-ins] org.hibernate.SQL                        : insert into audit_entry (id, action, detail) values (default, ?, ?)
+2026-12-08 23:16:53.286 TRACE 19192 --- [     req-id-ins] o.h.type.descriptor.sql.BasicBinder      : binding parameter [1] as [VARCHAR] - [CREATE]
+2026-12-08 23:16:53.286 TRACE 19192 --- [     req-id-ins] o.h.type.descriptor.sql.BasicBinder      : binding parameter [2] as [VARCHAR] - [audit-detail-17]
+2026-12-08 23:16:53.287 DEBUG 19192 --- [     req-id-ins] org.hibernate.SQL                        : insert into audit_entry (id, action, detail) values (default, ?, ?)
+2026-12-08 23:16:53.287 TRACE 19192 --- [     req-id-ins] o.h.type.descriptor.sql.BasicBinder      : binding parameter [1] as [VARCHAR] - [CREATE]
+2026-12-08 23:16:53.287 TRACE 19192 --- [     req-id-ins] o.h.type.descriptor.sql.BasicBinder      : binding parameter [2] as [VARCHAR] - [audit-detail-18]
+2026-12-08 23:16:53.288 DEBUG 19192 --- [     req-id-ins] org.hibernate.SQL                        : insert into audit_entry (id, action, detail) values (default, ?, ?)
+2026-12-08 23:16:53.288 TRACE 19192 --- [     req-id-ins] o.h.type.descriptor.sql.BasicBinder      : binding parameter [1] as [VARCHAR] - [CREATE]
+2026-12-08 23:16:53.288 TRACE 19192 --- [     req-id-ins] o.h.type.descriptor.sql.BasicBinder      : binding parameter [2] as [VARCHAR] - [audit-detail-19]
+2026-12-08 23:16:53.289 DEBUG 19192 --- [     req-id-ins] org.hibernate.SQL                        : insert into audit_entry (id, action, detail) values (default, ?, ?)
+2026-12-08 23:16:53.289 TRACE 19192 --- [     req-id-ins] o.h.type.descriptor.sql.BasicBinder      : binding parameter [1] as [VARCHAR] - [CREATE]
+2026-12-08 23:16:53.289 TRACE 19192 --- [     req-id-ins] o.h.type.descriptor.sql.BasicBinder      : binding parameter [2] as [VARCHAR] - [audit-detail-20]
+2026-12-08 23:16:53.290 DEBUG 19192 --- [     req-id-ins] org.hibernate.SQL                        : insert into audit_entry (id, action, detail) values (default, ?, ?)
+2026-12-08 23:16:53.290 TRACE 19192 --- [     req-id-ins] o.h.type.descriptor.sql.BasicBinder      : binding parameter [1] as [VARCHAR] - [CREATE]
+2026-12-08 23:16:53.290 TRACE 19192 --- [     req-id-ins] o.h.type.descriptor.sql.BasicBinder      : binding parameter [2] as [VARCHAR] - [audit-detail-21]
+2026-12-08 23:16:53.291 DEBUG 19192 --- [     req-id-ins] org.hibernate.SQL                        : insert into audit_entry (id, action, detail) values (default, ?, ?)
+2026-12-08 23:16:53.291 TRACE 19192 --- [     req-id-ins] o.h.type.descriptor.sql.BasicBinder      : binding parameter [1] as [VARCHAR] - [CREATE]
+2026-12-08 23:16:53.291 TRACE 19192 --- [     req-id-ins] o.h.type.descriptor.sql.BasicBinder      : binding parameter [2] as [VARCHAR] - [audit-detail-22]
+2026-12-08 23:16:53.292 DEBUG 19192 --- [     req-id-ins] org.hibernate.SQL                        : insert into audit_entry (id, action, detail) values (default, ?, ?)
+2026-12-08 23:16:53.292 TRACE 19192 --- [     req-id-ins] o.h.type.descriptor.sql.BasicBinder      : binding parameter [1] as [VARCHAR] - [CREATE]
+2026-12-08 23:16:53.292 TRACE 19192 --- [     req-id-ins] o.h.type.descriptor.sql.BasicBinder      : binding parameter [2] as [VARCHAR] - [audit-detail-23]
+2026-12-08 23:16:53.292 DEBUG 19192 --- [     req-id-ins] org.hibernate.SQL                        : insert into audit_entry (id, action, detail) values (default, ?, ?)
+2026-12-08 23:16:53.292 TRACE 19192 --- [     req-id-ins] o.h.type.descriptor.sql.BasicBinder      : binding parameter [1] as [VARCHAR] - [CREATE]
+2026-12-08 23:16:53.292 TRACE 19192 --- [     req-id-ins] o.h.type.descriptor.sql.BasicBinder      : binding parameter [2] as [VARCHAR] - [audit-detail-24]
+2026-12-08 23:16:53.292 DEBUG 19192 --- [     req-id-ins] org.hibernate.SQL                        : insert into audit_entry (id, action, detail) values (default, ?, ?)
+2026-12-08 23:16:53.292 TRACE 19192 --- [     req-id-ins] o.h.type.descriptor.sql.BasicBinder      : binding parameter [1] as [VARCHAR] - [CREATE]
+2026-12-08 23:16:53.293 TRACE 19192 --- [     req-id-ins] o.h.type.descriptor.sql.BasicBinder      : binding parameter [2] as [VARCHAR] - [audit-detail-25]
+2026-12-08 23:16:53.293 DEBUG 19192 --- [     req-id-ins] org.hibernate.SQL                        : insert into audit_entry (id, action, detail) values (default, ?, ?)
+2026-12-08 23:16:53.293 TRACE 19192 --- [     req-id-ins] o.h.type.descriptor.sql.BasicBinder      : binding parameter [1] as [VARCHAR] - [CREATE]
+2026-12-08 23:16:53.294 TRACE 19192 --- [     req-id-ins] o.h.type.descriptor.sql.BasicBinder      : binding parameter [2] as [VARCHAR] - [audit-detail-26]
+2026-12-08 23:16:53.294 DEBUG 19192 --- [     req-id-ins] org.hibernate.SQL                        : insert into audit_entry (id, action, detail) values (default, ?, ?)
+2026-12-08 23:16:53.294 TRACE 19192 --- [     req-id-ins] o.h.type.descriptor.sql.BasicBinder      : binding parameter [1] as [VARCHAR] - [CREATE]
+2026-12-08 23:16:53.294 TRACE 19192 --- [     req-id-ins] o.h.type.descriptor.sql.BasicBinder      : binding parameter [2] as [VARCHAR] - [audit-detail-27]
+2026-12-08 23:16:53.295 DEBUG 19192 --- [     req-id-ins] org.hibernate.SQL                        : insert into audit_entry (id, action, detail) values (default, ?, ?)
+2026-12-08 23:16:53.295 TRACE 19192 --- [     req-id-ins] o.h.type.descriptor.sql.BasicBinder      : binding parameter [1] as [VARCHAR] - [CREATE]
+2026-12-08 23:16:53.295 TRACE 19192 --- [     req-id-ins] o.h.type.descriptor.sql.BasicBinder      : binding parameter [2] as [VARCHAR] - [audit-detail-28]
+2026-12-08 23:16:53.295 DEBUG 19192 --- [     req-id-ins] org.hibernate.SQL                        : insert into audit_entry (id, action, detail) values (default, ?, ?)
+2026-12-08 23:16:53.295 TRACE 19192 --- [     req-id-ins] o.h.type.descriptor.sql.BasicBinder      : binding parameter [1] as [VARCHAR] - [CREATE]
+2026-12-08 23:16:53.296 TRACE 19192 --- [     req-id-ins] o.h.type.descriptor.sql.BasicBinder      : binding parameter [2] as [VARCHAR] - [audit-detail-29]
+2026-12-08 23:16:53.296 DEBUG 19192 --- [     req-id-ins] org.hibernate.SQL                        : insert into audit_entry (id, action, detail) values (default, ?, ?)
+2026-12-08 23:16:53.296 TRACE 19192 --- [     req-id-ins] o.h.type.descriptor.sql.BasicBinder      : binding parameter [1] as [VARCHAR] - [CREATE]
+2026-12-08 23:16:53.296 TRACE 19192 --- [     req-id-ins] o.h.type.descriptor.sql.BasicBinder      : binding parameter [2] as [VARCHAR] - [audit-detail-30]
+2026-12-08 23:16:53.297 DEBUG 19192 --- [     req-id-ins] org.hibernate.SQL                        : insert into audit_entry (id, action, detail) values (default, ?, ?)
+2026-12-08 23:16:53.297 TRACE 19192 --- [     req-id-ins] o.h.type.descriptor.sql.BasicBinder      : binding parameter [1] as [VARCHAR] - [CREATE]
+2026-12-08 23:16:53.297 TRACE 19192 --- [     req-id-ins] o.h.type.descriptor.sql.BasicBinder      : binding parameter [2] as [VARCHAR] - [audit-detail-31]
+2026-12-08 23:16:53.297 DEBUG 19192 --- [     req-id-ins] org.hibernate.SQL                        : insert into audit_entry (id, action, detail) values (default, ?, ?)
+2026-12-08 23:16:53.297 TRACE 19192 --- [     req-id-ins] o.h.type.descriptor.sql.BasicBinder      : binding parameter [1] as [VARCHAR] - [CREATE]
+2026-12-08 23:16:53.297 TRACE 19192 --- [     req-id-ins] o.h.type.descriptor.sql.BasicBinder      : binding parameter [2] as [VARCHAR] - [audit-detail-32]
+2026-12-08 23:16:53.298 DEBUG 19192 --- [     req-id-ins] org.hibernate.SQL                        : insert into audit_entry (id, action, detail) values (default, ?, ?)
+2026-12-08 23:16:53.298 TRACE 19192 --- [     req-id-ins] o.h.type.descriptor.sql.BasicBinder      : binding parameter [1] as [VARCHAR] - [CREATE]
+2026-12-08 23:16:53.298 TRACE 19192 --- [     req-id-ins] o.h.type.descriptor.sql.BasicBinder      : binding parameter [2] as [VARCHAR] - [audit-detail-33]
+2026-12-08 23:16:53.299 DEBUG 19192 --- [     req-id-ins] org.hibernate.SQL                        : insert into audit_entry (id, action, detail) values (default, ?, ?)
+2026-12-08 23:16:53.299 TRACE 19192 --- [     req-id-ins] o.h.type.descriptor.sql.BasicBinder      : binding parameter [1] as [VARCHAR] - [CREATE]
+2026-12-08 23:16:53.299 TRACE 19192 --- [     req-id-ins] o.h.type.descriptor.sql.BasicBinder      : binding parameter [2] as [VARCHAR] - [audit-detail-34]
+2026-12-08 23:16:53.300 DEBUG 19192 --- [     req-id-ins] org.hibernate.SQL                        : insert into audit_entry (id, action, detail) values (default, ?, ?)
+2026-12-08 23:16:53.300 TRACE 19192 --- [     req-id-ins] o.h.type.descriptor.sql.BasicBinder      : binding parameter [1] as [VARCHAR] - [CREATE]
+2026-12-08 23:16:53.300 TRACE 19192 --- [     req-id-ins] o.h.type.descriptor.sql.BasicBinder      : binding parameter [2] as [VARCHAR] - [audit-detail-35]
+2026-12-08 23:16:53.300 DEBUG 19192 --- [     req-id-ins] org.hibernate.SQL                        : insert into audit_entry (id, action, detail) values (default, ?, ?)
+2026-12-08 23:16:53.300 TRACE 19192 --- [     req-id-ins] o.h.type.descriptor.sql.BasicBinder      : binding parameter [1] as [VARCHAR] - [CREATE]
+2026-12-08 23:16:53.300 TRACE 19192 --- [     req-id-ins] o.h.type.descriptor.sql.BasicBinder      : binding parameter [2] as [VARCHAR] - [audit-detail-36]
+2026-12-08 23:16:53.301 DEBUG 19192 --- [     req-id-ins] org.hibernate.SQL                        : insert into audit_entry (id, action, detail) values (default, ?, ?)
+2026-12-08 23:16:53.301 TRACE 19192 --- [     req-id-ins] o.h.type.descriptor.sql.BasicBinder      : binding parameter [1] as [VARCHAR] - [CREATE]
+2026-12-08 23:16:53.301 TRACE 19192 --- [     req-id-ins] o.h.type.descriptor.sql.BasicBinder      : binding parameter [2] as [VARCHAR] - [audit-detail-37]
+2026-12-08 23:16:53.301 DEBUG 19192 --- [     req-id-ins] org.hibernate.SQL                        : insert into audit_entry (id, action, detail) values (default, ?, ?)
+2026-12-08 23:16:53.301 TRACE 19192 --- [     req-id-ins] o.h.type.descriptor.sql.BasicBinder      : binding parameter [1] as [VARCHAR] - [CREATE]
+2026-12-08 23:16:53.301 TRACE 19192 --- [     req-id-ins] o.h.type.descriptor.sql.BasicBinder      : binding parameter [2] as [VARCHAR] - [audit-detail-38]
+2026-12-08 23:16:53.302 DEBUG 19192 --- [     req-id-ins] org.hibernate.SQL                        : insert into audit_entry (id, action, detail) values (default, ?, ?)
+2026-12-08 23:16:53.302 TRACE 19192 --- [     req-id-ins] o.h.type.descriptor.sql.BasicBinder      : binding parameter [1] as [VARCHAR] - [CREATE]
+2026-12-08 23:16:53.302 TRACE 19192 --- [     req-id-ins] o.h.type.descriptor.sql.BasicBinder      : binding parameter [2] as [VARCHAR] - [audit-detail-39]
+2026-12-08 23:16:53.302 DEBUG 19192 --- [     req-id-ins] org.hibernate.SQL                        : insert into audit_entry (id, action, detail) values (default, ?, ?)
+2026-12-08 23:16:53.302 TRACE 19192 --- [     req-id-ins] o.h.type.descriptor.sql.BasicBinder      : binding parameter [1] as [VARCHAR] - [CREATE]
+2026-12-08 23:16:53.302 TRACE 19192 --- [     req-id-ins] o.h.type.descriptor.sql.BasicBinder      : binding parameter [2] as [VARCHAR] - [audit-detail-40]
+2026-12-08 23:16:53.302 DEBUG 19192 --- [     req-id-ins] org.hibernate.SQL                        : insert into audit_entry (id, action, detail) values (default, ?, ?)
+2026-12-08 23:16:53.302 TRACE 19192 --- [     req-id-ins] o.h.type.descriptor.sql.BasicBinder      : binding parameter [1] as [VARCHAR] - [CREATE]
+2026-12-08 23:16:53.302 TRACE 19192 --- [     req-id-ins] o.h.type.descriptor.sql.BasicBinder      : binding parameter [2] as [VARCHAR] - [audit-detail-41]
+2026-12-08 23:16:53.303 DEBUG 19192 --- [     req-id-ins] org.hibernate.SQL                        : insert into audit_entry (id, action, detail) values (default, ?, ?)
+2026-12-08 23:16:53.303 TRACE 19192 --- [     req-id-ins] o.h.type.descriptor.sql.BasicBinder      : binding parameter [1] as [VARCHAR] - [CREATE]
+2026-12-08 23:16:53.303 TRACE 19192 --- [     req-id-ins] o.h.type.descriptor.sql.BasicBinder      : binding parameter [2] as [VARCHAR] - [audit-detail-42]
+2026-12-08 23:16:53.304 DEBUG 19192 --- [     req-id-ins] org.hibernate.SQL                        : insert into audit_entry (id, action, detail) values (default, ?, ?)
+2026-12-08 23:16:53.304 TRACE 19192 --- [     req-id-ins] o.h.type.descriptor.sql.BasicBinder      : binding parameter [1] as [VARCHAR] - [CREATE]
+2026-12-08 23:16:53.304 TRACE 19192 --- [     req-id-ins] o.h.type.descriptor.sql.BasicBinder      : binding parameter [2] as [VARCHAR] - [audit-detail-43]
+2026-12-08 23:16:53.305 DEBUG 19192 --- [     req-id-ins] org.hibernate.SQL                        : insert into audit_entry (id, action, detail) values (default, ?, ?)
+2026-12-08 23:16:53.305 TRACE 19192 --- [     req-id-ins] o.h.type.descriptor.sql.BasicBinder      : binding parameter [1] as [VARCHAR] - [CREATE]
+2026-12-08 23:16:53.305 TRACE 19192 --- [     req-id-ins] o.h.type.descriptor.sql.BasicBinder      : binding parameter [2] as [VARCHAR] - [audit-detail-44]
+2026-12-08 23:16:53.306 DEBUG 19192 --- [     req-id-ins] org.hibernate.SQL                        : insert into audit_entry (id, action, detail) values (default, ?, ?)
+2026-12-08 23:16:53.306 TRACE 19192 --- [     req-id-ins] o.h.type.descriptor.sql.BasicBinder      : binding parameter [1] as [VARCHAR] - [CREATE]
+2026-12-08 23:16:53.306 TRACE 19192 --- [     req-id-ins] o.h.type.descriptor.sql.BasicBinder      : binding parameter [2] as [VARCHAR] - [audit-detail-45]
+2026-12-08 23:16:53.306 DEBUG 19192 --- [     req-id-ins] org.hibernate.SQL                        : insert into audit_entry (id, action, detail) values (default, ?, ?)
+2026-12-08 23:16:53.306 TRACE 19192 --- [     req-id-ins] o.h.type.descriptor.sql.BasicBinder      : binding parameter [1] as [VARCHAR] - [CREATE]
+2026-12-08 23:16:53.306 TRACE 19192 --- [     req-id-ins] o.h.type.descriptor.sql.BasicBinder      : binding parameter [2] as [VARCHAR] - [audit-detail-46]
+2026-12-08 23:16:53.307 DEBUG 19192 --- [     req-id-ins] org.hibernate.SQL                        : insert into audit_entry (id, action, detail) values (default, ?, ?)
+2026-12-08 23:16:53.307 TRACE 19192 --- [     req-id-ins] o.h.type.descriptor.sql.BasicBinder      : binding parameter [1] as [VARCHAR] - [CREATE]
+2026-12-08 23:16:53.307 TRACE 19192 --- [     req-id-ins] o.h.type.descriptor.sql.BasicBinder      : binding parameter [2] as [VARCHAR] - [audit-detail-47]
+2026-12-08 23:16:53.307 DEBUG 19192 --- [     req-id-ins] org.hibernate.SQL                        : insert into audit_entry (id, action, detail) values (default, ?, ?)
+2026-12-08 23:16:53.307 TRACE 19192 --- [     req-id-ins] o.h.type.descriptor.sql.BasicBinder      : binding parameter [1] as [VARCHAR] - [CREATE]
+2026-12-08 23:16:53.307 TRACE 19192 --- [     req-id-ins] o.h.type.descriptor.sql.BasicBinder      : binding parameter [2] as [VARCHAR] - [audit-detail-48]
+2026-12-08 23:16:53.308 DEBUG 19192 --- [     req-id-ins] org.hibernate.SQL                        : insert into audit_entry (id, action, detail) values (default, ?, ?)
+2026-12-08 23:16:53.308 TRACE 19192 --- [     req-id-ins] o.h.type.descriptor.sql.BasicBinder      : binding parameter [1] as [VARCHAR] - [CREATE]
+2026-12-08 23:16:53.308 TRACE 19192 --- [     req-id-ins] o.h.type.descriptor.sql.BasicBinder      : binding parameter [2] as [VARCHAR] - [audit-detail-49]
+2026-12-08 23:16:53.312  INFO 19192 --- [     req-id-ins] com.acme.orders.ScenarioRunner           : SCENARIO END unbatched_identity_inserts
+2026-12-08 23:16:53.312  INFO 19192 --- [    req-seq-ins] com.acme.orders.ScenarioRunner           : SCENARIO START batched_sequence_inserts
+2026-12-08 23:16:53.315 DEBUG 19192 --- [    req-seq-ins] org.hibernate.SQL                        : call next value for batch_item_seq
+2026-12-08 23:16:53.316 DEBUG 19192 --- [    req-seq-ins] org.hibernate.SQL                        : call next value for batch_item_seq
+2026-12-08 23:16:53.328 DEBUG 19192 --- [    req-seq-ins] org.hibernate.SQL                        : insert into batch_item (code, qty, id) values (?, ?, ?)
+2026-12-08 23:16:53.328 TRACE 19192 --- [    req-seq-ins] o.h.type.descriptor.sql.BasicBinder      : binding parameter [1] as [VARCHAR] - [BATCH-0]
+2026-12-08 23:16:53.328 TRACE 19192 --- [    req-seq-ins] o.h.type.descriptor.sql.BasicBinder      : binding parameter [2] as [INTEGER] - [1]
+2026-12-08 23:16:53.328 TRACE 19192 --- [    req-seq-ins] o.h.type.descriptor.sql.BasicBinder      : binding parameter [3] as [BIGINT] - [1]
+2026-12-08 23:16:53.328 DEBUG 19192 --- [    req-seq-ins] org.hibernate.SQL                        : insert into batch_item (code, qty, id) values (?, ?, ?)
+2026-12-08 23:16:53.328 TRACE 19192 --- [    req-seq-ins] o.h.type.descriptor.sql.BasicBinder      : binding parameter [1] as [VARCHAR] - [BATCH-1]
+2026-12-08 23:16:53.328 TRACE 19192 --- [    req-seq-ins] o.h.type.descriptor.sql.BasicBinder      : binding parameter [2] as [INTEGER] - [2]
+2026-12-08 23:16:53.328 TRACE 19192 --- [    req-seq-ins] o.h.type.descriptor.sql.BasicBinder      : binding parameter [3] as [BIGINT] - [2]
+2026-12-08 23:16:53.328 DEBUG 19192 --- [    req-seq-ins] org.hibernate.SQL                        : insert into batch_item (code, qty, id) values (?, ?, ?)
+2026-12-08 23:16:53.329 TRACE 19192 --- [    req-seq-ins] o.h.type.descriptor.sql.BasicBinder      : binding parameter [1] as [VARCHAR] - [BATCH-2]
+2026-12-08 23:16:53.329 TRACE 19192 --- [    req-seq-ins] o.h.type.descriptor.sql.BasicBinder      : binding parameter [2] as [INTEGER] - [3]
+2026-12-08 23:16:53.329 TRACE 19192 --- [    req-seq-ins] o.h.type.descriptor.sql.BasicBinder      : binding parameter [3] as [BIGINT] - [3]
+2026-12-08 23:16:53.329 DEBUG 19192 --- [    req-seq-ins] org.hibernate.SQL                        : insert into batch_item (code, qty, id) values (?, ?, ?)
+2026-12-08 23:16:53.329 TRACE 19192 --- [    req-seq-ins] o.h.type.descriptor.sql.BasicBinder      : binding parameter [1] as [VARCHAR] - [BATCH-3]
+2026-12-08 23:16:53.329 TRACE 19192 --- [    req-seq-ins] o.h.type.descriptor.sql.BasicBinder      : binding parameter [2] as [INTEGER] - [4]
+2026-12-08 23:16:53.329 TRACE 19192 --- [    req-seq-ins] o.h.type.descriptor.sql.BasicBinder      : binding parameter [3] as [BIGINT] - [4]
+2026-12-08 23:16:53.329 DEBUG 19192 --- [    req-seq-ins] org.hibernate.SQL                        : insert into batch_item (code, qty, id) values (?, ?, ?)
+2026-12-08 23:16:53.329 TRACE 19192 --- [    req-seq-ins] o.h.type.descriptor.sql.BasicBinder      : binding parameter [1] as [VARCHAR] - [BATCH-4]
+2026-12-08 23:16:53.329 TRACE 19192 --- [    req-seq-ins] o.h.type.descriptor.sql.BasicBinder      : binding parameter [2] as [INTEGER] - [5]
+2026-12-08 23:16:53.329 TRACE 19192 --- [    req-seq-ins] o.h.type.descriptor.sql.BasicBinder      : binding parameter [3] as [BIGINT] - [5]
+2026-12-08 23:16:53.329 DEBUG 19192 --- [    req-seq-ins] org.hibernate.SQL                        : insert into batch_item (code, qty, id) values (?, ?, ?)
+2026-12-08 23:16:53.329 TRACE 19192 --- [    req-seq-ins] o.h.type.descriptor.sql.BasicBinder      : binding parameter [1] as [VARCHAR] - [BATCH-5]
+2026-12-08 23:16:53.329 TRACE 19192 --- [    req-seq-ins] o.h.type.descriptor.sql.BasicBinder      : binding parameter [2] as [INTEGER] - [6]
+2026-12-08 23:16:53.329 TRACE 19192 --- [    req-seq-ins] o.h.type.descriptor.sql.BasicBinder      : binding parameter [3] as [BIGINT] - [6]
+2026-12-08 23:16:53.329 DEBUG 19192 --- [    req-seq-ins] org.hibernate.SQL                        : insert into batch_item (code, qty, id) values (?, ?, ?)
+2026-12-08 23:16:53.329 TRACE 19192 --- [    req-seq-ins] o.h.type.descriptor.sql.BasicBinder      : binding parameter [1] as [VARCHAR] - [BATCH-6]
+2026-12-08 23:16:53.329 TRACE 19192 --- [    req-seq-ins] o.h.type.descriptor.sql.BasicBinder      : binding parameter [2] as [INTEGER] - [7]
+2026-12-08 23:16:53.329 TRACE 19192 --- [    req-seq-ins] o.h.type.descriptor.sql.BasicBinder      : binding parameter [3] as [BIGINT] - [7]
+2026-12-08 23:16:53.329 DEBUG 19192 --- [    req-seq-ins] org.hibernate.SQL                        : insert into batch_item (code, qty, id) values (?, ?, ?)
+2026-12-08 23:16:53.329 TRACE 19192 --- [    req-seq-ins] o.h.type.descriptor.sql.BasicBinder      : binding parameter [1] as [VARCHAR] - [BATCH-7]
+2026-12-08 23:16:53.329 TRACE 19192 --- [    req-seq-ins] o.h.type.descriptor.sql.BasicBinder      : binding parameter [2] as [INTEGER] - [8]
+2026-12-08 23:16:53.329 TRACE 19192 --- [    req-seq-ins] o.h.type.descriptor.sql.BasicBinder      : binding parameter [3] as [BIGINT] - [8]
+2026-12-08 23:16:53.329 DEBUG 19192 --- [    req-seq-ins] org.hibernate.SQL                        : insert into batch_item (code, qty, id) values (?, ?, ?)
+2026-12-08 23:16:53.329 TRACE 19192 --- [    req-seq-ins] o.h.type.descriptor.sql.BasicBinder      : binding parameter [1] as [VARCHAR] - [BATCH-8]
+2026-12-08 23:16:53.329 TRACE 19192 --- [    req-seq-ins] o.h.type.descriptor.sql.BasicBinder      : binding parameter [2] as [INTEGER] - [9]
+2026-12-08 23:16:53.329 TRACE 19192 --- [    req-seq-ins] o.h.type.descriptor.sql.BasicBinder      : binding parameter [3] as [BIGINT] - [9]
+2026-12-08 23:16:53.329 DEBUG 19192 --- [    req-seq-ins] org.hibernate.SQL                        : insert into batch_item (code, qty, id) values (?, ?, ?)
+2026-12-08 23:16:53.329 TRACE 19192 --- [    req-seq-ins] o.h.type.descriptor.sql.BasicBinder      : binding parameter [1] as [VARCHAR] - [BATCH-9]
+2026-12-08 23:16:53.329 TRACE 19192 --- [    req-seq-ins] o.h.type.descriptor.sql.BasicBinder      : binding parameter [2] as [INTEGER] - [10]
+2026-12-08 23:16:53.329 TRACE 19192 --- [    req-seq-ins] o.h.type.descriptor.sql.BasicBinder      : binding parameter [3] as [BIGINT] - [10]
+2026-12-08 23:16:53.329 DEBUG 19192 --- [    req-seq-ins] org.hibernate.SQL                        : insert into batch_item (code, qty, id) values (?, ?, ?)
+2026-12-08 23:16:53.329 TRACE 19192 --- [    req-seq-ins] o.h.type.descriptor.sql.BasicBinder      : binding parameter [1] as [VARCHAR] - [BATCH-10]
+2026-12-08 23:16:53.329 TRACE 19192 --- [    req-seq-ins] o.h.type.descriptor.sql.BasicBinder      : binding parameter [2] as [INTEGER] - [11]
+2026-12-08 23:16:53.329 TRACE 19192 --- [    req-seq-ins] o.h.type.descriptor.sql.BasicBinder      : binding parameter [3] as [BIGINT] - [11]
+2026-12-08 23:16:53.330 DEBUG 19192 --- [    req-seq-ins] org.hibernate.SQL                        : insert into batch_item (code, qty, id) values (?, ?, ?)
+2026-12-08 23:16:53.330 TRACE 19192 --- [    req-seq-ins] o.h.type.descriptor.sql.BasicBinder      : binding parameter [1] as [VARCHAR] - [BATCH-11]
+2026-12-08 23:16:53.330 TRACE 19192 --- [    req-seq-ins] o.h.type.descriptor.sql.BasicBinder      : binding parameter [2] as [INTEGER] - [12]
+2026-12-08 23:16:53.330 TRACE 19192 --- [    req-seq-ins] o.h.type.descriptor.sql.BasicBinder      : binding parameter [3] as [BIGINT] - [12]
+2026-12-08 23:16:53.330 DEBUG 19192 --- [    req-seq-ins] org.hibernate.SQL                        : insert into batch_item (code, qty, id) values (?, ?, ?)
+2026-12-08 23:16:53.330 TRACE 19192 --- [    req-seq-ins] o.h.type.descriptor.sql.BasicBinder      : binding parameter [1] as [VARCHAR] - [BATCH-12]
+2026-12-08 23:16:53.330 TRACE 19192 --- [    req-seq-ins] o.h.type.descriptor.sql.BasicBinder      : binding parameter [2] as [INTEGER] - [13]
+2026-12-08 23:16:53.330 TRACE 19192 --- [    req-seq-ins] o.h.type.descriptor.sql.BasicBinder      : binding parameter [3] as [BIGINT] - [13]
+2026-12-08 23:16:53.330 DEBUG 19192 --- [    req-seq-ins] org.hibernate.SQL                        : insert into batch_item (code, qty, id) values (?, ?, ?)
+2026-12-08 23:16:53.330 TRACE 19192 --- [    req-seq-ins] o.h.type.descriptor.sql.BasicBinder      : binding parameter [1] as [VARCHAR] - [BATCH-13]
+2026-12-08 23:16:53.330 TRACE 19192 --- [    req-seq-ins] o.h.type.descriptor.sql.BasicBinder      : binding parameter [2] as [INTEGER] - [14]
+2026-12-08 23:16:53.330 TRACE 19192 --- [    req-seq-ins] o.h.type.descriptor.sql.BasicBinder      : binding parameter [3] as [BIGINT] - [14]
+2026-12-08 23:16:53.330 DEBUG 19192 --- [    req-seq-ins] org.hibernate.SQL                        : insert into batch_item (code, qty, id) values (?, ?, ?)
+2026-12-08 23:16:53.330 TRACE 19192 --- [    req-seq-ins] o.h.type.descriptor.sql.BasicBinder      : binding parameter [1] as [VARCHAR] - [BATCH-14]
+2026-12-08 23:16:53.330 TRACE 19192 --- [    req-seq-ins] o.h.type.descriptor.sql.BasicBinder      : binding parameter [2] as [INTEGER] - [15]
+2026-12-08 23:16:53.330 TRACE 19192 --- [    req-seq-ins] o.h.type.descriptor.sql.BasicBinder      : binding parameter [3] as [BIGINT] - [15]
+2026-12-08 23:16:53.330 DEBUG 19192 --- [    req-seq-ins] org.hibernate.SQL                        : insert into batch_item (code, qty, id) values (?, ?, ?)
+2026-12-08 23:16:53.330 TRACE 19192 --- [    req-seq-ins] o.h.type.descriptor.sql.BasicBinder      : binding parameter [1] as [VARCHAR] - [BATCH-15]
+2026-12-08 23:16:53.331 TRACE 19192 --- [    req-seq-ins] o.h.type.descriptor.sql.BasicBinder      : binding parameter [2] as [INTEGER] - [16]
+2026-12-08 23:16:53.331 TRACE 19192 --- [    req-seq-ins] o.h.type.descriptor.sql.BasicBinder      : binding parameter [3] as [BIGINT] - [16]
+2026-12-08 23:16:53.331 DEBUG 19192 --- [    req-seq-ins] org.hibernate.SQL                        : insert into batch_item (code, qty, id) values (?, ?, ?)
+2026-12-08 23:16:53.331 TRACE 19192 --- [    req-seq-ins] o.h.type.descriptor.sql.BasicBinder      : binding parameter [1] as [VARCHAR] - [BATCH-16]
+2026-12-08 23:16:53.331 TRACE 19192 --- [    req-seq-ins] o.h.type.descriptor.sql.BasicBinder      : binding parameter [2] as [INTEGER] - [17]
+2026-12-08 23:16:53.331 TRACE 19192 --- [    req-seq-ins] o.h.type.descriptor.sql.BasicBinder      : binding parameter [3] as [BIGINT] - [17]
+2026-12-08 23:16:53.331 DEBUG 19192 --- [    req-seq-ins] org.hibernate.SQL                        : insert into batch_item (code, qty, id) values (?, ?, ?)
+2026-12-08 23:16:53.331 TRACE 19192 --- [    req-seq-ins] o.h.type.descriptor.sql.BasicBinder      : binding parameter [1] as [VARCHAR] - [BATCH-17]
+2026-12-08 23:16:53.331 TRACE 19192 --- [    req-seq-ins] o.h.type.descriptor.sql.BasicBinder      : binding parameter [2] as [INTEGER] - [18]
+2026-12-08 23:16:53.331 TRACE 19192 --- [    req-seq-ins] o.h.type.descriptor.sql.BasicBinder      : binding parameter [3] as [BIGINT] - [18]
+2026-12-08 23:16:53.331 DEBUG 19192 --- [    req-seq-ins] org.hibernate.SQL                        : insert into batch_item (code, qty, id) values (?, ?, ?)
+2026-12-08 23:16:53.331 TRACE 19192 --- [    req-seq-ins] o.h.type.descriptor.sql.BasicBinder      : binding parameter [1] as [VARCHAR] - [BATCH-18]
+2026-12-08 23:16:53.331 TRACE 19192 --- [    req-seq-ins] o.h.type.descriptor.sql.BasicBinder      : binding parameter [2] as [INTEGER] - [19]
+2026-12-08 23:16:53.331 TRACE 19192 --- [    req-seq-ins] o.h.type.descriptor.sql.BasicBinder      : binding parameter [3] as [BIGINT] - [19]
+2026-12-08 23:16:53.331 DEBUG 19192 --- [    req-seq-ins] org.hibernate.SQL                        : insert into batch_item (code, qty, id) values (?, ?, ?)
+2026-12-08 23:16:53.331 TRACE 19192 --- [    req-seq-ins] o.h.type.descriptor.sql.BasicBinder      : binding parameter [1] as [VARCHAR] - [BATCH-19]
+2026-12-08 23:16:53.331 TRACE 19192 --- [    req-seq-ins] o.h.type.descriptor.sql.BasicBinder      : binding parameter [2] as [INTEGER] - [20]
+2026-12-08 23:16:53.331 TRACE 19192 --- [    req-seq-ins] o.h.type.descriptor.sql.BasicBinder      : binding parameter [3] as [BIGINT] - [20]
+2026-12-08 23:16:53.331 DEBUG 19192 --- [    req-seq-ins] org.hibernate.SQL                        : insert into batch_item (code, qty, id) values (?, ?, ?)
+2026-12-08 23:16:53.331 TRACE 19192 --- [    req-seq-ins] o.h.type.descriptor.sql.BasicBinder      : binding parameter [1] as [VARCHAR] - [BATCH-20]
+2026-12-08 23:16:53.331 TRACE 19192 --- [    req-seq-ins] o.h.type.descriptor.sql.BasicBinder      : binding parameter [2] as [INTEGER] - [21]
+2026-12-08 23:16:53.331 TRACE 19192 --- [    req-seq-ins] o.h.type.descriptor.sql.BasicBinder      : binding parameter [3] as [BIGINT] - [21]
+2026-12-08 23:16:53.331 DEBUG 19192 --- [    req-seq-ins] org.hibernate.SQL                        : insert into batch_item (code, qty, id) values (?, ?, ?)
+2026-12-08 23:16:53.331 TRACE 19192 --- [    req-seq-ins] o.h.type.descriptor.sql.BasicBinder      : binding parameter [1] as [VARCHAR] - [BATCH-21]
+2026-12-08 23:16:53.331 TRACE 19192 --- [    req-seq-ins] o.h.type.descriptor.sql.BasicBinder      : binding parameter [2] as [INTEGER] - [22]
+2026-12-08 23:16:53.331 TRACE 19192 --- [    req-seq-ins] o.h.type.descriptor.sql.BasicBinder      : binding parameter [3] as [BIGINT] - [22]
+2026-12-08 23:16:53.331 DEBUG 19192 --- [    req-seq-ins] org.hibernate.SQL                        : insert into batch_item (code, qty, id) values (?, ?, ?)
+2026-12-08 23:16:53.331 TRACE 19192 --- [    req-seq-ins] o.h.type.descriptor.sql.BasicBinder      : binding parameter [1] as [VARCHAR] - [BATCH-22]
+2026-12-08 23:16:53.331 TRACE 19192 --- [    req-seq-ins] o.h.type.descriptor.sql.BasicBinder      : binding parameter [2] as [INTEGER] - [23]
+2026-12-08 23:16:53.331 TRACE 19192 --- [    req-seq-ins] o.h.type.descriptor.sql.BasicBinder      : binding parameter [3] as [BIGINT] - [23]
+2026-12-08 23:16:53.331 DEBUG 19192 --- [    req-seq-ins] org.hibernate.SQL                        : insert into batch_item (code, qty, id) values (?, ?, ?)
+2026-12-08 23:16:53.331 TRACE 19192 --- [    req-seq-ins] o.h.type.descriptor.sql.BasicBinder      : binding parameter [1] as [VARCHAR] - [BATCH-23]
+2026-12-08 23:16:53.331 TRACE 19192 --- [    req-seq-ins] o.h.type.descriptor.sql.BasicBinder      : binding parameter [2] as [INTEGER] - [24]
+2026-12-08 23:16:53.331 TRACE 19192 --- [    req-seq-ins] o.h.type.descriptor.sql.BasicBinder      : binding parameter [3] as [BIGINT] - [24]
+2026-12-08 23:16:53.331 DEBUG 19192 --- [    req-seq-ins] org.hibernate.SQL                        : insert into batch_item (code, qty, id) values (?, ?, ?)
+2026-12-08 23:16:53.331 TRACE 19192 --- [    req-seq-ins] o.h.type.descriptor.sql.BasicBinder      : binding parameter [1] as [VARCHAR] - [BATCH-24]
+2026-12-08 23:16:53.331 TRACE 19192 --- [    req-seq-ins] o.h.type.descriptor.sql.BasicBinder      : binding parameter [2] as [INTEGER] - [25]
+2026-12-08 23:16:53.331 TRACE 19192 --- [    req-seq-ins] o.h.type.descriptor.sql.BasicBinder      : binding parameter [3] as [BIGINT] - [25]
+2026-12-08 23:16:53.333 DEBUG 19192 --- [    req-seq-ins] org.hibernate.SQL                        : insert into batch_item (code, qty, id) values (?, ?, ?)
+2026-12-08 23:16:53.333 TRACE 19192 --- [    req-seq-ins] o.h.type.descriptor.sql.BasicBinder      : binding parameter [1] as [VARCHAR] - [BATCH-25]
+2026-12-08 23:16:53.333 TRACE 19192 --- [    req-seq-ins] o.h.type.descriptor.sql.BasicBinder      : binding parameter [2] as [INTEGER] - [26]
+2026-12-08 23:16:53.333 TRACE 19192 --- [    req-seq-ins] o.h.type.descriptor.sql.BasicBinder      : binding parameter [3] as [BIGINT] - [26]
+2026-12-08 23:16:53.333 DEBUG 19192 --- [    req-seq-ins] org.hibernate.SQL                        : insert into batch_item (code, qty, id) values (?, ?, ?)
+2026-12-08 23:16:53.333 TRACE 19192 --- [    req-seq-ins] o.h.type.descriptor.sql.BasicBinder      : binding parameter [1] as [VARCHAR] - [BATCH-26]
+2026-12-08 23:16:53.333 TRACE 19192 --- [    req-seq-ins] o.h.type.descriptor.sql.BasicBinder      : binding parameter [2] as [INTEGER] - [27]
+2026-12-08 23:16:53.333 TRACE 19192 --- [    req-seq-ins] o.h.type.descriptor.sql.BasicBinder      : binding parameter [3] as [BIGINT] - [27]
+2026-12-08 23:16:53.333 DEBUG 19192 --- [    req-seq-ins] org.hibernate.SQL                        : insert into batch_item (code, qty, id) values (?, ?, ?)
+2026-12-08 23:16:53.333 TRACE 19192 --- [    req-seq-ins] o.h.type.descriptor.sql.BasicBinder      : binding parameter [1] as [VARCHAR] - [BATCH-27]
+2026-12-08 23:16:53.333 TRACE 19192 --- [    req-seq-ins] o.h.type.descriptor.sql.BasicBinder      : binding parameter [2] as [INTEGER] - [28]
+2026-12-08 23:16:53.333 TRACE 19192 --- [    req-seq-ins] o.h.type.descriptor.sql.BasicBinder      : binding parameter [3] as [BIGINT] - [28]
+2026-12-08 23:16:53.333 DEBUG 19192 --- [    req-seq-ins] org.hibernate.SQL                        : insert into batch_item (code, qty, id) values (?, ?, ?)
+2026-12-08 23:16:53.333 TRACE 19192 --- [    req-seq-ins] o.h.type.descriptor.sql.BasicBinder      : binding parameter [1] as [VARCHAR] - [BATCH-28]
+2026-12-08 23:16:53.333 TRACE 19192 --- [    req-seq-ins] o.h.type.descriptor.sql.BasicBinder      : binding parameter [2] as [INTEGER] - [29]
+2026-12-08 23:16:53.333 TRACE 19192 --- [    req-seq-ins] o.h.type.descriptor.sql.BasicBinder      : binding parameter [3] as [BIGINT] - [29]
+2026-12-08 23:16:53.333 DEBUG 19192 --- [    req-seq-ins] org.hibernate.SQL                        : insert into batch_item (code, qty, id) values (?, ?, ?)
+2026-12-08 23:16:53.333 TRACE 19192 --- [    req-seq-ins] o.h.type.descriptor.sql.BasicBinder      : binding parameter [1] as [VARCHAR] - [BATCH-29]
+2026-12-08 23:16:53.333 TRACE 19192 --- [    req-seq-ins] o.h.type.descriptor.sql.BasicBinder      : binding parameter [2] as [INTEGER] - [30]
+2026-12-08 23:16:53.333 TRACE 19192 --- [    req-seq-ins] o.h.type.descriptor.sql.BasicBinder      : binding parameter [3] as [BIGINT] - [30]
+2026-12-08 23:16:53.334 DEBUG 19192 --- [    req-seq-ins] org.hibernate.SQL                        : insert into batch_item (code, qty, id) values (?, ?, ?)
+2026-12-08 23:16:53.334 TRACE 19192 --- [    req-seq-ins] o.h.type.descriptor.sql.BasicBinder      : binding parameter [1] as [VARCHAR] - [BATCH-30]
+2026-12-08 23:16:53.334 TRACE 19192 --- [    req-seq-ins] o.h.type.descriptor.sql.BasicBinder      : binding parameter [2] as [INTEGER] - [31]
+2026-12-08 23:16:53.334 TRACE 19192 --- [    req-seq-ins] o.h.type.descriptor.sql.BasicBinder      : binding parameter [3] as [BIGINT] - [31]
+2026-12-08 23:16:53.334 DEBUG 19192 --- [    req-seq-ins] org.hibernate.SQL                        : insert into batch_item (code, qty, id) values (?, ?, ?)
+2026-12-08 23:16:53.334 TRACE 19192 --- [    req-seq-ins] o.h.type.descriptor.sql.BasicBinder      : binding parameter [1] as [VARCHAR] - [BATCH-31]
+2026-12-08 23:16:53.334 TRACE 19192 --- [    req-seq-ins] o.h.type.descriptor.sql.BasicBinder      : binding parameter [2] as [INTEGER] - [32]
+2026-12-08 23:16:53.334 TRACE 19192 --- [    req-seq-ins] o.h.type.descriptor.sql.BasicBinder      : binding parameter [3] as [BIGINT] - [32]
+2026-12-08 23:16:53.334 DEBUG 19192 --- [    req-seq-ins] org.hibernate.SQL                        : insert into batch_item (code, qty, id) values (?, ?, ?)
+2026-12-08 23:16:53.334 TRACE 19192 --- [    req-seq-ins] o.h.type.descriptor.sql.BasicBinder      : binding parameter [1] as [VARCHAR] - [BATCH-32]
+2026-12-08 23:16:53.334 TRACE 19192 --- [    req-seq-ins] o.h.type.descriptor.sql.BasicBinder      : binding parameter [2] as [INTEGER] - [33]
+2026-12-08 23:16:53.334 TRACE 19192 --- [    req-seq-ins] o.h.type.descriptor.sql.BasicBinder      : binding parameter [3] as [BIGINT] - [33]
+2026-12-08 23:16:53.334 DEBUG 19192 --- [    req-seq-ins] org.hibernate.SQL                        : insert into batch_item (code, qty, id) values (?, ?, ?)
+2026-12-08 23:16:53.334 TRACE 19192 --- [    req-seq-ins] o.h.type.descriptor.sql.BasicBinder      : binding parameter [1] as [VARCHAR] - [BATCH-33]
+2026-12-08 23:16:53.334 TRACE 19192 --- [    req-seq-ins] o.h.type.descriptor.sql.BasicBinder      : binding parameter [2] as [INTEGER] - [34]
+2026-12-08 23:16:53.334 TRACE 19192 --- [    req-seq-ins] o.h.type.descriptor.sql.BasicBinder      : binding parameter [3] as [BIGINT] - [34]
+2026-12-08 23:16:53.334 DEBUG 19192 --- [    req-seq-ins] org.hibernate.SQL                        : insert into batch_item (code, qty, id) values (?, ?, ?)
+2026-12-08 23:16:53.334 TRACE 19192 --- [    req-seq-ins] o.h.type.descriptor.sql.BasicBinder      : binding parameter [1] as [VARCHAR] - [BATCH-34]
+2026-12-08 23:16:53.334 TRACE 19192 --- [    req-seq-ins] o.h.type.descriptor.sql.BasicBinder      : binding parameter [2] as [INTEGER] - [35]
+2026-12-08 23:16:53.334 TRACE 19192 --- [    req-seq-ins] o.h.type.descriptor.sql.BasicBinder      : binding parameter [3] as [BIGINT] - [35]
+2026-12-08 23:16:53.334 DEBUG 19192 --- [    req-seq-ins] org.hibernate.SQL                        : insert into batch_item (code, qty, id) values (?, ?, ?)
+2026-12-08 23:16:53.334 TRACE 19192 --- [    req-seq-ins] o.h.type.descriptor.sql.BasicBinder      : binding parameter [1] as [VARCHAR] - [BATCH-35]
+2026-12-08 23:16:53.334 TRACE 19192 --- [    req-seq-ins] o.h.type.descriptor.sql.BasicBinder      : binding parameter [2] as [INTEGER] - [36]
+2026-12-08 23:16:53.334 TRACE 19192 --- [    req-seq-ins] o.h.type.descriptor.sql.BasicBinder      : binding parameter [3] as [BIGINT] - [36]
+2026-12-08 23:16:53.334 DEBUG 19192 --- [    req-seq-ins] org.hibernate.SQL                        : insert into batch_item (code, qty, id) values (?, ?, ?)
+2026-12-08 23:16:53.334 TRACE 19192 --- [    req-seq-ins] o.h.type.descriptor.sql.BasicBinder      : binding parameter [1] as [VARCHAR] - [BATCH-36]
+2026-12-08 23:16:53.334 TRACE 19192 --- [    req-seq-ins] o.h.type.descriptor.sql.BasicBinder      : binding parameter [2] as [INTEGER] - [37]
+2026-12-08 23:16:53.334 TRACE 19192 --- [    req-seq-ins] o.h.type.descriptor.sql.BasicBinder      : binding parameter [3] as [BIGINT] - [37]
+2026-12-08 23:16:53.334 DEBUG 19192 --- [    req-seq-ins] org.hibernate.SQL                        : insert into batch_item (code, qty, id) values (?, ?, ?)
+2026-12-08 23:16:53.334 TRACE 19192 --- [    req-seq-ins] o.h.type.descriptor.sql.BasicBinder      : binding parameter [1] as [VARCHAR] - [BATCH-37]
+2026-12-08 23:16:53.334 TRACE 19192 --- [    req-seq-ins] o.h.type.descriptor.sql.BasicBinder      : binding parameter [2] as [INTEGER] - [38]
+2026-12-08 23:16:53.334 TRACE 19192 --- [    req-seq-ins] o.h.type.descriptor.sql.BasicBinder      : binding parameter [3] as [BIGINT] - [38]
+2026-12-08 23:16:53.334 DEBUG 19192 --- [    req-seq-ins] org.hibernate.SQL                        : insert into batch_item (code, qty, id) values (?, ?, ?)
+2026-12-08 23:16:53.334 TRACE 19192 --- [    req-seq-ins] o.h.type.descriptor.sql.BasicBinder      : binding parameter [1] as [VARCHAR] - [BATCH-38]
+2026-12-08 23:16:53.334 TRACE 19192 --- [    req-seq-ins] o.h.type.descriptor.sql.BasicBinder      : binding parameter [2] as [INTEGER] - [39]
+2026-12-08 23:16:53.334 TRACE 19192 --- [    req-seq-ins] o.h.type.descriptor.sql.BasicBinder      : binding parameter [3] as [BIGINT] - [39]
+2026-12-08 23:16:53.334 DEBUG 19192 --- [    req-seq-ins] org.hibernate.SQL                        : insert into batch_item (code, qty, id) values (?, ?, ?)
+2026-12-08 23:16:53.334 TRACE 19192 --- [    req-seq-ins] o.h.type.descriptor.sql.BasicBinder      : binding parameter [1] as [VARCHAR] - [BATCH-39]
+2026-12-08 23:16:53.334 TRACE 19192 --- [    req-seq-ins] o.h.type.descriptor.sql.BasicBinder      : binding parameter [2] as [INTEGER] - [40]
+2026-12-08 23:16:53.334 TRACE 19192 --- [    req-seq-ins] o.h.type.descriptor.sql.BasicBinder      : binding parameter [3] as [BIGINT] - [40]
+2026-12-08 23:16:53.334 DEBUG 19192 --- [    req-seq-ins] org.hibernate.SQL                        : insert into batch_item (code, qty, id) values (?, ?, ?)
+2026-12-08 23:16:53.334 TRACE 19192 --- [    req-seq-ins] o.h.type.descriptor.sql.BasicBinder      : binding parameter [1] as [VARCHAR] - [BATCH-40]
+2026-12-08 23:16:53.334 TRACE 19192 --- [    req-seq-ins] o.h.type.descriptor.sql.BasicBinder      : binding parameter [2] as [INTEGER] - [41]
+2026-12-08 23:16:53.334 TRACE 19192 --- [    req-seq-ins] o.h.type.descriptor.sql.BasicBinder      : binding parameter [3] as [BIGINT] - [41]
+2026-12-08 23:16:53.334 DEBUG 19192 --- [    req-seq-ins] org.hibernate.SQL                        : insert into batch_item (code, qty, id) values (?, ?, ?)
+2026-12-08 23:16:53.334 TRACE 19192 --- [    req-seq-ins] o.h.type.descriptor.sql.BasicBinder      : binding parameter [1] as [VARCHAR] - [BATCH-41]
+2026-12-08 23:16:53.334 TRACE 19192 --- [    req-seq-ins] o.h.type.descriptor.sql.BasicBinder      : binding parameter [2] as [INTEGER] - [42]
+2026-12-08 23:16:53.334 TRACE 19192 --- [    req-seq-ins] o.h.type.descriptor.sql.BasicBinder      : binding parameter [3] as [BIGINT] - [42]
+2026-12-08 23:16:53.334 DEBUG 19192 --- [    req-seq-ins] org.hibernate.SQL                        : insert into batch_item (code, qty, id) values (?, ?, ?)
+2026-12-08 23:16:53.334 TRACE 19192 --- [    req-seq-ins] o.h.type.descriptor.sql.BasicBinder      : binding parameter [1] as [VARCHAR] - [BATCH-42]
+2026-12-08 23:16:53.334 TRACE 19192 --- [    req-seq-ins] o.h.type.descriptor.sql.BasicBinder      : binding parameter [2] as [INTEGER] - [43]
+2026-12-08 23:16:53.334 TRACE 19192 --- [    req-seq-ins] o.h.type.descriptor.sql.BasicBinder      : binding parameter [3] as [BIGINT] - [43]
+2026-12-08 23:16:53.334 DEBUG 19192 --- [    req-seq-ins] org.hibernate.SQL                        : insert into batch_item (code, qty, id) values (?, ?, ?)
+2026-12-08 23:16:53.334 TRACE 19192 --- [    req-seq-ins] o.h.type.descriptor.sql.BasicBinder      : binding parameter [1] as [VARCHAR] - [BATCH-43]
+2026-12-08 23:16:53.334 TRACE 19192 --- [    req-seq-ins] o.h.type.descriptor.sql.BasicBinder      : binding parameter [2] as [INTEGER] - [44]
+2026-12-08 23:16:53.334 TRACE 19192 --- [    req-seq-ins] o.h.type.descriptor.sql.BasicBinder      : binding parameter [3] as [BIGINT] - [44]
+2026-12-08 23:16:53.334 DEBUG 19192 --- [    req-seq-ins] org.hibernate.SQL                        : insert into batch_item (code, qty, id) values (?, ?, ?)
+2026-12-08 23:16:53.334 TRACE 19192 --- [    req-seq-ins] o.h.type.descriptor.sql.BasicBinder      : binding parameter [1] as [VARCHAR] - [BATCH-44]
+2026-12-08 23:16:53.335 TRACE 19192 --- [    req-seq-ins] o.h.type.descriptor.sql.BasicBinder      : binding parameter [2] as [INTEGER] - [45]
+2026-12-08 23:16:53.335 TRACE 19192 --- [    req-seq-ins] o.h.type.descriptor.sql.BasicBinder      : binding parameter [3] as [BIGINT] - [45]
+2026-12-08 23:16:53.335 DEBUG 19192 --- [    req-seq-ins] org.hibernate.SQL                        : insert into batch_item (code, qty, id) values (?, ?, ?)
+2026-12-08 23:16:53.335 TRACE 19192 --- [    req-seq-ins] o.h.type.descriptor.sql.BasicBinder      : binding parameter [1] as [VARCHAR] - [BATCH-45]
+2026-12-08 23:16:53.335 TRACE 19192 --- [    req-seq-ins] o.h.type.descriptor.sql.BasicBinder      : binding parameter [2] as [INTEGER] - [46]
+2026-12-08 23:16:53.335 TRACE 19192 --- [    req-seq-ins] o.h.type.descriptor.sql.BasicBinder      : binding parameter [3] as [BIGINT] - [46]
+2026-12-08 23:16:53.335 DEBUG 19192 --- [    req-seq-ins] org.hibernate.SQL                        : insert into batch_item (code, qty, id) values (?, ?, ?)
+2026-12-08 23:16:53.335 TRACE 19192 --- [    req-seq-ins] o.h.type.descriptor.sql.BasicBinder      : binding parameter [1] as [VARCHAR] - [BATCH-46]
+2026-12-08 23:16:53.335 TRACE 19192 --- [    req-seq-ins] o.h.type.descriptor.sql.BasicBinder      : binding parameter [2] as [INTEGER] - [47]
+2026-12-08 23:16:53.335 TRACE 19192 --- [    req-seq-ins] o.h.type.descriptor.sql.BasicBinder      : binding parameter [3] as [BIGINT] - [47]
+2026-12-08 23:16:53.335 DEBUG 19192 --- [    req-seq-ins] org.hibernate.SQL                        : insert into batch_item (code, qty, id) values (?, ?, ?)
+2026-12-08 23:16:53.335 TRACE 19192 --- [    req-seq-ins] o.h.type.descriptor.sql.BasicBinder      : binding parameter [1] as [VARCHAR] - [BATCH-47]
+2026-12-08 23:16:53.335 TRACE 19192 --- [    req-seq-ins] o.h.type.descriptor.sql.BasicBinder      : binding parameter [2] as [INTEGER] - [48]
+2026-12-08 23:16:53.335 TRACE 19192 --- [    req-seq-ins] o.h.type.descriptor.sql.BasicBinder      : binding parameter [3] as [BIGINT] - [48]
+2026-12-08 23:16:53.335 DEBUG 19192 --- [    req-seq-ins] org.hibernate.SQL                        : insert into batch_item (code, qty, id) values (?, ?, ?)
+2026-12-08 23:16:53.335 TRACE 19192 --- [    req-seq-ins] o.h.type.descriptor.sql.BasicBinder      : binding parameter [1] as [VARCHAR] - [BATCH-48]
+2026-12-08 23:16:53.335 TRACE 19192 --- [    req-seq-ins] o.h.type.descriptor.sql.BasicBinder      : binding parameter [2] as [INTEGER] - [49]
+2026-12-08 23:16:53.335 TRACE 19192 --- [    req-seq-ins] o.h.type.descriptor.sql.BasicBinder      : binding parameter [3] as [BIGINT] - [49]
+2026-12-08 23:16:53.335 DEBUG 19192 --- [    req-seq-ins] org.hibernate.SQL                        : insert into batch_item (code, qty, id) values (?, ?, ?)
+2026-12-08 23:16:53.335 TRACE 19192 --- [    req-seq-ins] o.h.type.descriptor.sql.BasicBinder      : binding parameter [1] as [VARCHAR] - [BATCH-49]
+2026-12-08 23:16:53.335 TRACE 19192 --- [    req-seq-ins] o.h.type.descriptor.sql.BasicBinder      : binding parameter [2] as [INTEGER] - [50]
+2026-12-08 23:16:53.335 TRACE 19192 --- [    req-seq-ins] o.h.type.descriptor.sql.BasicBinder      : binding parameter [3] as [BIGINT] - [50]
+2026-12-08 23:16:53.338  INFO 19192 --- [    req-seq-ins] com.acme.orders.ScenarioRunner           : SCENARIO END batched_sequence_inserts
+2026-12-08 23:16:53.343  INFO 19192 --- [ionShutdownHook] j.LocalContainerEntityManagerFactoryBean : Closing JPA EntityManagerFactory for persistence unit 'default'
+2026-12-08 23:16:53.344  INFO 19192 --- [ionShutdownHook] com.zaxxer.hikari.HikariDataSource       : HikariPool-1 - Shutdown initiated...
+2026-12-08 23:16:53.347  INFO 19192 --- [ionShutdownHook] com.zaxxer.hikari.HikariDataSource       : HikariPool-1 - Shutdown completed.

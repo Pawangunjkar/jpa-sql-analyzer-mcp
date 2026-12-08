@@ -1,0 +1,371 @@
+
+  .   ____          _            __ _ _
+ /\\ / ___'_ __ _ _(_)_ __  __ _ \ \ \ \
+( ( )\___ | '_ | '_| | '_ \/ _` | \ \ \ \
+ \\/  ___)| |_)| | | | | || (_| |  ) ) ) )
+  '  |____| .__|_| |_|_| |_\__, | / / / /
+ =========|_|==============|___/=/_/_/_/
+ :: Spring Boot ::               (v2.7.18)
+
+Starting OrdersBoot2Application v1.0.0 using Java 25.0.1 on DEV-LAPTOP with PID 12012 (C:\AI_Workspaces\Anti_Workspace\jpa-sql-analyzer-mcp\tests\fixtures\apps\orders-boot2\target\orders-boot2-1.0.0.jar started by dev in C:\AI_Workspaces\Anti_Workspace\jpa-sql-analyzer-mcp\tests\fixtures\apps\orders-boot2)
+The following 1 profile is active: "show-sql"
+Bootstrapping Spring Data JPA repositories in DEFAULT mode.
+Finished Spring Data repository scanning in 49 ms. Found 5 JPA repository interfaces.
+Flyway Community Edition 8.5.13 by Redgate
+See what's new here: https://flywaydb.org/documentation/learnmore/releaseNotes#8.5.13
+
+HikariPool-1 - Starting...
+HikariPool-1 - Start completed.
+Database: jdbc:h2:mem:orders (H2 2.1)
+Flyway upgrade recommended: H2 2.1.214 is newer than this version of Flyway and support has not been tested. The latest supported version of H2 is 2.1.210.
+Successfully validated 2 migrations (execution time 00:00.015s)
+Creating Schema History table "public"."flyway_schema_history" ...
+Current version of schema "public": << Empty Schema >>
+Migrating schema "public" to version "1 - init"
+Migrating schema "public" to version "2 - indexes"
+Successfully applied 2 migrations to schema "public", now at version v2 (execution time 00:00.046s)
+HHH000204: Processing PersistenceUnitInfo [name: default]
+HHH000412: Hibernate ORM core version 5.6.15.Final
+HCANN000001: Hibernate Commons Annotations {5.1.2.Final}
+HHH000400: Using dialect: org.hibernate.dialect.H2Dialect
+HHH000490: Using JtaPlatform implementation: [org.hibernate.engine.transaction.jta.platform.internal.NoJtaPlatform]
+Initialized JPA EntityManagerFactory for persistence unit 'default'
+Started OrdersBoot2Application in 3.752 seconds (JVM running for 4.277)
+Hibernate: call next value for product_seq
+Hibernate: call next value for product_seq
+Hibernate: call next value for customer_seq
+Hibernate: call next value for customer_profile_seq
+Hibernate: call next value for customer_seq
+Hibernate: call next value for customer_profile_seq
+Hibernate: call next value for orders_seq
+Hibernate: call next value for order_item_seq
+Hibernate: call next value for order_tag_seq
+Hibernate: call next value for orders_seq
+Hibernate: call next value for order_item_seq
+Hibernate: call next value for order_tag_seq
+Hibernate: insert into product (name, price, sku, id) values (?, ?, ?, ?)
+Hibernate: insert into product (name, price, sku, id) values (?, ?, ?, ?)
+Hibernate: insert into product (name, price, sku, id) values (?, ?, ?, ?)
+Hibernate: insert into product (name, price, sku, id) values (?, ?, ?, ?)
+Hibernate: insert into product (name, price, sku, id) values (?, ?, ?, ?)
+Hibernate: insert into product (name, price, sku, id) values (?, ?, ?, ?)
+Hibernate: insert into product (name, price, sku, id) values (?, ?, ?, ?)
+Hibernate: insert into product (name, price, sku, id) values (?, ?, ?, ?)
+Hibernate: insert into product (name, price, sku, id) values (?, ?, ?, ?)
+Hibernate: insert into product (name, price, sku, id) values (?, ?, ?, ?)
+Hibernate: insert into customer (email, name, id) values (?, ?, ?)
+Hibernate: insert into customer_profile (customer_id, loyalty_tier, id) values (?, ?, ?)
+Hibernate: insert into customer (email, name, id) values (?, ?, ?)
+Hibernate: insert into customer_profile (customer_id, loyalty_tier, id) values (?, ?, ?)
+Hibernate: insert into customer (email, name, id) values (?, ?, ?)
+Hibernate: insert into customer_profile (customer_id, loyalty_tier, id) values (?, ?, ?)
+Hibernate: insert into customer (email, name, id) values (?, ?, ?)
+Hibernate: insert into customer_profile (customer_id, loyalty_tier, id) values (?, ?, ?)
+Hibernate: insert into customer (email, name, id) values (?, ?, ?)
+Hibernate: insert into customer_profile (customer_id, loyalty_tier, id) values (?, ?, ?)
+Hibernate: insert into customer (email, name, id) values (?, ?, ?)
+Hibernate: insert into customer_profile (customer_id, loyalty_tier, id) values (?, ?, ?)
+Hibernate: insert into customer (email, name, id) values (?, ?, ?)
+Hibernate: insert into customer_profile (customer_id, loyalty_tier, id) values (?, ?, ?)
+Hibernate: insert into customer (email, name, id) values (?, ?, ?)
+Hibernate: insert into customer_profile (customer_id, loyalty_tier, id) values (?, ?, ?)
+Hibernate: insert into customer (email, name, id) values (?, ?, ?)
+Hibernate: insert into customer_profile (customer_id, loyalty_tier, id) values (?, ?, ?)
+Hibernate: insert into customer (email, name, id) values (?, ?, ?)
+Hibernate: insert into customer_profile (customer_id, loyalty_tier, id) values (?, ?, ?)
+Hibernate: insert into orders (created_at, customer_id, order_number, status, id) values (?, ?, ?, ?, ?)
+Hibernate: insert into order_item (order_id, product_id, quantity, unit_price, id) values (?, ?, ?, ?, ?)
+Hibernate: insert into order_tag (order_id, tag_name, id) values (?, ?, ?)
+Hibernate: insert into orders (created_at, customer_id, order_number, status, id) values (?, ?, ?, ?, ?)
+Hibernate: insert into order_item (order_id, product_id, quantity, unit_price, id) values (?, ?, ?, ?, ?)
+Hibernate: insert into order_tag (order_id, tag_name, id) values (?, ?, ?)
+Hibernate: insert into orders (created_at, customer_id, order_number, status, id) values (?, ?, ?, ?, ?)
+Hibernate: insert into order_item (order_id, product_id, quantity, unit_price, id) values (?, ?, ?, ?, ?)
+Hibernate: insert into order_tag (order_id, tag_name, id) values (?, ?, ?)
+Hibernate: insert into orders (created_at, customer_id, order_number, status, id) values (?, ?, ?, ?, ?)
+Hibernate: insert into order_item (order_id, product_id, quantity, unit_price, id) values (?, ?, ?, ?, ?)
+Hibernate: insert into order_tag (order_id, tag_name, id) values (?, ?, ?)
+Hibernate: insert into orders (created_at, customer_id, order_number, status, id) values (?, ?, ?, ?, ?)
+Hibernate: insert into order_item (order_id, product_id, quantity, unit_price, id) values (?, ?, ?, ?, ?)
+Hibernate: insert into order_tag (order_id, tag_name, id) values (?, ?, ?)
+Hibernate: insert into orders (created_at, customer_id, order_number, status, id) values (?, ?, ?, ?, ?)
+Hibernate: insert into order_item (order_id, product_id, quantity, unit_price, id) values (?, ?, ?, ?, ?)
+Hibernate: insert into order_tag (order_id, tag_name, id) values (?, ?, ?)
+Hibernate: insert into orders (created_at, customer_id, order_number, status, id) values (?, ?, ?, ?, ?)
+Hibernate: insert into order_item (order_id, product_id, quantity, unit_price, id) values (?, ?, ?, ?, ?)
+Hibernate: insert into order_tag (order_id, tag_name, id) values (?, ?, ?)
+Hibernate: insert into orders (created_at, customer_id, order_number, status, id) values (?, ?, ?, ?, ?)
+Hibernate: insert into order_item (order_id, product_id, quantity, unit_price, id) values (?, ?, ?, ?, ?)
+Hibernate: insert into order_tag (order_id, tag_name, id) values (?, ?, ?)
+Hibernate: insert into orders (created_at, customer_id, order_number, status, id) values (?, ?, ?, ?, ?)
+Hibernate: insert into order_item (order_id, product_id, quantity, unit_price, id) values (?, ?, ?, ?, ?)
+Hibernate: insert into order_tag (order_id, tag_name, id) values (?, ?, ?)
+Hibernate: insert into orders (created_at, customer_id, order_number, status, id) values (?, ?, ?, ?, ?)
+Hibernate: insert into order_item (order_id, product_id, quantity, unit_price, id) values (?, ?, ?, ?, ?)
+Hibernate: insert into order_tag (order_id, tag_name, id) values (?, ?, ?)
+Hibernate: insert into orders (created_at, customer_id, order_number, status, id) values (?, ?, ?, ?, ?)
+Hibernate: insert into orders (created_at, customer_id, order_number, status, id) values (?, ?, ?, ?, ?)
+Hibernate: insert into orders (created_at, customer_id, order_number, status, id) values (?, ?, ?, ?, ?)
+Hibernate: insert into orders (created_at, customer_id, order_number, status, id) values (?, ?, ?, ?, ?)
+Hibernate: insert into orders (created_at, customer_id, order_number, status, id) values (?, ?, ?, ?, ?)
+Hibernate: insert into orders (created_at, customer_id, order_number, status, id) values (?, ?, ?, ?, ?)
+Hibernate: insert into orders (created_at, customer_id, order_number, status, id) values (?, ?, ?, ?, ?)
+Hibernate: insert into orders (created_at, customer_id, order_number, status, id) values (?, ?, ?, ?, ?)
+Hibernate: insert into orders (created_at, customer_id, order_number, status, id) values (?, ?, ?, ?, ?)
+Hibernate: insert into order_item (order_id, product_id, quantity, unit_price, id) values (?, ?, ?, ?, ?)
+Hibernate: insert into orders (created_at, customer_id, order_number, status, id) values (?, ?, ?, ?, ?)
+Hibernate: insert into order_item (order_id, product_id, quantity, unit_price, id) values (?, ?, ?, ?, ?)
+Hibernate: insert into orders (created_at, customer_id, order_number, status, id) values (?, ?, ?, ?, ?)
+Hibernate: insert into order_item (order_id, product_id, quantity, unit_price, id) values (?, ?, ?, ?, ?)
+Hibernate: insert into orders (created_at, customer_id, order_number, status, id) values (?, ?, ?, ?, ?)
+Hibernate: insert into order_item (order_id, product_id, quantity, unit_price, id) values (?, ?, ?, ?, ?)
+Hibernate: insert into orders (created_at, customer_id, order_number, status, id) values (?, ?, ?, ?, ?)
+Hibernate: insert into order_item (order_id, product_id, quantity, unit_price, id) values (?, ?, ?, ?, ?)
+Hibernate: insert into orders (created_at, customer_id, order_number, status, id) values (?, ?, ?, ?, ?)
+Hibernate: insert into order_item (order_id, product_id, quantity, unit_price, id) values (?, ?, ?, ?, ?)
+Hibernate: insert into orders (created_at, customer_id, order_number, status, id) values (?, ?, ?, ?, ?)
+Hibernate: insert into order_item (order_id, product_id, quantity, unit_price, id) values (?, ?, ?, ?, ?)
+Hibernate: insert into orders (created_at, customer_id, order_number, status, id) values (?, ?, ?, ?, ?)
+Hibernate: insert into order_item (order_id, product_id, quantity, unit_price, id) values (?, ?, ?, ?, ?)
+Hibernate: insert into customer_label (customer_id, label) values (?, ?)
+Hibernate: insert into customer_label (customer_id, label) values (?, ?)
+Hibernate: insert into customer_label (customer_id, label) values (?, ?)
+Hibernate: insert into customer_label (customer_id, label) values (?, ?)
+Hibernate: insert into customer_label (customer_id, label) values (?, ?)
+Hibernate: insert into customer_label (customer_id, label) values (?, ?)
+Hibernate: insert into customer_label (customer_id, label) values (?, ?)
+Hibernate: insert into customer_label (customer_id, label) values (?, ?)
+Hibernate: insert into customer_label (customer_id, label) values (?, ?)
+Hibernate: insert into customer_label (customer_id, label) values (?, ?)
+Hibernate: insert into customer_label (customer_id, label) values (?, ?)
+Hibernate: insert into customer_label (customer_id, label) values (?, ?)
+Hibernate: insert into customer_label (customer_id, label) values (?, ?)
+Hibernate: insert into customer_label (customer_id, label) values (?, ?)
+Hibernate: insert into customer_label (customer_id, label) values (?, ?)
+Hibernate: insert into customer_label (customer_id, label) values (?, ?)
+Hibernate: insert into customer_label (customer_id, label) values (?, ?)
+Hibernate: insert into customer_label (customer_id, label) values (?, ?)
+Hibernate: insert into customer_label (customer_id, label) values (?, ?)
+Hibernate: insert into customer_label (customer_id, label) values (?, ?)
+SCENARIO START collection_n_plus_one
+Hibernate: select order0_.id as id1_7_, order0_.created_at as created_2_7_, order0_.customer_id as customer5_7_, order0_.order_number as order_nu3_7_, order0_.status as status4_7_ from orders order0_ where order0_.status=? limit ?
+Hibernate: select customer0_.id as id1_2_0_, customer0_.email as email2_2_0_, customer0_.name as name3_2_0_ from customer customer0_ where customer0_.id=?
+Hibernate: select customerpr0_.id as id1_4_0_, customerpr0_.customer_id as customer3_4_0_, customerpr0_.loyalty_tier as loyalty_2_4_0_ from customer_profile customerpr0_ where customerpr0_.customer_id=?
+Hibernate: select count(order0_.id) as col_0_0_ from orders order0_ where order0_.status=?
+Hibernate: select items0_.order_id as order_id4_5_0_, items0_.id as id1_5_0_, items0_.id as id1_5_1_, items0_.order_id as order_id4_5_1_, items0_.product_id as product_5_5_1_, items0_.quantity as quantity2_5_1_, items0_.unit_price as unit_pri3_5_1_ from order_item items0_ where items0_.order_id=?
+Hibernate: select items0_.order_id as order_id4_5_0_, items0_.id as id1_5_0_, items0_.id as id1_5_1_, items0_.order_id as order_id4_5_1_, items0_.product_id as product_5_5_1_, items0_.quantity as quantity2_5_1_, items0_.unit_price as unit_pri3_5_1_ from order_item items0_ where items0_.order_id=?
+Hibernate: select items0_.order_id as order_id4_5_0_, items0_.id as id1_5_0_, items0_.id as id1_5_1_, items0_.order_id as order_id4_5_1_, items0_.product_id as product_5_5_1_, items0_.quantity as quantity2_5_1_, items0_.unit_price as unit_pri3_5_1_ from order_item items0_ where items0_.order_id=?
+Hibernate: select items0_.order_id as order_id4_5_0_, items0_.id as id1_5_0_, items0_.id as id1_5_1_, items0_.order_id as order_id4_5_1_, items0_.product_id as product_5_5_1_, items0_.quantity as quantity2_5_1_, items0_.unit_price as unit_pri3_5_1_ from order_item items0_ where items0_.order_id=?
+Hibernate: select items0_.order_id as order_id4_5_0_, items0_.id as id1_5_0_, items0_.id as id1_5_1_, items0_.order_id as order_id4_5_1_, items0_.product_id as product_5_5_1_, items0_.quantity as quantity2_5_1_, items0_.unit_price as unit_pri3_5_1_ from order_item items0_ where items0_.order_id=?
+Hibernate: select items0_.order_id as order_id4_5_0_, items0_.id as id1_5_0_, items0_.id as id1_5_1_, items0_.order_id as order_id4_5_1_, items0_.product_id as product_5_5_1_, items0_.quantity as quantity2_5_1_, items0_.unit_price as unit_pri3_5_1_ from order_item items0_ where items0_.order_id=?
+Hibernate: select items0_.order_id as order_id4_5_0_, items0_.id as id1_5_0_, items0_.id as id1_5_1_, items0_.order_id as order_id4_5_1_, items0_.product_id as product_5_5_1_, items0_.quantity as quantity2_5_1_, items0_.unit_price as unit_pri3_5_1_ from order_item items0_ where items0_.order_id=?
+Hibernate: select items0_.order_id as order_id4_5_0_, items0_.id as id1_5_0_, items0_.id as id1_5_1_, items0_.order_id as order_id4_5_1_, items0_.product_id as product_5_5_1_, items0_.quantity as quantity2_5_1_, items0_.unit_price as unit_pri3_5_1_ from order_item items0_ where items0_.order_id=?
+Hibernate: select items0_.order_id as order_id4_5_0_, items0_.id as id1_5_0_, items0_.id as id1_5_1_, items0_.order_id as order_id4_5_1_, items0_.product_id as product_5_5_1_, items0_.quantity as quantity2_5_1_, items0_.unit_price as unit_pri3_5_1_ from order_item items0_ where items0_.order_id=?
+Hibernate: select items0_.order_id as order_id4_5_0_, items0_.id as id1_5_0_, items0_.id as id1_5_1_, items0_.order_id as order_id4_5_1_, items0_.product_id as product_5_5_1_, items0_.quantity as quantity2_5_1_, items0_.unit_price as unit_pri3_5_1_ from order_item items0_ where items0_.order_id=?
+SCENARIO END collection_n_plus_one
+SCENARIO START to_one_n_plus_one
+Hibernate: select order0_.id as id1_7_, order0_.created_at as created_2_7_, order0_.customer_id as customer5_7_, order0_.order_number as order_nu3_7_, order0_.status as status4_7_ from orders order0_ where order0_.status=?
+Hibernate: select customer0_.id as id1_2_0_, customer0_.email as email2_2_0_, customer0_.name as name3_2_0_ from customer customer0_ where customer0_.id=?
+Hibernate: select customerpr0_.id as id1_4_0_, customerpr0_.customer_id as customer3_4_0_, customerpr0_.loyalty_tier as loyalty_2_4_0_ from customer_profile customerpr0_ where customerpr0_.customer_id=?
+Hibernate: select customer0_.id as id1_2_0_, customer0_.email as email2_2_0_, customer0_.name as name3_2_0_ from customer customer0_ where customer0_.id=?
+Hibernate: select customerpr0_.id as id1_4_0_, customerpr0_.customer_id as customer3_4_0_, customerpr0_.loyalty_tier as loyalty_2_4_0_ from customer_profile customerpr0_ where customerpr0_.customer_id=?
+Hibernate: select customer0_.id as id1_2_0_, customer0_.email as email2_2_0_, customer0_.name as name3_2_0_ from customer customer0_ where customer0_.id=?
+Hibernate: select customerpr0_.id as id1_4_0_, customerpr0_.customer_id as customer3_4_0_, customerpr0_.loyalty_tier as loyalty_2_4_0_ from customer_profile customerpr0_ where customerpr0_.customer_id=?
+Hibernate: select customer0_.id as id1_2_0_, customer0_.email as email2_2_0_, customer0_.name as name3_2_0_ from customer customer0_ where customer0_.id=?
+Hibernate: select customerpr0_.id as id1_4_0_, customerpr0_.customer_id as customer3_4_0_, customerpr0_.loyalty_tier as loyalty_2_4_0_ from customer_profile customerpr0_ where customerpr0_.customer_id=?
+Hibernate: select customer0_.id as id1_2_0_, customer0_.email as email2_2_0_, customer0_.name as name3_2_0_ from customer customer0_ where customer0_.id=?
+Hibernate: select customerpr0_.id as id1_4_0_, customerpr0_.customer_id as customer3_4_0_, customerpr0_.loyalty_tier as loyalty_2_4_0_ from customer_profile customerpr0_ where customerpr0_.customer_id=?
+Hibernate: select customer0_.id as id1_2_0_, customer0_.email as email2_2_0_, customer0_.name as name3_2_0_ from customer customer0_ where customer0_.id=?
+Hibernate: select customerpr0_.id as id1_4_0_, customerpr0_.customer_id as customer3_4_0_, customerpr0_.loyalty_tier as loyalty_2_4_0_ from customer_profile customerpr0_ where customerpr0_.customer_id=?
+Hibernate: select customer0_.id as id1_2_0_, customer0_.email as email2_2_0_, customer0_.name as name3_2_0_ from customer customer0_ where customer0_.id=?
+Hibernate: select customerpr0_.id as id1_4_0_, customerpr0_.customer_id as customer3_4_0_, customerpr0_.loyalty_tier as loyalty_2_4_0_ from customer_profile customerpr0_ where customerpr0_.customer_id=?
+Hibernate: select customer0_.id as id1_2_0_, customer0_.email as email2_2_0_, customer0_.name as name3_2_0_ from customer customer0_ where customer0_.id=?
+Hibernate: select customerpr0_.id as id1_4_0_, customerpr0_.customer_id as customer3_4_0_, customerpr0_.loyalty_tier as loyalty_2_4_0_ from customer_profile customerpr0_ where customerpr0_.customer_id=?
+SCENARIO END to_one_n_plus_one
+SCENARIO START nested_n_plus_one
+Hibernate: select order0_.id as id1_7_, order0_.created_at as created_2_7_, order0_.customer_id as customer5_7_, order0_.order_number as order_nu3_7_, order0_.status as status4_7_ from orders order0_ where order0_.status=?
+Hibernate: select customer0_.id as id1_2_0_, customer0_.email as email2_2_0_, customer0_.name as name3_2_0_ from customer customer0_ where customer0_.id=?
+Hibernate: select customerpr0_.id as id1_4_0_, customerpr0_.customer_id as customer3_4_0_, customerpr0_.loyalty_tier as loyalty_2_4_0_ from customer_profile customerpr0_ where customerpr0_.customer_id=?
+Hibernate: select items0_.order_id as order_id4_5_0_, items0_.id as id1_5_0_, items0_.id as id1_5_1_, items0_.order_id as order_id4_5_1_, items0_.product_id as product_5_5_1_, items0_.quantity as quantity2_5_1_, items0_.unit_price as unit_pri3_5_1_ from order_item items0_ where items0_.order_id=?
+Hibernate: select product0_.id as id1_8_0_, product0_.name as name2_8_0_, product0_.price as price3_8_0_, product0_.sku as sku4_8_0_ from product product0_ where product0_.id=?
+Hibernate: select items0_.order_id as order_id4_5_0_, items0_.id as id1_5_0_, items0_.id as id1_5_1_, items0_.order_id as order_id4_5_1_, items0_.product_id as product_5_5_1_, items0_.quantity as quantity2_5_1_, items0_.unit_price as unit_pri3_5_1_ from order_item items0_ where items0_.order_id=?
+Hibernate: select product0_.id as id1_8_0_, product0_.name as name2_8_0_, product0_.price as price3_8_0_, product0_.sku as sku4_8_0_ from product product0_ where product0_.id=?
+Hibernate: select items0_.order_id as order_id4_5_0_, items0_.id as id1_5_0_, items0_.id as id1_5_1_, items0_.order_id as order_id4_5_1_, items0_.product_id as product_5_5_1_, items0_.quantity as quantity2_5_1_, items0_.unit_price as unit_pri3_5_1_ from order_item items0_ where items0_.order_id=?
+Hibernate: select product0_.id as id1_8_0_, product0_.name as name2_8_0_, product0_.price as price3_8_0_, product0_.sku as sku4_8_0_ from product product0_ where product0_.id=?
+Hibernate: select items0_.order_id as order_id4_5_0_, items0_.id as id1_5_0_, items0_.id as id1_5_1_, items0_.order_id as order_id4_5_1_, items0_.product_id as product_5_5_1_, items0_.quantity as quantity2_5_1_, items0_.unit_price as unit_pri3_5_1_ from order_item items0_ where items0_.order_id=?
+Hibernate: select product0_.id as id1_8_0_, product0_.name as name2_8_0_, product0_.price as price3_8_0_, product0_.sku as sku4_8_0_ from product product0_ where product0_.id=?
+Hibernate: select items0_.order_id as order_id4_5_0_, items0_.id as id1_5_0_, items0_.id as id1_5_1_, items0_.order_id as order_id4_5_1_, items0_.product_id as product_5_5_1_, items0_.quantity as quantity2_5_1_, items0_.unit_price as unit_pri3_5_1_ from order_item items0_ where items0_.order_id=?
+Hibernate: select product0_.id as id1_8_0_, product0_.name as name2_8_0_, product0_.price as price3_8_0_, product0_.sku as sku4_8_0_ from product product0_ where product0_.id=?
+Hibernate: select items0_.order_id as order_id4_5_0_, items0_.id as id1_5_0_, items0_.id as id1_5_1_, items0_.order_id as order_id4_5_1_, items0_.product_id as product_5_5_1_, items0_.quantity as quantity2_5_1_, items0_.unit_price as unit_pri3_5_1_ from order_item items0_ where items0_.order_id=?
+Hibernate: select product0_.id as id1_8_0_, product0_.name as name2_8_0_, product0_.price as price3_8_0_, product0_.sku as sku4_8_0_ from product product0_ where product0_.id=?
+Hibernate: select items0_.order_id as order_id4_5_0_, items0_.id as id1_5_0_, items0_.id as id1_5_1_, items0_.order_id as order_id4_5_1_, items0_.product_id as product_5_5_1_, items0_.quantity as quantity2_5_1_, items0_.unit_price as unit_pri3_5_1_ from order_item items0_ where items0_.order_id=?
+Hibernate: select product0_.id as id1_8_0_, product0_.name as name2_8_0_, product0_.price as price3_8_0_, product0_.sku as sku4_8_0_ from product product0_ where product0_.id=?
+Hibernate: select items0_.order_id as order_id4_5_0_, items0_.id as id1_5_0_, items0_.id as id1_5_1_, items0_.order_id as order_id4_5_1_, items0_.product_id as product_5_5_1_, items0_.quantity as quantity2_5_1_, items0_.unit_price as unit_pri3_5_1_ from order_item items0_ where items0_.order_id=?
+Hibernate: select product0_.id as id1_8_0_, product0_.name as name2_8_0_, product0_.price as price3_8_0_, product0_.sku as sku4_8_0_ from product product0_ where product0_.id=?
+SCENARIO END nested_n_plus_one
+SCENARIO START inverse_one_to_one
+Hibernate: select customer0_.id as id1_2_, customer0_.email as email2_2_, customer0_.name as name3_2_ from customer customer0_
+Hibernate: select customerpr0_.id as id1_4_0_, customerpr0_.customer_id as customer3_4_0_, customerpr0_.loyalty_tier as loyalty_2_4_0_ from customer_profile customerpr0_ where customerpr0_.customer_id=?
+Hibernate: select customerpr0_.id as id1_4_0_, customerpr0_.customer_id as customer3_4_0_, customerpr0_.loyalty_tier as loyalty_2_4_0_ from customer_profile customerpr0_ where customerpr0_.customer_id=?
+Hibernate: select customerpr0_.id as id1_4_0_, customerpr0_.customer_id as customer3_4_0_, customerpr0_.loyalty_tier as loyalty_2_4_0_ from customer_profile customerpr0_ where customerpr0_.customer_id=?
+Hibernate: select customerpr0_.id as id1_4_0_, customerpr0_.customer_id as customer3_4_0_, customerpr0_.loyalty_tier as loyalty_2_4_0_ from customer_profile customerpr0_ where customerpr0_.customer_id=?
+Hibernate: select customerpr0_.id as id1_4_0_, customerpr0_.customer_id as customer3_4_0_, customerpr0_.loyalty_tier as loyalty_2_4_0_ from customer_profile customerpr0_ where customerpr0_.customer_id=?
+Hibernate: select customerpr0_.id as id1_4_0_, customerpr0_.customer_id as customer3_4_0_, customerpr0_.loyalty_tier as loyalty_2_4_0_ from customer_profile customerpr0_ where customerpr0_.customer_id=?
+Hibernate: select customerpr0_.id as id1_4_0_, customerpr0_.customer_id as customer3_4_0_, customerpr0_.loyalty_tier as loyalty_2_4_0_ from customer_profile customerpr0_ where customerpr0_.customer_id=?
+Hibernate: select customerpr0_.id as id1_4_0_, customerpr0_.customer_id as customer3_4_0_, customerpr0_.loyalty_tier as loyalty_2_4_0_ from customer_profile customerpr0_ where customerpr0_.customer_id=?
+Hibernate: select customerpr0_.id as id1_4_0_, customerpr0_.customer_id as customer3_4_0_, customerpr0_.loyalty_tier as loyalty_2_4_0_ from customer_profile customerpr0_ where customerpr0_.customer_id=?
+Hibernate: select customerpr0_.id as id1_4_0_, customerpr0_.customer_id as customer3_4_0_, customerpr0_.loyalty_tier as loyalty_2_4_0_ from customer_profile customerpr0_ where customerpr0_.customer_id=?
+SCENARIO END inverse_one_to_one
+SCENARIO START element_collection_n_plus_one
+Hibernate: select customer0_.id as id1_2_, customer0_.email as email2_2_, customer0_.name as name3_2_ from customer customer0_
+Hibernate: select customerpr0_.id as id1_4_0_, customerpr0_.customer_id as customer3_4_0_, customerpr0_.loyalty_tier as loyalty_2_4_0_ from customer_profile customerpr0_ where customerpr0_.customer_id=?
+Hibernate: select customerpr0_.id as id1_4_0_, customerpr0_.customer_id as customer3_4_0_, customerpr0_.loyalty_tier as loyalty_2_4_0_ from customer_profile customerpr0_ where customerpr0_.customer_id=?
+Hibernate: select customerpr0_.id as id1_4_0_, customerpr0_.customer_id as customer3_4_0_, customerpr0_.loyalty_tier as loyalty_2_4_0_ from customer_profile customerpr0_ where customerpr0_.customer_id=?
+Hibernate: select customerpr0_.id as id1_4_0_, customerpr0_.customer_id as customer3_4_0_, customerpr0_.loyalty_tier as loyalty_2_4_0_ from customer_profile customerpr0_ where customerpr0_.customer_id=?
+Hibernate: select customerpr0_.id as id1_4_0_, customerpr0_.customer_id as customer3_4_0_, customerpr0_.loyalty_tier as loyalty_2_4_0_ from customer_profile customerpr0_ where customerpr0_.customer_id=?
+Hibernate: select customerpr0_.id as id1_4_0_, customerpr0_.customer_id as customer3_4_0_, customerpr0_.loyalty_tier as loyalty_2_4_0_ from customer_profile customerpr0_ where customerpr0_.customer_id=?
+Hibernate: select customerpr0_.id as id1_4_0_, customerpr0_.customer_id as customer3_4_0_, customerpr0_.loyalty_tier as loyalty_2_4_0_ from customer_profile customerpr0_ where customerpr0_.customer_id=?
+Hibernate: select customerpr0_.id as id1_4_0_, customerpr0_.customer_id as customer3_4_0_, customerpr0_.loyalty_tier as loyalty_2_4_0_ from customer_profile customerpr0_ where customerpr0_.customer_id=?
+Hibernate: select customerpr0_.id as id1_4_0_, customerpr0_.customer_id as customer3_4_0_, customerpr0_.loyalty_tier as loyalty_2_4_0_ from customer_profile customerpr0_ where customerpr0_.customer_id=?
+Hibernate: select customerpr0_.id as id1_4_0_, customerpr0_.customer_id as customer3_4_0_, customerpr0_.loyalty_tier as loyalty_2_4_0_ from customer_profile customerpr0_ where customerpr0_.customer_id=?
+Hibernate: select labels0_.customer_id as customer1_3_0_, labels0_.label as label2_3_0_ from customer_label labels0_ where labels0_.customer_id=?
+Hibernate: select labels0_.customer_id as customer1_3_0_, labels0_.label as label2_3_0_ from customer_label labels0_ where labels0_.customer_id=?
+Hibernate: select labels0_.customer_id as customer1_3_0_, labels0_.label as label2_3_0_ from customer_label labels0_ where labels0_.customer_id=?
+Hibernate: select labels0_.customer_id as customer1_3_0_, labels0_.label as label2_3_0_ from customer_label labels0_ where labels0_.customer_id=?
+Hibernate: select labels0_.customer_id as customer1_3_0_, labels0_.label as label2_3_0_ from customer_label labels0_ where labels0_.customer_id=?
+Hibernate: select labels0_.customer_id as customer1_3_0_, labels0_.label as label2_3_0_ from customer_label labels0_ where labels0_.customer_id=?
+Hibernate: select labels0_.customer_id as customer1_3_0_, labels0_.label as label2_3_0_ from customer_label labels0_ where labels0_.customer_id=?
+Hibernate: select labels0_.customer_id as customer1_3_0_, labels0_.label as label2_3_0_ from customer_label labels0_ where labels0_.customer_id=?
+Hibernate: select labels0_.customer_id as customer1_3_0_, labels0_.label as label2_3_0_ from customer_label labels0_ where labels0_.customer_id=?
+Hibernate: select labels0_.customer_id as customer1_3_0_, labels0_.label as label2_3_0_ from customer_label labels0_ where labels0_.customer_id=?
+SCENARIO END element_collection_n_plus_one
+SCENARIO START paged_collection_fetch
+HHH000104: firstResult/maxResults specified with collection fetch; applying in memory!
+Hibernate: select order0_.id as id1_7_0_, items1_.id as id1_5_1_, order0_.created_at as created_2_7_0_, order0_.customer_id as customer5_7_0_, order0_.order_number as order_nu3_7_0_, order0_.status as status4_7_0_, items1_.order_id as order_id4_5_1_, items1_.product_id as product_5_5_1_, items1_.quantity as quantity2_5_1_, items1_.unit_price as unit_pri3_5_1_, items1_.order_id as order_id4_5_0__, items1_.id as id1_5_0__ from orders order0_ inner join order_item items1_ on order0_.id=items1_.order_id where order0_.status=?
+Hibernate: select customer0_.id as id1_2_0_, customer0_.email as email2_2_0_, customer0_.name as name3_2_0_ from customer customer0_ where customer0_.id=?
+Hibernate: select customerpr0_.id as id1_4_0_, customerpr0_.customer_id as customer3_4_0_, customerpr0_.loyalty_tier as loyalty_2_4_0_ from customer_profile customerpr0_ where customerpr0_.customer_id=?
+Hibernate: select count(order0_.id) as col_0_0_ from orders order0_ where order0_.status=?
+Caught expected two-bag exception: org.hibernate.loader.MultipleBagFetchException: cannot simultaneously fetch multiple bags: [com.acme.orders.entity.Order.tags, com.acme.orders.entity.Order.items]; nested exception is java.lang.IllegalArgumentException: org.hibernate.loader.MultipleBagFetchException: cannot simultaneously fetch multiple bags: [com.acme.orders.entity.Order.tags, com.acme.orders.entity.Order.items]
+SCENARIO END paged_collection_fetch
+SCENARIO START entity_graph_fixed
+Hibernate: select order0_.id as id1_7_0_, items1_.id as id1_5_1_, customer2_.id as id1_2_2_, order0_.created_at as created_2_7_0_, order0_.customer_id as customer5_7_0_, order0_.order_number as order_nu3_7_0_, order0_.status as status4_7_0_, items1_.order_id as order_id4_5_1_, items1_.product_id as product_5_5_1_, items1_.quantity as quantity2_5_1_, items1_.unit_price as unit_pri3_5_1_, items1_.order_id as order_id4_5_0__, items1_.id as id1_5_0__, customer2_.email as email2_2_2_, customer2_.name as name3_2_2_ from orders order0_ left outer join order_item items1_ on order0_.id=items1_.order_id left outer join customer customer2_ on order0_.customer_id=customer2_.id where order0_.status=?
+Hibernate: select customerpr0_.id as id1_4_0_, customerpr0_.customer_id as customer3_4_0_, customerpr0_.loyalty_tier as loyalty_2_4_0_ from customer_profile customerpr0_ where customerpr0_.customer_id=?
+SCENARIO END entity_graph_fixed
+SCENARIO START repeated_identical_query
+Hibernate: select order0_.id as id1_7_, order0_.created_at as created_2_7_, order0_.customer_id as customer5_7_, order0_.order_number as order_nu3_7_, order0_.status as status4_7_ from orders order0_ where order0_.order_number=?
+Hibernate: select customer0_.id as id1_2_0_, customer0_.email as email2_2_0_, customer0_.name as name3_2_0_ from customer customer0_ where customer0_.id=?
+Hibernate: select customerpr0_.id as id1_4_0_, customerpr0_.customer_id as customer3_4_0_, customerpr0_.loyalty_tier as loyalty_2_4_0_ from customer_profile customerpr0_ where customerpr0_.customer_id=?
+Hibernate: select order0_.id as id1_7_, order0_.created_at as created_2_7_, order0_.customer_id as customer5_7_, order0_.order_number as order_nu3_7_, order0_.status as status4_7_ from orders order0_ where order0_.order_number=?
+Hibernate: select order0_.id as id1_7_, order0_.created_at as created_2_7_, order0_.customer_id as customer5_7_, order0_.order_number as order_nu3_7_, order0_.status as status4_7_ from orders order0_ where order0_.order_number=?
+Hibernate: select order0_.id as id1_7_, order0_.created_at as created_2_7_, order0_.customer_id as customer5_7_, order0_.order_number as order_nu3_7_, order0_.status as status4_7_ from orders order0_ where order0_.order_number=?
+Hibernate: select order0_.id as id1_7_, order0_.created_at as created_2_7_, order0_.customer_id as customer5_7_, order0_.order_number as order_nu3_7_, order0_.status as status4_7_ from orders order0_ where order0_.order_number=?
+SCENARIO END repeated_identical_query
+SCENARIO START unbatched_identity_inserts
+Hibernate: insert into audit_entry (id, action, detail) values (default, ?, ?)
+Hibernate: insert into audit_entry (id, action, detail) values (default, ?, ?)
+Hibernate: insert into audit_entry (id, action, detail) values (default, ?, ?)
+Hibernate: insert into audit_entry (id, action, detail) values (default, ?, ?)
+Hibernate: insert into audit_entry (id, action, detail) values (default, ?, ?)
+Hibernate: insert into audit_entry (id, action, detail) values (default, ?, ?)
+Hibernate: insert into audit_entry (id, action, detail) values (default, ?, ?)
+Hibernate: insert into audit_entry (id, action, detail) values (default, ?, ?)
+Hibernate: insert into audit_entry (id, action, detail) values (default, ?, ?)
+Hibernate: insert into audit_entry (id, action, detail) values (default, ?, ?)
+Hibernate: insert into audit_entry (id, action, detail) values (default, ?, ?)
+Hibernate: insert into audit_entry (id, action, detail) values (default, ?, ?)
+Hibernate: insert into audit_entry (id, action, detail) values (default, ?, ?)
+Hibernate: insert into audit_entry (id, action, detail) values (default, ?, ?)
+Hibernate: insert into audit_entry (id, action, detail) values (default, ?, ?)
+Hibernate: insert into audit_entry (id, action, detail) values (default, ?, ?)
+Hibernate: insert into audit_entry (id, action, detail) values (default, ?, ?)
+Hibernate: insert into audit_entry (id, action, detail) values (default, ?, ?)
+Hibernate: insert into audit_entry (id, action, detail) values (default, ?, ?)
+Hibernate: insert into audit_entry (id, action, detail) values (default, ?, ?)
+Hibernate: insert into audit_entry (id, action, detail) values (default, ?, ?)
+Hibernate: insert into audit_entry (id, action, detail) values (default, ?, ?)
+Hibernate: insert into audit_entry (id, action, detail) values (default, ?, ?)
+Hibernate: insert into audit_entry (id, action, detail) values (default, ?, ?)
+Hibernate: insert into audit_entry (id, action, detail) values (default, ?, ?)
+Hibernate: insert into audit_entry (id, action, detail) values (default, ?, ?)
+Hibernate: insert into audit_entry (id, action, detail) values (default, ?, ?)
+Hibernate: insert into audit_entry (id, action, detail) values (default, ?, ?)
+Hibernate: insert into audit_entry (id, action, detail) values (default, ?, ?)
+Hibernate: insert into audit_entry (id, action, detail) values (default, ?, ?)
+Hibernate: insert into audit_entry (id, action, detail) values (default, ?, ?)
+Hibernate: insert into audit_entry (id, action, detail) values (default, ?, ?)
+Hibernate: insert into audit_entry (id, action, detail) values (default, ?, ?)
+Hibernate: insert into audit_entry (id, action, detail) values (default, ?, ?)
+Hibernate: insert into audit_entry (id, action, detail) values (default, ?, ?)
+Hibernate: insert into audit_entry (id, action, detail) values (default, ?, ?)
+Hibernate: insert into audit_entry (id, action, detail) values (default, ?, ?)
+Hibernate: insert into audit_entry (id, action, detail) values (default, ?, ?)
+Hibernate: insert into audit_entry (id, action, detail) values (default, ?, ?)
+Hibernate: insert into audit_entry (id, action, detail) values (default, ?, ?)
+Hibernate: insert into audit_entry (id, action, detail) values (default, ?, ?)
+Hibernate: insert into audit_entry (id, action, detail) values (default, ?, ?)
+Hibernate: insert into audit_entry (id, action, detail) values (default, ?, ?)
+Hibernate: insert into audit_entry (id, action, detail) values (default, ?, ?)
+Hibernate: insert into audit_entry (id, action, detail) values (default, ?, ?)
+Hibernate: insert into audit_entry (id, action, detail) values (default, ?, ?)
+Hibernate: insert into audit_entry (id, action, detail) values (default, ?, ?)
+Hibernate: insert into audit_entry (id, action, detail) values (default, ?, ?)
+Hibernate: insert into audit_entry (id, action, detail) values (default, ?, ?)
+Hibernate: insert into audit_entry (id, action, detail) values (default, ?, ?)
+SCENARIO END unbatched_identity_inserts
+SCENARIO START batched_sequence_inserts
+Hibernate: call next value for batch_item_seq
+Hibernate: call next value for batch_item_seq
+Hibernate: insert into batch_item (code, qty, id) values (?, ?, ?)
+Hibernate: insert into batch_item (code, qty, id) values (?, ?, ?)
+Hibernate: insert into batch_item (code, qty, id) values (?, ?, ?)
+Hibernate: insert into batch_item (code, qty, id) values (?, ?, ?)
+Hibernate: insert into batch_item (code, qty, id) values (?, ?, ?)
+Hibernate: insert into batch_item (code, qty, id) values (?, ?, ?)
+Hibernate: insert into batch_item (code, qty, id) values (?, ?, ?)
+Hibernate: insert into batch_item (code, qty, id) values (?, ?, ?)
+Hibernate: insert into batch_item (code, qty, id) values (?, ?, ?)
+Hibernate: insert into batch_item (code, qty, id) values (?, ?, ?)
+Hibernate: insert into batch_item (code, qty, id) values (?, ?, ?)
+Hibernate: insert into batch_item (code, qty, id) values (?, ?, ?)
+Hibernate: insert into batch_item (code, qty, id) values (?, ?, ?)
+Hibernate: insert into batch_item (code, qty, id) values (?, ?, ?)
+Hibernate: insert into batch_item (code, qty, id) values (?, ?, ?)
+Hibernate: insert into batch_item (code, qty, id) values (?, ?, ?)
+Hibernate: insert into batch_item (code, qty, id) values (?, ?, ?)
+Hibernate: insert into batch_item (code, qty, id) values (?, ?, ?)
+Hibernate: insert into batch_item (code, qty, id) values (?, ?, ?)
+Hibernate: insert into batch_item (code, qty, id) values (?, ?, ?)
+Hibernate: insert into batch_item (code, qty, id) values (?, ?, ?)
+Hibernate: insert into batch_item (code, qty, id) values (?, ?, ?)
+Hibernate: insert into batch_item (code, qty, id) values (?, ?, ?)
+Hibernate: insert into batch_item (code, qty, id) values (?, ?, ?)
+Hibernate: insert into batch_item (code, qty, id) values (?, ?, ?)
+Hibernate: insert into batch_item (code, qty, id) values (?, ?, ?)
+Hibernate: insert into batch_item (code, qty, id) values (?, ?, ?)
+Hibernate: insert into batch_item (code, qty, id) values (?, ?, ?)
+Hibernate: insert into batch_item (code, qty, id) values (?, ?, ?)
+Hibernate: insert into batch_item (code, qty, id) values (?, ?, ?)
+Hibernate: insert into batch_item (code, qty, id) values (?, ?, ?)
+Hibernate: insert into batch_item (code, qty, id) values (?, ?, ?)
+Hibernate: insert into batch_item (code, qty, id) values (?, ?, ?)
+Hibernate: insert into batch_item (code, qty, id) values (?, ?, ?)
+Hibernate: insert into batch_item (code, qty, id) values (?, ?, ?)
+Hibernate: insert into batch_item (code, qty, id) values (?, ?, ?)
+Hibernate: insert into batch_item (code, qty, id) values (?, ?, ?)
+Hibernate: insert into batch_item (code, qty, id) values (?, ?, ?)
+Hibernate: insert into batch_item (code, qty, id) values (?, ?, ?)
+Hibernate: insert into batch_item (code, qty, id) values (?, ?, ?)
+Hibernate: insert into batch_item (code, qty, id) values (?, ?, ?)
+Hibernate: insert into batch_item (code, qty, id) values (?, ?, ?)
+Hibernate: insert into batch_item (code, qty, id) values (?, ?, ?)
+Hibernate: insert into batch_item (code, qty, id) values (?, ?, ?)
+Hibernate: insert into batch_item (code, qty, id) values (?, ?, ?)
+Hibernate: insert into batch_item (code, qty, id) values (?, ?, ?)
+Hibernate: insert into batch_item (code, qty, id) values (?, ?, ?)
+Hibernate: insert into batch_item (code, qty, id) values (?, ?, ?)
+Hibernate: insert into batch_item (code, qty, id) values (?, ?, ?)
+Hibernate: insert into batch_item (code, qty, id) values (?, ?, ?)
+SCENARIO END batched_sequence_inserts
+Closing JPA EntityManagerFactory for persistence unit 'default'
+HikariPool-1 - Shutdown initiated...
+HikariPool-1 - Shutdown completed.

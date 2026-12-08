@@ -24,6 +24,7 @@ from mcp.types import ToolAnnotations
 from jpa_sql_analyzer_mcp import __version__
 from jpa_sql_analyzer_mcp.context import JpaContext
 from jpa_sql_analyzer_mcp.hints import call
+from jpa_sql_analyzer_mcp.log_tools import register_log_tools
 from jpa_sql_analyzer_mcp.safety import _guarded, run_tool
 
 _READ_ONLY_ANNOTATIONS = ToolAnnotations(
@@ -45,6 +46,7 @@ mcp = FastMCP(
 )
 
 ctx = JpaContext.from_env()
+register_log_tools(mcp, ctx)
 
 
 def _probe_git() -> str:

@@ -1,0 +1,1093 @@
+
+  .   ____          _            __ _ _
+ /\\ / ___'_ __ _ _(_)_ __  __ _ \ \ \ \
+( ( )\___ | '_ | '_| | '_ \/ _` | \ \ \ \
+ \\/  ___)| |_)| | | | | || (_| |  ) ) ) )
+  '  |____| .__|_| |_|_| |_\__, | / / / /
+ =========|_|==============|___/=/_/_/_/
+
+ :: Spring Boot ::                (v3.4.1)
+
+2026-12-08T23:17:46.628+05:30  INFO 21516 --- [           main] com.acme.orders.OrdersBoot3Application   : Starting OrdersBoot3Application v1.0.0 using Java 25.0.1 with PID 21516 (C:\AI_Workspaces\Anti_Workspace\jpa-sql-analyzer-mcp\tests\fixtures\apps\orders-boot3\target\orders-boot3-1.0.0.jar started by dev in C:\AI_Workspaces\Anti_Workspace\jpa-sql-analyzer-mcp\tests\fixtures\apps\orders-boot3)
+2026-12-08T23:17:46.631+05:30  INFO 21516 --- [           main] com.acme.orders.OrdersBoot3Application   : The following 2 profiles are active: "sql-binds", "batch-fixed"
+2026-12-08T23:17:47.092+05:30  INFO 21516 --- [           main] .s.d.r.c.RepositoryConfigurationDelegate : Bootstrapping Spring Data JPA repositories in DEFAULT mode.
+2026-12-08T23:17:47.178+05:30  INFO 21516 --- [           main] .s.d.r.c.RepositoryConfigurationDelegate : Finished Spring Data repository scanning in 75 ms. Found 5 JPA repository interfaces.
+2026-12-08T23:17:47.955+05:30  INFO 21516 --- [           main] com.zaxxer.hikari.HikariDataSource       : HikariPool-1 - Starting...
+2026-12-08T23:17:48.163+05:30  INFO 21516 --- [           main] com.zaxxer.hikari.pool.HikariPool        : HikariPool-1 - Added connection conn0: url=jdbc:h2:mem:orders user=SA
+2026-12-08T23:17:48.165+05:30  INFO 21516 --- [           main] com.zaxxer.hikari.HikariDataSource       : HikariPool-1 - Start completed.
+2026-12-08T23:17:48.224+05:30  INFO 21516 --- [           main] org.flywaydb.core.FlywayExecutor         : Database: jdbc:h2:mem:orders (H2 2.3)
+2026-12-08T23:17:48.248+05:30  WARN 21516 --- [           main] o.f.c.internal.database.base.Database    : Flyway upgrade recommended: H2 2.3.232 is newer than this version of Flyway and support has not been tested. The latest supported version of H2 is 2.2.224.
+2026-12-08T23:17:48.287+05:30  INFO 21516 --- [           main] o.f.c.i.s.JdbcTableSchemaHistory         : Schema history table "public"."flyway_schema_history" does not exist yet
+2026-12-08T23:17:48.291+05:30  INFO 21516 --- [           main] o.f.core.internal.command.DbValidate     : Successfully validated 2 migrations (execution time 00:00.020s)
+2026-12-08T23:17:48.303+05:30  INFO 21516 --- [           main] o.f.c.i.s.JdbcTableSchemaHistory         : Creating Schema History table "public"."flyway_schema_history" ...
+2026-12-08T23:17:48.341+05:30  INFO 21516 --- [           main] o.f.core.internal.command.DbMigrate      : Current version of schema "public": << Empty Schema >>
+2026-12-08T23:17:48.357+05:30  INFO 21516 --- [           main] o.f.core.internal.command.DbMigrate      : Migrating schema "public" to version "1 - init"
+2026-12-08T23:17:48.401+05:30  INFO 21516 --- [           main] o.f.core.internal.command.DbMigrate      : Migrating schema "public" to version "2 - indexes"
+2026-12-08T23:17:48.414+05:30  INFO 21516 --- [           main] o.f.core.internal.command.DbMigrate      : Successfully applied 2 migrations to schema "public", now at version v2 (execution time 00:00.032s)
+2026-12-08T23:17:48.552+05:30  INFO 21516 --- [           main] o.hibernate.jpa.internal.util.LogHelper  : HHH000204: Processing PersistenceUnitInfo [name: default]
+2026-12-08T23:17:48.640+05:30  INFO 21516 --- [           main] org.hibernate.Version                    : HHH000412: Hibernate ORM core version 6.6.4.Final
+2026-12-08T23:17:48.694+05:30  INFO 21516 --- [           main] o.h.c.internal.RegionFactoryInitiator    : HHH000026: Second-level cache disabled
+2026-12-08T23:17:49.130+05:30  INFO 21516 --- [           main] o.s.o.j.p.SpringPersistenceUnitInfo      : No LoadTimeWeaver setup: ignoring JPA class transformer
+2026-12-08T23:17:49.255+05:30  INFO 21516 --- [           main] org.hibernate.orm.connections.pooling    : HHH10001005: Database info:
+	Database JDBC URL [Connecting through datasource 'HikariDataSource (HikariPool-1)']
+	Database driver: undefined/unknown
+	Database version: 2.3.232
+	Autocommit mode: undefined/unknown
+	Isolation level: undefined/unknown
+	Minimum pool size: undefined/unknown
+	Maximum pool size: undefined/unknown
+2026-12-08T23:17:50.432+05:30 DEBUG 21516 --- [           main] org.hibernate.SQL                        : create global temporary table HTE_customer_profile(rn_ integer not null, customer_id bigint, id bigint, loyalty_tier varchar(40), primary key (rn_)) TRANSACTIONAL
+2026-12-08T23:17:50.435+05:30 DEBUG 21516 --- [           main] org.hibernate.SQL                        : create global temporary table HTE_order_item(quantity integer, rn_ integer not null, unit_price numeric(12,2), id bigint, order_id bigint, product_id bigint, primary key (rn_)) TRANSACTIONAL
+2026-12-08T23:17:50.435+05:30 DEBUG 21516 --- [           main] org.hibernate.SQL                        : create global temporary table HTE_orders(rn_ integer not null, created_at timestamp(6) with time zone, customer_id bigint, id bigint, status varchar(32), order_number varchar(64), primary key (rn_)) TRANSACTIONAL
+2026-12-08T23:17:50.437+05:30 DEBUG 21516 --- [           main] org.hibernate.SQL                        : create global temporary table HTE_product(price numeric(12,2), rn_ integer not null, id bigint, sku varchar(64), name varchar(160), primary key (rn_)) TRANSACTIONAL
+2026-12-08T23:17:50.438+05:30 DEBUG 21516 --- [           main] org.hibernate.SQL                        : create global temporary table HTE_customer(rn_ integer not null, id bigint, name varchar(120), email varchar(160), primary key (rn_)) TRANSACTIONAL
+2026-12-08T23:17:50.439+05:30 DEBUG 21516 --- [           main] org.hibernate.SQL                        : create global temporary table HTE_order_tag(rn_ integer not null, id bigint, order_id bigint, tag_name varchar(64), primary key (rn_)) TRANSACTIONAL
+2026-12-08T23:17:50.440+05:30 DEBUG 21516 --- [           main] org.hibernate.SQL                        : create global temporary table HTE_batch_item(qty integer, rn_ integer not null, id bigint, code varchar(64), primary key (rn_)) TRANSACTIONAL
+2026-12-08T23:17:50.695+05:30  INFO 21516 --- [           main] o.h.e.t.j.p.i.JtaPlatformInitiator       : HHH000489: No JTA platform available (set 'hibernate.transaction.jta.platform' to enable JTA platform integration)
+2026-12-08T23:17:50.755+05:30  INFO 21516 --- [           main] j.LocalContainerEntityManagerFactoryBean : Initialized JPA EntityManagerFactory for persistence unit 'default'
+2026-12-08T23:17:51.331+05:30  INFO 21516 --- [           main] o.s.d.j.r.query.QueryEnhancerFactory     : Hibernate is in classpath; If applicable, HQL parser will be used.
+2026-12-08T23:17:52.155+05:30  INFO 21516 --- [           main] com.acme.orders.OrdersBoot3Application   : Started OrdersBoot3Application in 5.998 seconds (process running for 6.493)
+2026-12-08T23:17:52.209+05:30 DEBUG 21516 --- [           main] org.hibernate.SQL                        : select next value for product_seq
+2026-12-08T23:17:52.236+05:30 DEBUG 21516 --- [           main] org.hibernate.SQL                        : select next value for product_seq
+2026-12-08T23:17:52.245+05:30 DEBUG 21516 --- [           main] org.hibernate.SQL                        : select next value for customer_seq
+2026-12-08T23:17:52.256+05:30 DEBUG 21516 --- [           main] org.hibernate.SQL                        : select next value for customer_profile_seq
+2026-12-08T23:17:52.257+05:30 DEBUG 21516 --- [           main] org.hibernate.SQL                        : select next value for customer_seq
+2026-12-08T23:17:52.258+05:30 DEBUG 21516 --- [           main] org.hibernate.SQL                        : select next value for customer_profile_seq
+2026-12-08T23:17:52.270+05:30 DEBUG 21516 --- [           main] org.hibernate.SQL                        : select next value for orders_seq
+2026-12-08T23:17:52.271+05:30 DEBUG 21516 --- [           main] org.hibernate.SQL                        : select next value for order_item_seq
+2026-12-08T23:17:52.274+05:30 DEBUG 21516 --- [           main] org.hibernate.SQL                        : select next value for order_tag_seq
+2026-12-08T23:17:52.275+05:30 DEBUG 21516 --- [           main] org.hibernate.SQL                        : select next value for orders_seq
+2026-12-08T23:17:52.275+05:30 DEBUG 21516 --- [           main] org.hibernate.SQL                        : select next value for order_item_seq
+2026-12-08T23:17:52.277+05:30 DEBUG 21516 --- [           main] org.hibernate.SQL                        : select next value for order_tag_seq
+2026-12-08T23:17:52.331+05:30 DEBUG 21516 --- [           main] org.hibernate.SQL                        : insert into product (name,price,sku,id) values (?,?,?,?)
+2026-12-08T23:17:52.333+05:30 TRACE 21516 --- [           main] org.hibernate.orm.jdbc.bind              : binding parameter (1:VARCHAR) <- [Product 0]
+2026-12-08T23:17:52.334+05:30 TRACE 21516 --- [           main] org.hibernate.orm.jdbc.bind              : binding parameter (2:NUMERIC) <- [19.99]
+2026-12-08T23:17:52.334+05:30 TRACE 21516 --- [           main] org.hibernate.orm.jdbc.bind              : binding parameter (3:VARCHAR) <- [SKU-0]
+2026-12-08T23:17:52.334+05:30 TRACE 21516 --- [           main] org.hibernate.orm.jdbc.bind              : binding parameter (4:BIGINT) <- [1]
+2026-12-08T23:17:52.335+05:30 DEBUG 21516 --- [           main] org.hibernate.SQL                        : insert into product (name,price,sku,id) values (?,?,?,?)
+2026-12-08T23:17:52.336+05:30 TRACE 21516 --- [           main] org.hibernate.orm.jdbc.bind              : binding parameter (1:VARCHAR) <- [Product 1]
+2026-12-08T23:17:52.336+05:30 TRACE 21516 --- [           main] org.hibernate.orm.jdbc.bind              : binding parameter (2:NUMERIC) <- [19.99]
+2026-12-08T23:17:52.336+05:30 TRACE 21516 --- [           main] org.hibernate.orm.jdbc.bind              : binding parameter (3:VARCHAR) <- [SKU-1]
+2026-12-08T23:17:52.336+05:30 TRACE 21516 --- [           main] org.hibernate.orm.jdbc.bind              : binding parameter (4:BIGINT) <- [2]
+2026-12-08T23:17:52.336+05:30 DEBUG 21516 --- [           main] org.hibernate.SQL                        : insert into product (name,price,sku,id) values (?,?,?,?)
+2026-12-08T23:17:52.336+05:30 TRACE 21516 --- [           main] org.hibernate.orm.jdbc.bind              : binding parameter (1:VARCHAR) <- [Product 2]
+2026-12-08T23:17:52.336+05:30 TRACE 21516 --- [           main] org.hibernate.orm.jdbc.bind              : binding parameter (2:NUMERIC) <- [19.99]
+2026-12-08T23:17:52.336+05:30 TRACE 21516 --- [           main] org.hibernate.orm.jdbc.bind              : binding parameter (3:VARCHAR) <- [SKU-2]
+2026-12-08T23:17:52.337+05:30 TRACE 21516 --- [           main] org.hibernate.orm.jdbc.bind              : binding parameter (4:BIGINT) <- [3]
+2026-12-08T23:17:52.339+05:30 DEBUG 21516 --- [           main] org.hibernate.SQL                        : insert into product (name,price,sku,id) values (?,?,?,?)
+2026-12-08T23:17:52.339+05:30 TRACE 21516 --- [           main] org.hibernate.orm.jdbc.bind              : binding parameter (1:VARCHAR) <- [Product 3]
+2026-12-08T23:17:52.340+05:30 TRACE 21516 --- [           main] org.hibernate.orm.jdbc.bind              : binding parameter (2:NUMERIC) <- [19.99]
+2026-12-08T23:17:52.340+05:30 TRACE 21516 --- [           main] org.hibernate.orm.jdbc.bind              : binding parameter (3:VARCHAR) <- [SKU-3]
+2026-12-08T23:17:52.340+05:30 TRACE 21516 --- [           main] org.hibernate.orm.jdbc.bind              : binding parameter (4:BIGINT) <- [4]
+2026-12-08T23:17:52.340+05:30 DEBUG 21516 --- [           main] org.hibernate.SQL                        : insert into product (name,price,sku,id) values (?,?,?,?)
+2026-12-08T23:17:52.341+05:30 TRACE 21516 --- [           main] org.hibernate.orm.jdbc.bind              : binding parameter (1:VARCHAR) <- [Product 4]
+2026-12-08T23:17:52.341+05:30 TRACE 21516 --- [           main] org.hibernate.orm.jdbc.bind              : binding parameter (2:NUMERIC) <- [19.99]
+2026-12-08T23:17:52.341+05:30 TRACE 21516 --- [           main] org.hibernate.orm.jdbc.bind              : binding parameter (3:VARCHAR) <- [SKU-4]
+2026-12-08T23:17:52.341+05:30 TRACE 21516 --- [           main] org.hibernate.orm.jdbc.bind              : binding parameter (4:BIGINT) <- [5]
+2026-12-08T23:17:52.341+05:30 DEBUG 21516 --- [           main] org.hibernate.SQL                        : insert into product (name,price,sku,id) values (?,?,?,?)
+2026-12-08T23:17:52.341+05:30 TRACE 21516 --- [           main] org.hibernate.orm.jdbc.bind              : binding parameter (1:VARCHAR) <- [Product 5]
+2026-12-08T23:17:52.341+05:30 TRACE 21516 --- [           main] org.hibernate.orm.jdbc.bind              : binding parameter (2:NUMERIC) <- [19.99]
+2026-12-08T23:17:52.341+05:30 TRACE 21516 --- [           main] org.hibernate.orm.jdbc.bind              : binding parameter (3:VARCHAR) <- [SKU-5]
+2026-12-08T23:17:52.341+05:30 TRACE 21516 --- [           main] org.hibernate.orm.jdbc.bind              : binding parameter (4:BIGINT) <- [6]
+2026-12-08T23:17:52.341+05:30 DEBUG 21516 --- [           main] org.hibernate.SQL                        : insert into product (name,price,sku,id) values (?,?,?,?)
+2026-12-08T23:17:52.342+05:30 TRACE 21516 --- [           main] org.hibernate.orm.jdbc.bind              : binding parameter (1:VARCHAR) <- [Product 6]
+2026-12-08T23:17:52.342+05:30 TRACE 21516 --- [           main] org.hibernate.orm.jdbc.bind              : binding parameter (2:NUMERIC) <- [19.99]
+2026-12-08T23:17:52.342+05:30 TRACE 21516 --- [           main] org.hibernate.orm.jdbc.bind              : binding parameter (3:VARCHAR) <- [SKU-6]
+2026-12-08T23:17:52.342+05:30 TRACE 21516 --- [           main] org.hibernate.orm.jdbc.bind              : binding parameter (4:BIGINT) <- [7]
+2026-12-08T23:17:52.342+05:30 DEBUG 21516 --- [           main] org.hibernate.SQL                        : insert into product (name,price,sku,id) values (?,?,?,?)
+2026-12-08T23:17:52.342+05:30 TRACE 21516 --- [           main] org.hibernate.orm.jdbc.bind              : binding parameter (1:VARCHAR) <- [Product 7]
+2026-12-08T23:17:52.342+05:30 TRACE 21516 --- [           main] org.hibernate.orm.jdbc.bind              : binding parameter (2:NUMERIC) <- [19.99]
+2026-12-08T23:17:52.342+05:30 TRACE 21516 --- [           main] org.hibernate.orm.jdbc.bind              : binding parameter (3:VARCHAR) <- [SKU-7]
+2026-12-08T23:17:52.342+05:30 TRACE 21516 --- [           main] org.hibernate.orm.jdbc.bind              : binding parameter (4:BIGINT) <- [8]
+2026-12-08T23:17:52.342+05:30 DEBUG 21516 --- [           main] org.hibernate.SQL                        : insert into product (name,price,sku,id) values (?,?,?,?)
+2026-12-08T23:17:52.343+05:30 TRACE 21516 --- [           main] org.hibernate.orm.jdbc.bind              : binding parameter (1:VARCHAR) <- [Product 8]
+2026-12-08T23:17:52.343+05:30 TRACE 21516 --- [           main] org.hibernate.orm.jdbc.bind              : binding parameter (2:NUMERIC) <- [19.99]
+2026-12-08T23:17:52.343+05:30 TRACE 21516 --- [           main] org.hibernate.orm.jdbc.bind              : binding parameter (3:VARCHAR) <- [SKU-8]
+2026-12-08T23:17:52.343+05:30 TRACE 21516 --- [           main] org.hibernate.orm.jdbc.bind              : binding parameter (4:BIGINT) <- [9]
+2026-12-08T23:17:52.343+05:30 DEBUG 21516 --- [           main] org.hibernate.SQL                        : insert into product (name,price,sku,id) values (?,?,?,?)
+2026-12-08T23:17:52.343+05:30 TRACE 21516 --- [           main] org.hibernate.orm.jdbc.bind              : binding parameter (1:VARCHAR) <- [Product 9]
+2026-12-08T23:17:52.343+05:30 TRACE 21516 --- [           main] org.hibernate.orm.jdbc.bind              : binding parameter (2:NUMERIC) <- [19.99]
+2026-12-08T23:17:52.343+05:30 TRACE 21516 --- [           main] org.hibernate.orm.jdbc.bind              : binding parameter (3:VARCHAR) <- [SKU-9]
+2026-12-08T23:17:52.343+05:30 TRACE 21516 --- [           main] org.hibernate.orm.jdbc.bind              : binding parameter (4:BIGINT) <- [10]
+2026-12-08T23:17:52.347+05:30 DEBUG 21516 --- [           main] org.hibernate.SQL                        : insert into customer (email,name,id) values (?,?,?)
+2026-12-08T23:17:52.347+05:30 TRACE 21516 --- [           main] org.hibernate.orm.jdbc.bind              : binding parameter (1:VARCHAR) <- [cust0@example.com]
+2026-12-08T23:17:52.347+05:30 TRACE 21516 --- [           main] org.hibernate.orm.jdbc.bind              : binding parameter (2:VARCHAR) <- [Customer 0]
+2026-12-08T23:17:52.347+05:30 TRACE 21516 --- [           main] org.hibernate.orm.jdbc.bind              : binding parameter (3:BIGINT) <- [1]
+2026-12-08T23:17:52.348+05:30 DEBUG 21516 --- [           main] org.hibernate.SQL                        : insert into customer (email,name,id) values (?,?,?)
+2026-12-08T23:17:52.348+05:30 TRACE 21516 --- [           main] org.hibernate.orm.jdbc.bind              : binding parameter (1:VARCHAR) <- [cust1@example.com]
+2026-12-08T23:17:52.348+05:30 TRACE 21516 --- [           main] org.hibernate.orm.jdbc.bind              : binding parameter (2:VARCHAR) <- [Customer 1]
+2026-12-08T23:17:52.348+05:30 TRACE 21516 --- [           main] org.hibernate.orm.jdbc.bind              : binding parameter (3:BIGINT) <- [2]
+2026-12-08T23:17:52.348+05:30 DEBUG 21516 --- [           main] org.hibernate.SQL                        : insert into customer (email,name,id) values (?,?,?)
+2026-12-08T23:17:52.349+05:30 TRACE 21516 --- [           main] org.hibernate.orm.jdbc.bind              : binding parameter (1:VARCHAR) <- [cust2@example.com]
+2026-12-08T23:17:52.349+05:30 TRACE 21516 --- [           main] org.hibernate.orm.jdbc.bind              : binding parameter (2:VARCHAR) <- [Customer 2]
+2026-12-08T23:17:52.349+05:30 TRACE 21516 --- [           main] org.hibernate.orm.jdbc.bind              : binding parameter (3:BIGINT) <- [3]
+2026-12-08T23:17:52.349+05:30 DEBUG 21516 --- [           main] org.hibernate.SQL                        : insert into customer (email,name,id) values (?,?,?)
+2026-12-08T23:17:52.349+05:30 TRACE 21516 --- [           main] org.hibernate.orm.jdbc.bind              : binding parameter (1:VARCHAR) <- [cust3@example.com]
+2026-12-08T23:17:52.349+05:30 TRACE 21516 --- [           main] org.hibernate.orm.jdbc.bind              : binding parameter (2:VARCHAR) <- [Customer 3]
+2026-12-08T23:17:52.349+05:30 TRACE 21516 --- [           main] org.hibernate.orm.jdbc.bind              : binding parameter (3:BIGINT) <- [4]
+2026-12-08T23:17:52.349+05:30 DEBUG 21516 --- [           main] org.hibernate.SQL                        : insert into customer (email,name,id) values (?,?,?)
+2026-12-08T23:17:52.349+05:30 TRACE 21516 --- [           main] org.hibernate.orm.jdbc.bind              : binding parameter (1:VARCHAR) <- [cust4@example.com]
+2026-12-08T23:17:52.349+05:30 TRACE 21516 --- [           main] org.hibernate.orm.jdbc.bind              : binding parameter (2:VARCHAR) <- [Customer 4]
+2026-12-08T23:17:52.350+05:30 TRACE 21516 --- [           main] org.hibernate.orm.jdbc.bind              : binding parameter (3:BIGINT) <- [5]
+2026-12-08T23:17:52.350+05:30 DEBUG 21516 --- [           main] org.hibernate.SQL                        : insert into customer (email,name,id) values (?,?,?)
+2026-12-08T23:17:52.350+05:30 TRACE 21516 --- [           main] org.hibernate.orm.jdbc.bind              : binding parameter (1:VARCHAR) <- [cust5@example.com]
+2026-12-08T23:17:52.350+05:30 TRACE 21516 --- [           main] org.hibernate.orm.jdbc.bind              : binding parameter (2:VARCHAR) <- [Customer 5]
+2026-12-08T23:17:52.350+05:30 TRACE 21516 --- [           main] org.hibernate.orm.jdbc.bind              : binding parameter (3:BIGINT) <- [6]
+2026-12-08T23:17:52.350+05:30 DEBUG 21516 --- [           main] org.hibernate.SQL                        : insert into customer (email,name,id) values (?,?,?)
+2026-12-08T23:17:52.350+05:30 TRACE 21516 --- [           main] org.hibernate.orm.jdbc.bind              : binding parameter (1:VARCHAR) <- [cust6@example.com]
+2026-12-08T23:17:52.350+05:30 TRACE 21516 --- [           main] org.hibernate.orm.jdbc.bind              : binding parameter (2:VARCHAR) <- [Customer 6]
+2026-12-08T23:17:52.350+05:30 TRACE 21516 --- [           main] org.hibernate.orm.jdbc.bind              : binding parameter (3:BIGINT) <- [7]
+2026-12-08T23:17:52.351+05:30 DEBUG 21516 --- [           main] org.hibernate.SQL                        : insert into customer (email,name,id) values (?,?,?)
+2026-12-08T23:17:52.351+05:30 TRACE 21516 --- [           main] org.hibernate.orm.jdbc.bind              : binding parameter (1:VARCHAR) <- [cust7@example.com]
+2026-12-08T23:17:52.351+05:30 TRACE 21516 --- [           main] org.hibernate.orm.jdbc.bind              : binding parameter (2:VARCHAR) <- [Customer 7]
+2026-12-08T23:17:52.351+05:30 TRACE 21516 --- [           main] org.hibernate.orm.jdbc.bind              : binding parameter (3:BIGINT) <- [8]
+2026-12-08T23:17:52.351+05:30 DEBUG 21516 --- [           main] org.hibernate.SQL                        : insert into customer (email,name,id) values (?,?,?)
+2026-12-08T23:17:52.351+05:30 TRACE 21516 --- [           main] org.hibernate.orm.jdbc.bind              : binding parameter (1:VARCHAR) <- [cust8@example.com]
+2026-12-08T23:17:52.351+05:30 TRACE 21516 --- [           main] org.hibernate.orm.jdbc.bind              : binding parameter (2:VARCHAR) <- [Customer 8]
+2026-12-08T23:17:52.352+05:30 TRACE 21516 --- [           main] org.hibernate.orm.jdbc.bind              : binding parameter (3:BIGINT) <- [9]
+2026-12-08T23:17:52.352+05:30 DEBUG 21516 --- [           main] org.hibernate.SQL                        : insert into customer (email,name,id) values (?,?,?)
+2026-12-08T23:17:52.352+05:30 TRACE 21516 --- [           main] org.hibernate.orm.jdbc.bind              : binding parameter (1:VARCHAR) <- [cust9@example.com]
+2026-12-08T23:17:52.352+05:30 TRACE 21516 --- [           main] org.hibernate.orm.jdbc.bind              : binding parameter (2:VARCHAR) <- [Customer 9]
+2026-12-08T23:17:52.352+05:30 TRACE 21516 --- [           main] org.hibernate.orm.jdbc.bind              : binding parameter (3:BIGINT) <- [10]
+2026-12-08T23:17:52.353+05:30 DEBUG 21516 --- [           main] org.hibernate.SQL                        : insert into customer_profile (customer_id,loyalty_tier,id) values (?,?,?)
+2026-12-08T23:17:52.354+05:30 TRACE 21516 --- [           main] org.hibernate.orm.jdbc.bind              : binding parameter (1:BIGINT) <- [1]
+2026-12-08T23:17:52.354+05:30 TRACE 21516 --- [           main] org.hibernate.orm.jdbc.bind              : binding parameter (2:VARCHAR) <- [GOLD]
+2026-12-08T23:17:52.354+05:30 TRACE 21516 --- [           main] org.hibernate.orm.jdbc.bind              : binding parameter (3:BIGINT) <- [1]
+2026-12-08T23:17:52.355+05:30 DEBUG 21516 --- [           main] org.hibernate.SQL                        : insert into customer_profile (customer_id,loyalty_tier,id) values (?,?,?)
+2026-12-08T23:17:52.355+05:30 TRACE 21516 --- [           main] org.hibernate.orm.jdbc.bind              : binding parameter (1:BIGINT) <- [2]
+2026-12-08T23:17:52.355+05:30 TRACE 21516 --- [           main] org.hibernate.orm.jdbc.bind              : binding parameter (2:VARCHAR) <- [SILVER]
+2026-12-08T23:17:52.355+05:30 TRACE 21516 --- [           main] org.hibernate.orm.jdbc.bind              : binding parameter (3:BIGINT) <- [2]
+2026-12-08T23:17:52.355+05:30 DEBUG 21516 --- [           main] org.hibernate.SQL                        : insert into customer_profile (customer_id,loyalty_tier,id) values (?,?,?)
+2026-12-08T23:17:52.355+05:30 TRACE 21516 --- [           main] org.hibernate.orm.jdbc.bind              : binding parameter (1:BIGINT) <- [3]
+2026-12-08T23:17:52.355+05:30 TRACE 21516 --- [           main] org.hibernate.orm.jdbc.bind              : binding parameter (2:VARCHAR) <- [GOLD]
+2026-12-08T23:17:52.355+05:30 TRACE 21516 --- [           main] org.hibernate.orm.jdbc.bind              : binding parameter (3:BIGINT) <- [3]
+2026-12-08T23:17:52.355+05:30 DEBUG 21516 --- [           main] org.hibernate.SQL                        : insert into customer_profile (customer_id,loyalty_tier,id) values (?,?,?)
+2026-12-08T23:17:52.356+05:30 TRACE 21516 --- [           main] org.hibernate.orm.jdbc.bind              : binding parameter (1:BIGINT) <- [4]
+2026-12-08T23:17:52.356+05:30 TRACE 21516 --- [           main] org.hibernate.orm.jdbc.bind              : binding parameter (2:VARCHAR) <- [SILVER]
+2026-12-08T23:17:52.356+05:30 TRACE 21516 --- [           main] org.hibernate.orm.jdbc.bind              : binding parameter (3:BIGINT) <- [4]
+2026-12-08T23:17:52.357+05:30 DEBUG 21516 --- [           main] org.hibernate.SQL                        : insert into customer_profile (customer_id,loyalty_tier,id) values (?,?,?)
+2026-12-08T23:17:52.357+05:30 TRACE 21516 --- [           main] org.hibernate.orm.jdbc.bind              : binding parameter (1:BIGINT) <- [5]
+2026-12-08T23:17:52.357+05:30 TRACE 21516 --- [           main] org.hibernate.orm.jdbc.bind              : binding parameter (2:VARCHAR) <- [GOLD]
+2026-12-08T23:17:52.357+05:30 TRACE 21516 --- [           main] org.hibernate.orm.jdbc.bind              : binding parameter (3:BIGINT) <- [5]
+2026-12-08T23:17:52.357+05:30 DEBUG 21516 --- [           main] org.hibernate.SQL                        : insert into customer_profile (customer_id,loyalty_tier,id) values (?,?,?)
+2026-12-08T23:17:52.357+05:30 TRACE 21516 --- [           main] org.hibernate.orm.jdbc.bind              : binding parameter (1:BIGINT) <- [6]
+2026-12-08T23:17:52.357+05:30 TRACE 21516 --- [           main] org.hibernate.orm.jdbc.bind              : binding parameter (2:VARCHAR) <- [SILVER]
+2026-12-08T23:17:52.357+05:30 TRACE 21516 --- [           main] org.hibernate.orm.jdbc.bind              : binding parameter (3:BIGINT) <- [6]
+2026-12-08T23:17:52.357+05:30 DEBUG 21516 --- [           main] org.hibernate.SQL                        : insert into customer_profile (customer_id,loyalty_tier,id) values (?,?,?)
+2026-12-08T23:17:52.358+05:30 TRACE 21516 --- [           main] org.hibernate.orm.jdbc.bind              : binding parameter (1:BIGINT) <- [7]
+2026-12-08T23:17:52.358+05:30 TRACE 21516 --- [           main] org.hibernate.orm.jdbc.bind              : binding parameter (2:VARCHAR) <- [GOLD]
+2026-12-08T23:17:52.358+05:30 TRACE 21516 --- [           main] org.hibernate.orm.jdbc.bind              : binding parameter (3:BIGINT) <- [7]
+2026-12-08T23:17:52.358+05:30 DEBUG 21516 --- [           main] org.hibernate.SQL                        : insert into customer_profile (customer_id,loyalty_tier,id) values (?,?,?)
+2026-12-08T23:17:52.358+05:30 TRACE 21516 --- [           main] org.hibernate.orm.jdbc.bind              : binding parameter (1:BIGINT) <- [8]
+2026-12-08T23:17:52.358+05:30 TRACE 21516 --- [           main] org.hibernate.orm.jdbc.bind              : binding parameter (2:VARCHAR) <- [SILVER]
+2026-12-08T23:17:52.358+05:30 TRACE 21516 --- [           main] org.hibernate.orm.jdbc.bind              : binding parameter (3:BIGINT) <- [8]
+2026-12-08T23:17:52.359+05:30 DEBUG 21516 --- [           main] org.hibernate.SQL                        : insert into customer_profile (customer_id,loyalty_tier,id) values (?,?,?)
+2026-12-08T23:17:52.359+05:30 TRACE 21516 --- [           main] org.hibernate.orm.jdbc.bind              : binding parameter (1:BIGINT) <- [9]
+2026-12-08T23:17:52.359+05:30 TRACE 21516 --- [           main] org.hibernate.orm.jdbc.bind              : binding parameter (2:VARCHAR) <- [GOLD]
+2026-12-08T23:17:52.359+05:30 TRACE 21516 --- [           main] org.hibernate.orm.jdbc.bind              : binding parameter (3:BIGINT) <- [9]
+2026-12-08T23:17:52.359+05:30 DEBUG 21516 --- [           main] org.hibernate.SQL                        : insert into customer_profile (customer_id,loyalty_tier,id) values (?,?,?)
+2026-12-08T23:17:52.359+05:30 TRACE 21516 --- [           main] org.hibernate.orm.jdbc.bind              : binding parameter (1:BIGINT) <- [10]
+2026-12-08T23:17:52.359+05:30 TRACE 21516 --- [           main] org.hibernate.orm.jdbc.bind              : binding parameter (2:VARCHAR) <- [SILVER]
+2026-12-08T23:17:52.359+05:30 TRACE 21516 --- [           main] org.hibernate.orm.jdbc.bind              : binding parameter (3:BIGINT) <- [10]
+2026-12-08T23:17:52.361+05:30 DEBUG 21516 --- [           main] org.hibernate.SQL                        : insert into orders (created_at,customer_id,order_number,status,id) values (?,?,?,?,?)
+2026-12-08T23:17:52.362+05:30 TRACE 21516 --- [           main] org.hibernate.orm.jdbc.bind              : binding parameter (1:TIMESTAMP_UTC) <- [2026-12-08T17:47:52.269993100Z]
+2026-12-08T23:17:52.369+05:30 TRACE 21516 --- [           main] org.hibernate.orm.jdbc.bind              : binding parameter (2:BIGINT) <- [1]
+2026-12-08T23:17:52.369+05:30 TRACE 21516 --- [           main] org.hibernate.orm.jdbc.bind              : binding parameter (3:VARCHAR) <- [ORD-OPEN-0]
+2026-12-08T23:17:52.369+05:30 TRACE 21516 --- [           main] org.hibernate.orm.jdbc.bind              : binding parameter (4:VARCHAR) <- [OPEN]
+2026-12-08T23:17:52.369+05:30 TRACE 21516 --- [           main] org.hibernate.orm.jdbc.bind              : binding parameter (5:BIGINT) <- [1]
+2026-12-08T23:17:52.369+05:30 DEBUG 21516 --- [           main] org.hibernate.SQL                        : insert into orders (created_at,customer_id,order_number,status,id) values (?,?,?,?,?)
+2026-12-08T23:17:52.369+05:30 TRACE 21516 --- [           main] org.hibernate.orm.jdbc.bind              : binding parameter (1:TIMESTAMP_UTC) <- [2026-12-08T17:47:52.275022400Z]
+2026-12-08T23:17:52.369+05:30 TRACE 21516 --- [           main] org.hibernate.orm.jdbc.bind              : binding parameter (2:BIGINT) <- [1]
+2026-12-08T23:17:52.369+05:30 TRACE 21516 --- [           main] org.hibernate.orm.jdbc.bind              : binding parameter (3:VARCHAR) <- [ORD-OPEN-1]
+2026-12-08T23:17:52.370+05:30 TRACE 21516 --- [           main] org.hibernate.orm.jdbc.bind              : binding parameter (4:VARCHAR) <- [OPEN]
+2026-12-08T23:17:52.370+05:30 TRACE 21516 --- [           main] org.hibernate.orm.jdbc.bind              : binding parameter (5:BIGINT) <- [2]
+2026-12-08T23:17:52.370+05:30 DEBUG 21516 --- [           main] org.hibernate.SQL                        : insert into orders (created_at,customer_id,order_number,status,id) values (?,?,?,?,?)
+2026-12-08T23:17:52.370+05:30 TRACE 21516 --- [           main] org.hibernate.orm.jdbc.bind              : binding parameter (1:TIMESTAMP_UTC) <- [2026-12-08T17:47:52.278031600Z]
+2026-12-08T23:17:52.370+05:30 TRACE 21516 --- [           main] org.hibernate.orm.jdbc.bind              : binding parameter (2:BIGINT) <- [1]
+2026-12-08T23:17:52.370+05:30 TRACE 21516 --- [           main] org.hibernate.orm.jdbc.bind              : binding parameter (3:VARCHAR) <- [ORD-OPEN-2]
+2026-12-08T23:17:52.370+05:30 TRACE 21516 --- [           main] org.hibernate.orm.jdbc.bind              : binding parameter (4:VARCHAR) <- [OPEN]
+2026-12-08T23:17:52.370+05:30 TRACE 21516 --- [           main] org.hibernate.orm.jdbc.bind              : binding parameter (5:BIGINT) <- [3]
+2026-12-08T23:17:52.370+05:30 DEBUG 21516 --- [           main] org.hibernate.SQL                        : insert into orders (created_at,customer_id,order_number,status,id) values (?,?,?,?,?)
+2026-12-08T23:17:52.371+05:30 TRACE 21516 --- [           main] org.hibernate.orm.jdbc.bind              : binding parameter (1:TIMESTAMP_UTC) <- [2026-12-08T17:47:52.278031600Z]
+2026-12-08T23:17:52.371+05:30 TRACE 21516 --- [           main] org.hibernate.orm.jdbc.bind              : binding parameter (2:BIGINT) <- [1]
+2026-12-08T23:17:52.371+05:30 TRACE 21516 --- [           main] org.hibernate.orm.jdbc.bind              : binding parameter (3:VARCHAR) <- [ORD-OPEN-3]
+2026-12-08T23:17:52.371+05:30 TRACE 21516 --- [           main] org.hibernate.orm.jdbc.bind              : binding parameter (4:VARCHAR) <- [OPEN]
+2026-12-08T23:17:52.371+05:30 TRACE 21516 --- [           main] org.hibernate.orm.jdbc.bind              : binding parameter (5:BIGINT) <- [4]
+2026-12-08T23:17:52.371+05:30 DEBUG 21516 --- [           main] org.hibernate.SQL                        : insert into orders (created_at,customer_id,order_number,status,id) values (?,?,?,?,?)
+2026-12-08T23:17:52.371+05:30 TRACE 21516 --- [           main] org.hibernate.orm.jdbc.bind              : binding parameter (1:TIMESTAMP_UTC) <- [2026-12-08T17:47:52.279032200Z]
+2026-12-08T23:17:52.371+05:30 TRACE 21516 --- [           main] org.hibernate.orm.jdbc.bind              : binding parameter (2:BIGINT) <- [1]
+2026-12-08T23:17:52.371+05:30 TRACE 21516 --- [           main] org.hibernate.orm.jdbc.bind              : binding parameter (3:VARCHAR) <- [ORD-OPEN-4]
+2026-12-08T23:17:52.371+05:30 TRACE 21516 --- [           main] org.hibernate.orm.jdbc.bind              : binding parameter (4:VARCHAR) <- [OPEN]
+2026-12-08T23:17:52.371+05:30 TRACE 21516 --- [           main] org.hibernate.orm.jdbc.bind              : binding parameter (5:BIGINT) <- [5]
+2026-12-08T23:17:52.371+05:30 DEBUG 21516 --- [           main] org.hibernate.SQL                        : insert into orders (created_at,customer_id,order_number,status,id) values (?,?,?,?,?)
+2026-12-08T23:17:52.371+05:30 TRACE 21516 --- [           main] org.hibernate.orm.jdbc.bind              : binding parameter (1:TIMESTAMP_UTC) <- [2026-12-08T17:47:52.279032200Z]
+2026-12-08T23:17:52.371+05:30 TRACE 21516 --- [           main] org.hibernate.orm.jdbc.bind              : binding parameter (2:BIGINT) <- [1]
+2026-12-08T23:17:52.371+05:30 TRACE 21516 --- [           main] org.hibernate.orm.jdbc.bind              : binding parameter (3:VARCHAR) <- [ORD-OPEN-5]
+2026-12-08T23:17:52.371+05:30 TRACE 21516 --- [           main] org.hibernate.orm.jdbc.bind              : binding parameter (4:VARCHAR) <- [OPEN]
+2026-12-08T23:17:52.371+05:30 TRACE 21516 --- [           main] org.hibernate.orm.jdbc.bind              : binding parameter (5:BIGINT) <- [6]
+2026-12-08T23:17:52.373+05:30 DEBUG 21516 --- [           main] org.hibernate.SQL                        : insert into orders (created_at,customer_id,order_number,status,id) values (?,?,?,?,?)
+2026-12-08T23:17:52.373+05:30 TRACE 21516 --- [           main] org.hibernate.orm.jdbc.bind              : binding parameter (1:TIMESTAMP_UTC) <- [2026-12-08T17:47:52.280033Z]
+2026-12-08T23:17:52.373+05:30 TRACE 21516 --- [           main] org.hibernate.orm.jdbc.bind              : binding parameter (2:BIGINT) <- [1]
+2026-12-08T23:17:52.373+05:30 TRACE 21516 --- [           main] org.hibernate.orm.jdbc.bind              : binding parameter (3:VARCHAR) <- [ORD-OPEN-6]
+2026-12-08T23:17:52.373+05:30 TRACE 21516 --- [           main] org.hibernate.orm.jdbc.bind              : binding parameter (4:VARCHAR) <- [OPEN]
+2026-12-08T23:17:52.373+05:30 TRACE 21516 --- [           main] org.hibernate.orm.jdbc.bind              : binding parameter (5:BIGINT) <- [7]
+2026-12-08T23:17:52.373+05:30 DEBUG 21516 --- [           main] org.hibernate.SQL                        : insert into orders (created_at,customer_id,order_number,status,id) values (?,?,?,?,?)
+2026-12-08T23:17:52.373+05:30 TRACE 21516 --- [           main] org.hibernate.orm.jdbc.bind              : binding parameter (1:TIMESTAMP_UTC) <- [2026-12-08T17:47:52.281031500Z]
+2026-12-08T23:17:52.374+05:30 TRACE 21516 --- [           main] org.hibernate.orm.jdbc.bind              : binding parameter (2:BIGINT) <- [1]
+2026-12-08T23:17:52.374+05:30 TRACE 21516 --- [           main] org.hibernate.orm.jdbc.bind              : binding parameter (3:VARCHAR) <- [ORD-OPEN-7]
+2026-12-08T23:17:52.374+05:30 TRACE 21516 --- [           main] org.hibernate.orm.jdbc.bind              : binding parameter (4:VARCHAR) <- [OPEN]
+2026-12-08T23:17:52.374+05:30 TRACE 21516 --- [           main] org.hibernate.orm.jdbc.bind              : binding parameter (5:BIGINT) <- [8]
+2026-12-08T23:17:52.374+05:30 DEBUG 21516 --- [           main] org.hibernate.SQL                        : insert into orders (created_at,customer_id,order_number,status,id) values (?,?,?,?,?)
+2026-12-08T23:17:52.375+05:30 TRACE 21516 --- [           main] org.hibernate.orm.jdbc.bind              : binding parameter (1:TIMESTAMP_UTC) <- [2026-12-08T17:47:52.281031500Z]
+2026-12-08T23:17:52.375+05:30 TRACE 21516 --- [           main] org.hibernate.orm.jdbc.bind              : binding parameter (2:BIGINT) <- [1]
+2026-12-08T23:17:52.375+05:30 TRACE 21516 --- [           main] org.hibernate.orm.jdbc.bind              : binding parameter (3:VARCHAR) <- [ORD-OPEN-8]
+2026-12-08T23:17:52.375+05:30 TRACE 21516 --- [           main] org.hibernate.orm.jdbc.bind              : binding parameter (4:VARCHAR) <- [OPEN]
+2026-12-08T23:17:52.375+05:30 TRACE 21516 --- [           main] org.hibernate.orm.jdbc.bind              : binding parameter (5:BIGINT) <- [9]
+2026-12-08T23:17:52.375+05:30 DEBUG 21516 --- [           main] org.hibernate.SQL                        : insert into orders (created_at,customer_id,order_number,status,id) values (?,?,?,?,?)
+2026-12-08T23:17:52.375+05:30 TRACE 21516 --- [           main] org.hibernate.orm.jdbc.bind              : binding parameter (1:TIMESTAMP_UTC) <- [2026-12-08T17:47:52.281031500Z]
+2026-12-08T23:17:52.375+05:30 TRACE 21516 --- [           main] org.hibernate.orm.jdbc.bind              : binding parameter (2:BIGINT) <- [1]
+2026-12-08T23:17:52.375+05:30 TRACE 21516 --- [           main] org.hibernate.orm.jdbc.bind              : binding parameter (3:VARCHAR) <- [ORD-OPEN-9]
+2026-12-08T23:17:52.375+05:30 TRACE 21516 --- [           main] org.hibernate.orm.jdbc.bind              : binding parameter (4:VARCHAR) <- [OPEN]
+2026-12-08T23:17:52.375+05:30 TRACE 21516 --- [           main] org.hibernate.orm.jdbc.bind              : binding parameter (5:BIGINT) <- [10]
+2026-12-08T23:17:52.376+05:30 DEBUG 21516 --- [           main] org.hibernate.SQL                        : insert into orders (created_at,customer_id,order_number,status,id) values (?,?,?,?,?)
+2026-12-08T23:17:52.376+05:30 TRACE 21516 --- [           main] org.hibernate.orm.jdbc.bind              : binding parameter (1:TIMESTAMP_UTC) <- [2026-12-08T17:47:52.282030600Z]
+2026-12-08T23:17:52.376+05:30 TRACE 21516 --- [           main] org.hibernate.orm.jdbc.bind              : binding parameter (2:BIGINT) <- [1]
+2026-12-08T23:17:52.376+05:30 TRACE 21516 --- [           main] org.hibernate.orm.jdbc.bind              : binding parameter (3:VARCHAR) <- [ORD-TOONE-0]
+2026-12-08T23:17:52.376+05:30 TRACE 21516 --- [           main] org.hibernate.orm.jdbc.bind              : binding parameter (4:VARCHAR) <- [TO_ONE]
+2026-12-08T23:17:52.376+05:30 TRACE 21516 --- [           main] org.hibernate.orm.jdbc.bind              : binding parameter (5:BIGINT) <- [11]
+2026-12-08T23:17:52.376+05:30 DEBUG 21516 --- [           main] org.hibernate.SQL                        : insert into orders (created_at,customer_id,order_number,status,id) values (?,?,?,?,?)
+2026-12-08T23:17:52.376+05:30 TRACE 21516 --- [           main] org.hibernate.orm.jdbc.bind              : binding parameter (1:TIMESTAMP_UTC) <- [2026-12-08T17:47:52.282030600Z]
+2026-12-08T23:17:52.376+05:30 TRACE 21516 --- [           main] org.hibernate.orm.jdbc.bind              : binding parameter (2:BIGINT) <- [2]
+2026-12-08T23:17:52.376+05:30 TRACE 21516 --- [           main] org.hibernate.orm.jdbc.bind              : binding parameter (3:VARCHAR) <- [ORD-TOONE-1]
+2026-12-08T23:17:52.376+05:30 TRACE 21516 --- [           main] org.hibernate.orm.jdbc.bind              : binding parameter (4:VARCHAR) <- [TO_ONE]
+2026-12-08T23:17:52.376+05:30 TRACE 21516 --- [           main] org.hibernate.orm.jdbc.bind              : binding parameter (5:BIGINT) <- [12]
+2026-12-08T23:17:52.377+05:30 DEBUG 21516 --- [           main] org.hibernate.SQL                        : insert into orders (created_at,customer_id,order_number,status,id) values (?,?,?,?,?)
+2026-12-08T23:17:52.377+05:30 TRACE 21516 --- [           main] org.hibernate.orm.jdbc.bind              : binding parameter (1:TIMESTAMP_UTC) <- [2026-12-08T17:47:52.282030600Z]
+2026-12-08T23:17:52.377+05:30 TRACE 21516 --- [           main] org.hibernate.orm.jdbc.bind              : binding parameter (2:BIGINT) <- [3]
+2026-12-08T23:17:52.377+05:30 TRACE 21516 --- [           main] org.hibernate.orm.jdbc.bind              : binding parameter (3:VARCHAR) <- [ORD-TOONE-2]
+2026-12-08T23:17:52.377+05:30 TRACE 21516 --- [           main] org.hibernate.orm.jdbc.bind              : binding parameter (4:VARCHAR) <- [TO_ONE]
+2026-12-08T23:17:52.377+05:30 TRACE 21516 --- [           main] org.hibernate.orm.jdbc.bind              : binding parameter (5:BIGINT) <- [13]
+2026-12-08T23:17:52.377+05:30 DEBUG 21516 --- [           main] org.hibernate.SQL                        : insert into orders (created_at,customer_id,order_number,status,id) values (?,?,?,?,?)
+2026-12-08T23:17:52.377+05:30 TRACE 21516 --- [           main] org.hibernate.orm.jdbc.bind              : binding parameter (1:TIMESTAMP_UTC) <- [2026-12-08T17:47:52.282030600Z]
+2026-12-08T23:17:52.377+05:30 TRACE 21516 --- [           main] org.hibernate.orm.jdbc.bind              : binding parameter (2:BIGINT) <- [4]
+2026-12-08T23:17:52.377+05:30 TRACE 21516 --- [           main] org.hibernate.orm.jdbc.bind              : binding parameter (3:VARCHAR) <- [ORD-TOONE-3]
+2026-12-08T23:17:52.378+05:30 TRACE 21516 --- [           main] org.hibernate.orm.jdbc.bind              : binding parameter (4:VARCHAR) <- [TO_ONE]
+2026-12-08T23:17:52.378+05:30 TRACE 21516 --- [           main] org.hibernate.orm.jdbc.bind              : binding parameter (5:BIGINT) <- [14]
+2026-12-08T23:17:52.378+05:30 DEBUG 21516 --- [           main] org.hibernate.SQL                        : insert into orders (created_at,customer_id,order_number,status,id) values (?,?,?,?,?)
+2026-12-08T23:17:52.378+05:30 TRACE 21516 --- [           main] org.hibernate.orm.jdbc.bind              : binding parameter (1:TIMESTAMP_UTC) <- [2026-12-08T17:47:52.282030600Z]
+2026-12-08T23:17:52.378+05:30 TRACE 21516 --- [           main] org.hibernate.orm.jdbc.bind              : binding parameter (2:BIGINT) <- [5]
+2026-12-08T23:17:52.378+05:30 TRACE 21516 --- [           main] org.hibernate.orm.jdbc.bind              : binding parameter (3:VARCHAR) <- [ORD-TOONE-4]
+2026-12-08T23:17:52.378+05:30 TRACE 21516 --- [           main] org.hibernate.orm.jdbc.bind              : binding parameter (4:VARCHAR) <- [TO_ONE]
+2026-12-08T23:17:52.378+05:30 TRACE 21516 --- [           main] org.hibernate.orm.jdbc.bind              : binding parameter (5:BIGINT) <- [15]
+2026-12-08T23:17:52.379+05:30 DEBUG 21516 --- [           main] org.hibernate.SQL                        : insert into orders (created_at,customer_id,order_number,status,id) values (?,?,?,?,?)
+2026-12-08T23:17:52.379+05:30 TRACE 21516 --- [           main] org.hibernate.orm.jdbc.bind              : binding parameter (1:TIMESTAMP_UTC) <- [2026-12-08T17:47:52.283538700Z]
+2026-12-08T23:17:52.379+05:30 TRACE 21516 --- [           main] org.hibernate.orm.jdbc.bind              : binding parameter (2:BIGINT) <- [6]
+2026-12-08T23:17:52.379+05:30 TRACE 21516 --- [           main] org.hibernate.orm.jdbc.bind              : binding parameter (3:VARCHAR) <- [ORD-TOONE-5]
+2026-12-08T23:17:52.379+05:30 TRACE 21516 --- [           main] org.hibernate.orm.jdbc.bind              : binding parameter (4:VARCHAR) <- [TO_ONE]
+2026-12-08T23:17:52.379+05:30 TRACE 21516 --- [           main] org.hibernate.orm.jdbc.bind              : binding parameter (5:BIGINT) <- [16]
+2026-12-08T23:17:52.379+05:30 DEBUG 21516 --- [           main] org.hibernate.SQL                        : insert into orders (created_at,customer_id,order_number,status,id) values (?,?,?,?,?)
+2026-12-08T23:17:52.379+05:30 TRACE 21516 --- [           main] org.hibernate.orm.jdbc.bind              : binding parameter (1:TIMESTAMP_UTC) <- [2026-12-08T17:47:52.283538700Z]
+2026-12-08T23:17:52.379+05:30 TRACE 21516 --- [           main] org.hibernate.orm.jdbc.bind              : binding parameter (2:BIGINT) <- [7]
+2026-12-08T23:17:52.379+05:30 TRACE 21516 --- [           main] org.hibernate.orm.jdbc.bind              : binding parameter (3:VARCHAR) <- [ORD-TOONE-6]
+2026-12-08T23:17:52.379+05:30 TRACE 21516 --- [           main] org.hibernate.orm.jdbc.bind              : binding parameter (4:VARCHAR) <- [TO_ONE]
+2026-12-08T23:17:52.379+05:30 TRACE 21516 --- [           main] org.hibernate.orm.jdbc.bind              : binding parameter (5:BIGINT) <- [17]
+2026-12-08T23:17:52.396+05:30 DEBUG 21516 --- [           main] org.hibernate.SQL                        : insert into orders (created_at,customer_id,order_number,status,id) values (?,?,?,?,?)
+2026-12-08T23:17:52.396+05:30 TRACE 21516 --- [           main] org.hibernate.orm.jdbc.bind              : binding parameter (1:TIMESTAMP_UTC) <- [2026-12-08T17:47:52.283538700Z]
+2026-12-08T23:17:52.396+05:30 TRACE 21516 --- [           main] org.hibernate.orm.jdbc.bind              : binding parameter (2:BIGINT) <- [8]
+2026-12-08T23:17:52.397+05:30 TRACE 21516 --- [           main] org.hibernate.orm.jdbc.bind              : binding parameter (3:VARCHAR) <- [ORD-TOONE-7]
+2026-12-08T23:17:52.397+05:30 TRACE 21516 --- [           main] org.hibernate.orm.jdbc.bind              : binding parameter (4:VARCHAR) <- [TO_ONE]
+2026-12-08T23:17:52.397+05:30 TRACE 21516 --- [           main] org.hibernate.orm.jdbc.bind              : binding parameter (5:BIGINT) <- [18]
+2026-12-08T23:17:52.397+05:30 DEBUG 21516 --- [           main] org.hibernate.SQL                        : insert into orders (created_at,customer_id,order_number,status,id) values (?,?,?,?,?)
+2026-12-08T23:17:52.397+05:30 TRACE 21516 --- [           main] org.hibernate.orm.jdbc.bind              : binding parameter (1:TIMESTAMP_UTC) <- [2026-12-08T17:47:52.284548400Z]
+2026-12-08T23:17:52.397+05:30 TRACE 21516 --- [           main] org.hibernate.orm.jdbc.bind              : binding parameter (2:BIGINT) <- [1]
+2026-12-08T23:17:52.397+05:30 TRACE 21516 --- [           main] org.hibernate.orm.jdbc.bind              : binding parameter (3:VARCHAR) <- [ORD-NESTED-0]
+2026-12-08T23:17:52.397+05:30 TRACE 21516 --- [           main] org.hibernate.orm.jdbc.bind              : binding parameter (4:VARCHAR) <- [NESTED]
+2026-12-08T23:17:52.397+05:30 TRACE 21516 --- [           main] org.hibernate.orm.jdbc.bind              : binding parameter (5:BIGINT) <- [19]
+2026-12-08T23:17:52.398+05:30 DEBUG 21516 --- [           main] org.hibernate.SQL                        : insert into orders (created_at,customer_id,order_number,status,id) values (?,?,?,?,?)
+2026-12-08T23:17:52.398+05:30 TRACE 21516 --- [           main] org.hibernate.orm.jdbc.bind              : binding parameter (1:TIMESTAMP_UTC) <- [2026-12-08T17:47:52.285056100Z]
+2026-12-08T23:17:52.398+05:30 TRACE 21516 --- [           main] org.hibernate.orm.jdbc.bind              : binding parameter (2:BIGINT) <- [1]
+2026-12-08T23:17:52.398+05:30 TRACE 21516 --- [           main] org.hibernate.orm.jdbc.bind              : binding parameter (3:VARCHAR) <- [ORD-NESTED-1]
+2026-12-08T23:17:52.398+05:30 TRACE 21516 --- [           main] org.hibernate.orm.jdbc.bind              : binding parameter (4:VARCHAR) <- [NESTED]
+2026-12-08T23:17:52.398+05:30 TRACE 21516 --- [           main] org.hibernate.orm.jdbc.bind              : binding parameter (5:BIGINT) <- [20]
+2026-12-08T23:17:52.398+05:30 DEBUG 21516 --- [           main] org.hibernate.SQL                        : insert into orders (created_at,customer_id,order_number,status,id) values (?,?,?,?,?)
+2026-12-08T23:17:52.398+05:30 TRACE 21516 --- [           main] org.hibernate.orm.jdbc.bind              : binding parameter (1:TIMESTAMP_UTC) <- [2026-12-08T17:47:52.298299100Z]
+2026-12-08T23:17:52.398+05:30 TRACE 21516 --- [           main] org.hibernate.orm.jdbc.bind              : binding parameter (2:BIGINT) <- [1]
+2026-12-08T23:17:52.398+05:30 TRACE 21516 --- [           main] org.hibernate.orm.jdbc.bind              : binding parameter (3:VARCHAR) <- [ORD-NESTED-2]
+2026-12-08T23:17:52.398+05:30 TRACE 21516 --- [           main] org.hibernate.orm.jdbc.bind              : binding parameter (4:VARCHAR) <- [NESTED]
+2026-12-08T23:17:52.398+05:30 TRACE 21516 --- [           main] org.hibernate.orm.jdbc.bind              : binding parameter (5:BIGINT) <- [21]
+2026-12-08T23:17:52.399+05:30 DEBUG 21516 --- [           main] org.hibernate.SQL                        : insert into orders (created_at,customer_id,order_number,status,id) values (?,?,?,?,?)
+2026-12-08T23:17:52.399+05:30 TRACE 21516 --- [           main] org.hibernate.orm.jdbc.bind              : binding parameter (1:TIMESTAMP_UTC) <- [2026-12-08T17:47:52.299315Z]
+2026-12-08T23:17:52.399+05:30 TRACE 21516 --- [           main] org.hibernate.orm.jdbc.bind              : binding parameter (2:BIGINT) <- [1]
+2026-12-08T23:17:52.399+05:30 TRACE 21516 --- [           main] org.hibernate.orm.jdbc.bind              : binding parameter (3:VARCHAR) <- [ORD-NESTED-3]
+2026-12-08T23:17:52.399+05:30 TRACE 21516 --- [           main] org.hibernate.orm.jdbc.bind              : binding parameter (4:VARCHAR) <- [NESTED]
+2026-12-08T23:17:52.399+05:30 TRACE 21516 --- [           main] org.hibernate.orm.jdbc.bind              : binding parameter (5:BIGINT) <- [22]
+2026-12-08T23:17:52.399+05:30 DEBUG 21516 --- [           main] org.hibernate.SQL                        : insert into orders (created_at,customer_id,order_number,status,id) values (?,?,?,?,?)
+2026-12-08T23:17:52.399+05:30 TRACE 21516 --- [           main] org.hibernate.orm.jdbc.bind              : binding parameter (1:TIMESTAMP_UTC) <- [2026-12-08T17:47:52.299315Z]
+2026-12-08T23:17:52.399+05:30 TRACE 21516 --- [           main] org.hibernate.orm.jdbc.bind              : binding parameter (2:BIGINT) <- [1]
+2026-12-08T23:17:52.399+05:30 TRACE 21516 --- [           main] org.hibernate.orm.jdbc.bind              : binding parameter (3:VARCHAR) <- [ORD-NESTED-4]
+2026-12-08T23:17:52.399+05:30 TRACE 21516 --- [           main] org.hibernate.orm.jdbc.bind              : binding parameter (4:VARCHAR) <- [NESTED]
+2026-12-08T23:17:52.399+05:30 TRACE 21516 --- [           main] org.hibernate.orm.jdbc.bind              : binding parameter (5:BIGINT) <- [23]
+2026-12-08T23:17:52.400+05:30 DEBUG 21516 --- [           main] org.hibernate.SQL                        : insert into orders (created_at,customer_id,order_number,status,id) values (?,?,?,?,?)
+2026-12-08T23:17:52.400+05:30 TRACE 21516 --- [           main] org.hibernate.orm.jdbc.bind              : binding parameter (1:TIMESTAMP_UTC) <- [2026-12-08T17:47:52.300301200Z]
+2026-12-08T23:17:52.400+05:30 TRACE 21516 --- [           main] org.hibernate.orm.jdbc.bind              : binding parameter (2:BIGINT) <- [1]
+2026-12-08T23:17:52.400+05:30 TRACE 21516 --- [           main] org.hibernate.orm.jdbc.bind              : binding parameter (3:VARCHAR) <- [ORD-NESTED-5]
+2026-12-08T23:17:52.400+05:30 TRACE 21516 --- [           main] org.hibernate.orm.jdbc.bind              : binding parameter (4:VARCHAR) <- [NESTED]
+2026-12-08T23:17:52.400+05:30 TRACE 21516 --- [           main] org.hibernate.orm.jdbc.bind              : binding parameter (5:BIGINT) <- [24]
+2026-12-08T23:17:52.400+05:30 DEBUG 21516 --- [           main] org.hibernate.SQL                        : insert into orders (created_at,customer_id,order_number,status,id) values (?,?,?,?,?)
+2026-12-08T23:17:52.400+05:30 TRACE 21516 --- [           main] org.hibernate.orm.jdbc.bind              : binding parameter (1:TIMESTAMP_UTC) <- [2026-12-08T17:47:52.301977500Z]
+2026-12-08T23:17:52.400+05:30 TRACE 21516 --- [           main] org.hibernate.orm.jdbc.bind              : binding parameter (2:BIGINT) <- [1]
+2026-12-08T23:17:52.400+05:30 TRACE 21516 --- [           main] org.hibernate.orm.jdbc.bind              : binding parameter (3:VARCHAR) <- [ORD-NESTED-6]
+2026-12-08T23:17:52.400+05:30 TRACE 21516 --- [           main] org.hibernate.orm.jdbc.bind              : binding parameter (4:VARCHAR) <- [NESTED]
+2026-12-08T23:17:52.400+05:30 TRACE 21516 --- [           main] org.hibernate.orm.jdbc.bind              : binding parameter (5:BIGINT) <- [25]
+2026-12-08T23:17:52.406+05:30 DEBUG 21516 --- [           main] org.hibernate.SQL                        : insert into orders (created_at,customer_id,order_number,status,id) values (?,?,?,?,?)
+2026-12-08T23:17:52.406+05:30 TRACE 21516 --- [           main] org.hibernate.orm.jdbc.bind              : binding parameter (1:TIMESTAMP_UTC) <- [2026-12-08T17:47:52.301977500Z]
+2026-12-08T23:17:52.407+05:30 TRACE 21516 --- [           main] org.hibernate.orm.jdbc.bind              : binding parameter (2:BIGINT) <- [1]
+2026-12-08T23:17:52.407+05:30 TRACE 21516 --- [           main] org.hibernate.orm.jdbc.bind              : binding parameter (3:VARCHAR) <- [ORD-NESTED-7]
+2026-12-08T23:17:52.407+05:30 TRACE 21516 --- [           main] org.hibernate.orm.jdbc.bind              : binding parameter (4:VARCHAR) <- [NESTED]
+2026-12-08T23:17:52.407+05:30 TRACE 21516 --- [           main] org.hibernate.orm.jdbc.bind              : binding parameter (5:BIGINT) <- [26]
+2026-12-08T23:17:52.408+05:30 DEBUG 21516 --- [           main] org.hibernate.SQL                        : insert into order_item (order_id,product_id,quantity,unit_price,id) values (?,?,?,?,?)
+2026-12-08T23:17:52.409+05:30 TRACE 21516 --- [           main] org.hibernate.orm.jdbc.bind              : binding parameter (1:BIGINT) <- [1]
+2026-12-08T23:17:52.409+05:30 TRACE 21516 --- [           main] org.hibernate.orm.jdbc.bind              : binding parameter (2:BIGINT) <- [1]
+2026-12-08T23:17:52.409+05:30 TRACE 21516 --- [           main] org.hibernate.orm.jdbc.bind              : binding parameter (3:INTEGER) <- [2]
+2026-12-08T23:17:52.409+05:30 TRACE 21516 --- [           main] org.hibernate.orm.jdbc.bind              : binding parameter (4:NUMERIC) <- [19.99]
+2026-12-08T23:17:52.409+05:30 TRACE 21516 --- [           main] org.hibernate.orm.jdbc.bind              : binding parameter (5:BIGINT) <- [1]
+2026-12-08T23:17:52.409+05:30 DEBUG 21516 --- [           main] org.hibernate.SQL                        : insert into order_item (order_id,product_id,quantity,unit_price,id) values (?,?,?,?,?)
+2026-12-08T23:17:52.409+05:30 TRACE 21516 --- [           main] org.hibernate.orm.jdbc.bind              : binding parameter (1:BIGINT) <- [2]
+2026-12-08T23:17:52.409+05:30 TRACE 21516 --- [           main] org.hibernate.orm.jdbc.bind              : binding parameter (2:BIGINT) <- [2]
+2026-12-08T23:17:52.409+05:30 TRACE 21516 --- [           main] org.hibernate.orm.jdbc.bind              : binding parameter (3:INTEGER) <- [2]
+2026-12-08T23:17:52.409+05:30 TRACE 21516 --- [           main] org.hibernate.orm.jdbc.bind              : binding parameter (4:NUMERIC) <- [19.99]
+2026-12-08T23:17:52.409+05:30 TRACE 21516 --- [           main] org.hibernate.orm.jdbc.bind              : binding parameter (5:BIGINT) <- [2]
+2026-12-08T23:17:52.409+05:30 DEBUG 21516 --- [           main] org.hibernate.SQL                        : insert into order_item (order_id,product_id,quantity,unit_price,id) values (?,?,?,?,?)
+2026-12-08T23:17:52.409+05:30 TRACE 21516 --- [           main] org.hibernate.orm.jdbc.bind              : binding parameter (1:BIGINT) <- [3]
+2026-12-08T23:17:52.409+05:30 TRACE 21516 --- [           main] org.hibernate.orm.jdbc.bind              : binding parameter (2:BIGINT) <- [3]
+2026-12-08T23:17:52.409+05:30 TRACE 21516 --- [           main] org.hibernate.orm.jdbc.bind              : binding parameter (3:INTEGER) <- [2]
+2026-12-08T23:17:52.409+05:30 TRACE 21516 --- [           main] org.hibernate.orm.jdbc.bind              : binding parameter (4:NUMERIC) <- [19.99]
+2026-12-08T23:17:52.409+05:30 TRACE 21516 --- [           main] org.hibernate.orm.jdbc.bind              : binding parameter (5:BIGINT) <- [3]
+2026-12-08T23:17:52.409+05:30 DEBUG 21516 --- [           main] org.hibernate.SQL                        : insert into order_item (order_id,product_id,quantity,unit_price,id) values (?,?,?,?,?)
+2026-12-08T23:17:52.409+05:30 TRACE 21516 --- [           main] org.hibernate.orm.jdbc.bind              : binding parameter (1:BIGINT) <- [4]
+2026-12-08T23:17:52.409+05:30 TRACE 21516 --- [           main] org.hibernate.orm.jdbc.bind              : binding parameter (2:BIGINT) <- [4]
+2026-12-08T23:17:52.410+05:30 TRACE 21516 --- [           main] org.hibernate.orm.jdbc.bind              : binding parameter (3:INTEGER) <- [2]
+2026-12-08T23:17:52.410+05:30 TRACE 21516 --- [           main] org.hibernate.orm.jdbc.bind              : binding parameter (4:NUMERIC) <- [19.99]
+2026-12-08T23:17:52.410+05:30 TRACE 21516 --- [           main] org.hibernate.orm.jdbc.bind              : binding parameter (5:BIGINT) <- [4]
+2026-12-08T23:17:52.410+05:30 DEBUG 21516 --- [           main] org.hibernate.SQL                        : insert into order_item (order_id,product_id,quantity,unit_price,id) values (?,?,?,?,?)
+2026-12-08T23:17:52.410+05:30 TRACE 21516 --- [           main] org.hibernate.orm.jdbc.bind              : binding parameter (1:BIGINT) <- [5]
+2026-12-08T23:17:52.410+05:30 TRACE 21516 --- [           main] org.hibernate.orm.jdbc.bind              : binding parameter (2:BIGINT) <- [5]
+2026-12-08T23:17:52.410+05:30 TRACE 21516 --- [           main] org.hibernate.orm.jdbc.bind              : binding parameter (3:INTEGER) <- [2]
+2026-12-08T23:17:52.410+05:30 TRACE 21516 --- [           main] org.hibernate.orm.jdbc.bind              : binding parameter (4:NUMERIC) <- [19.99]
+2026-12-08T23:17:52.410+05:30 TRACE 21516 --- [           main] org.hibernate.orm.jdbc.bind              : binding parameter (5:BIGINT) <- [5]
+2026-12-08T23:17:52.410+05:30 DEBUG 21516 --- [           main] org.hibernate.SQL                        : insert into order_item (order_id,product_id,quantity,unit_price,id) values (?,?,?,?,?)
+2026-12-08T23:17:52.410+05:30 TRACE 21516 --- [           main] org.hibernate.orm.jdbc.bind              : binding parameter (1:BIGINT) <- [6]
+2026-12-08T23:17:52.410+05:30 TRACE 21516 --- [           main] org.hibernate.orm.jdbc.bind              : binding parameter (2:BIGINT) <- [6]
+2026-12-08T23:17:52.410+05:30 TRACE 21516 --- [           main] org.hibernate.orm.jdbc.bind              : binding parameter (3:INTEGER) <- [2]
+2026-12-08T23:17:52.410+05:30 TRACE 21516 --- [           main] org.hibernate.orm.jdbc.bind              : binding parameter (4:NUMERIC) <- [19.99]
+2026-12-08T23:17:52.410+05:30 TRACE 21516 --- [           main] org.hibernate.orm.jdbc.bind              : binding parameter (5:BIGINT) <- [6]
+2026-12-08T23:17:52.410+05:30 DEBUG 21516 --- [           main] org.hibernate.SQL                        : insert into order_item (order_id,product_id,quantity,unit_price,id) values (?,?,?,?,?)
+2026-12-08T23:17:52.410+05:30 TRACE 21516 --- [           main] org.hibernate.orm.jdbc.bind              : binding parameter (1:BIGINT) <- [7]
+2026-12-08T23:17:52.410+05:30 TRACE 21516 --- [           main] org.hibernate.orm.jdbc.bind              : binding parameter (2:BIGINT) <- [7]
+2026-12-08T23:17:52.410+05:30 TRACE 21516 --- [           main] org.hibernate.orm.jdbc.bind              : binding parameter (3:INTEGER) <- [2]
+2026-12-08T23:17:52.411+05:30 TRACE 21516 --- [           main] org.hibernate.orm.jdbc.bind              : binding parameter (4:NUMERIC) <- [19.99]
+2026-12-08T23:17:52.411+05:30 TRACE 21516 --- [           main] org.hibernate.orm.jdbc.bind              : binding parameter (5:BIGINT) <- [7]
+2026-12-08T23:17:52.411+05:30 DEBUG 21516 --- [           main] org.hibernate.SQL                        : insert into order_item (order_id,product_id,quantity,unit_price,id) values (?,?,?,?,?)
+2026-12-08T23:17:52.411+05:30 TRACE 21516 --- [           main] org.hibernate.orm.jdbc.bind              : binding parameter (1:BIGINT) <- [8]
+2026-12-08T23:17:52.411+05:30 TRACE 21516 --- [           main] org.hibernate.orm.jdbc.bind              : binding parameter (2:BIGINT) <- [8]
+2026-12-08T23:17:52.411+05:30 TRACE 21516 --- [           main] org.hibernate.orm.jdbc.bind              : binding parameter (3:INTEGER) <- [2]
+2026-12-08T23:17:52.411+05:30 TRACE 21516 --- [           main] org.hibernate.orm.jdbc.bind              : binding parameter (4:NUMERIC) <- [19.99]
+2026-12-08T23:17:52.411+05:30 TRACE 21516 --- [           main] org.hibernate.orm.jdbc.bind              : binding parameter (5:BIGINT) <- [8]
+2026-12-08T23:17:52.411+05:30 DEBUG 21516 --- [           main] org.hibernate.SQL                        : insert into order_item (order_id,product_id,quantity,unit_price,id) values (?,?,?,?,?)
+2026-12-08T23:17:52.411+05:30 TRACE 21516 --- [           main] org.hibernate.orm.jdbc.bind              : binding parameter (1:BIGINT) <- [9]
+2026-12-08T23:17:52.411+05:30 TRACE 21516 --- [           main] org.hibernate.orm.jdbc.bind              : binding parameter (2:BIGINT) <- [9]
+2026-12-08T23:17:52.411+05:30 TRACE 21516 --- [           main] org.hibernate.orm.jdbc.bind              : binding parameter (3:INTEGER) <- [2]
+2026-12-08T23:17:52.411+05:30 TRACE 21516 --- [           main] org.hibernate.orm.jdbc.bind              : binding parameter (4:NUMERIC) <- [19.99]
+2026-12-08T23:17:52.411+05:30 TRACE 21516 --- [           main] org.hibernate.orm.jdbc.bind              : binding parameter (5:BIGINT) <- [9]
+2026-12-08T23:17:52.411+05:30 DEBUG 21516 --- [           main] org.hibernate.SQL                        : insert into order_item (order_id,product_id,quantity,unit_price,id) values (?,?,?,?,?)
+2026-12-08T23:17:52.412+05:30 TRACE 21516 --- [           main] org.hibernate.orm.jdbc.bind              : binding parameter (1:BIGINT) <- [10]
+2026-12-08T23:17:52.412+05:30 TRACE 21516 --- [           main] org.hibernate.orm.jdbc.bind              : binding parameter (2:BIGINT) <- [10]
+2026-12-08T23:17:52.412+05:30 TRACE 21516 --- [           main] org.hibernate.orm.jdbc.bind              : binding parameter (3:INTEGER) <- [2]
+2026-12-08T23:17:52.412+05:30 TRACE 21516 --- [           main] org.hibernate.orm.jdbc.bind              : binding parameter (4:NUMERIC) <- [19.99]
+2026-12-08T23:17:52.412+05:30 TRACE 21516 --- [           main] org.hibernate.orm.jdbc.bind              : binding parameter (5:BIGINT) <- [10]
+2026-12-08T23:17:52.412+05:30 DEBUG 21516 --- [           main] org.hibernate.SQL                        : insert into order_item (order_id,product_id,quantity,unit_price,id) values (?,?,?,?,?)
+2026-12-08T23:17:52.412+05:30 TRACE 21516 --- [           main] org.hibernate.orm.jdbc.bind              : binding parameter (1:BIGINT) <- [19]
+2026-12-08T23:17:52.412+05:30 TRACE 21516 --- [           main] org.hibernate.orm.jdbc.bind              : binding parameter (2:BIGINT) <- [1]
+2026-12-08T23:17:52.412+05:30 TRACE 21516 --- [           main] org.hibernate.orm.jdbc.bind              : binding parameter (3:INTEGER) <- [1]
+2026-12-08T23:17:52.412+05:30 TRACE 21516 --- [           main] org.hibernate.orm.jdbc.bind              : binding parameter (4:NUMERIC) <- [9.99]
+2026-12-08T23:17:52.412+05:30 TRACE 21516 --- [           main] org.hibernate.orm.jdbc.bind              : binding parameter (5:BIGINT) <- [11]
+2026-12-08T23:17:52.412+05:30 DEBUG 21516 --- [           main] org.hibernate.SQL                        : insert into order_item (order_id,product_id,quantity,unit_price,id) values (?,?,?,?,?)
+2026-12-08T23:17:52.412+05:30 TRACE 21516 --- [           main] org.hibernate.orm.jdbc.bind              : binding parameter (1:BIGINT) <- [20]
+2026-12-08T23:17:52.412+05:30 TRACE 21516 --- [           main] org.hibernate.orm.jdbc.bind              : binding parameter (2:BIGINT) <- [2]
+2026-12-08T23:17:52.412+05:30 TRACE 21516 --- [           main] org.hibernate.orm.jdbc.bind              : binding parameter (3:INTEGER) <- [1]
+2026-12-08T23:17:52.412+05:30 TRACE 21516 --- [           main] org.hibernate.orm.jdbc.bind              : binding parameter (4:NUMERIC) <- [9.99]
+2026-12-08T23:17:52.412+05:30 TRACE 21516 --- [           main] org.hibernate.orm.jdbc.bind              : binding parameter (5:BIGINT) <- [12]
+2026-12-08T23:17:52.412+05:30 DEBUG 21516 --- [           main] org.hibernate.SQL                        : insert into order_item (order_id,product_id,quantity,unit_price,id) values (?,?,?,?,?)
+2026-12-08T23:17:52.412+05:30 TRACE 21516 --- [           main] org.hibernate.orm.jdbc.bind              : binding parameter (1:BIGINT) <- [21]
+2026-12-08T23:17:52.412+05:30 TRACE 21516 --- [           main] org.hibernate.orm.jdbc.bind              : binding parameter (2:BIGINT) <- [3]
+2026-12-08T23:17:52.412+05:30 TRACE 21516 --- [           main] org.hibernate.orm.jdbc.bind              : binding parameter (3:INTEGER) <- [1]
+2026-12-08T23:17:52.412+05:30 TRACE 21516 --- [           main] org.hibernate.orm.jdbc.bind              : binding parameter (4:NUMERIC) <- [9.99]
+2026-12-08T23:17:52.413+05:30 TRACE 21516 --- [           main] org.hibernate.orm.jdbc.bind              : binding parameter (5:BIGINT) <- [13]
+2026-12-08T23:17:52.413+05:30 DEBUG 21516 --- [           main] org.hibernate.SQL                        : insert into order_item (order_id,product_id,quantity,unit_price,id) values (?,?,?,?,?)
+2026-12-08T23:17:52.413+05:30 TRACE 21516 --- [           main] org.hibernate.orm.jdbc.bind              : binding parameter (1:BIGINT) <- [22]
+2026-12-08T23:17:52.413+05:30 TRACE 21516 --- [           main] org.hibernate.orm.jdbc.bind              : binding parameter (2:BIGINT) <- [4]
+2026-12-08T23:17:52.413+05:30 TRACE 21516 --- [           main] org.hibernate.orm.jdbc.bind              : binding parameter (3:INTEGER) <- [1]
+2026-12-08T23:17:52.413+05:30 TRACE 21516 --- [           main] org.hibernate.orm.jdbc.bind              : binding parameter (4:NUMERIC) <- [9.99]
+2026-12-08T23:17:52.413+05:30 TRACE 21516 --- [           main] org.hibernate.orm.jdbc.bind              : binding parameter (5:BIGINT) <- [14]
+2026-12-08T23:17:52.413+05:30 DEBUG 21516 --- [           main] org.hibernate.SQL                        : insert into order_item (order_id,product_id,quantity,unit_price,id) values (?,?,?,?,?)
+2026-12-08T23:17:52.413+05:30 TRACE 21516 --- [           main] org.hibernate.orm.jdbc.bind              : binding parameter (1:BIGINT) <- [23]
+2026-12-08T23:17:52.413+05:30 TRACE 21516 --- [           main] org.hibernate.orm.jdbc.bind              : binding parameter (2:BIGINT) <- [5]
+2026-12-08T23:17:52.413+05:30 TRACE 21516 --- [           main] org.hibernate.orm.jdbc.bind              : binding parameter (3:INTEGER) <- [1]
+2026-12-08T23:17:52.413+05:30 TRACE 21516 --- [           main] org.hibernate.orm.jdbc.bind              : binding parameter (4:NUMERIC) <- [9.99]
+2026-12-08T23:17:52.413+05:30 TRACE 21516 --- [           main] org.hibernate.orm.jdbc.bind              : binding parameter (5:BIGINT) <- [15]
+2026-12-08T23:17:52.413+05:30 DEBUG 21516 --- [           main] org.hibernate.SQL                        : insert into order_item (order_id,product_id,quantity,unit_price,id) values (?,?,?,?,?)
+2026-12-08T23:17:52.413+05:30 TRACE 21516 --- [           main] org.hibernate.orm.jdbc.bind              : binding parameter (1:BIGINT) <- [24]
+2026-12-08T23:17:52.413+05:30 TRACE 21516 --- [           main] org.hibernate.orm.jdbc.bind              : binding parameter (2:BIGINT) <- [6]
+2026-12-08T23:17:52.413+05:30 TRACE 21516 --- [           main] org.hibernate.orm.jdbc.bind              : binding parameter (3:INTEGER) <- [1]
+2026-12-08T23:17:52.413+05:30 TRACE 21516 --- [           main] org.hibernate.orm.jdbc.bind              : binding parameter (4:NUMERIC) <- [9.99]
+2026-12-08T23:17:52.413+05:30 TRACE 21516 --- [           main] org.hibernate.orm.jdbc.bind              : binding parameter (5:BIGINT) <- [16]
+2026-12-08T23:17:52.413+05:30 DEBUG 21516 --- [           main] org.hibernate.SQL                        : insert into order_item (order_id,product_id,quantity,unit_price,id) values (?,?,?,?,?)
+2026-12-08T23:17:52.413+05:30 TRACE 21516 --- [           main] org.hibernate.orm.jdbc.bind              : binding parameter (1:BIGINT) <- [25]
+2026-12-08T23:17:52.413+05:30 TRACE 21516 --- [           main] org.hibernate.orm.jdbc.bind              : binding parameter (2:BIGINT) <- [7]
+2026-12-08T23:17:52.413+05:30 TRACE 21516 --- [           main] org.hibernate.orm.jdbc.bind              : binding parameter (3:INTEGER) <- [1]
+2026-12-08T23:17:52.413+05:30 TRACE 21516 --- [           main] org.hibernate.orm.jdbc.bind              : binding parameter (4:NUMERIC) <- [9.99]
+2026-12-08T23:17:52.413+05:30 TRACE 21516 --- [           main] org.hibernate.orm.jdbc.bind              : binding parameter (5:BIGINT) <- [17]
+2026-12-08T23:17:52.413+05:30 DEBUG 21516 --- [           main] org.hibernate.SQL                        : insert into order_item (order_id,product_id,quantity,unit_price,id) values (?,?,?,?,?)
+2026-12-08T23:17:52.413+05:30 TRACE 21516 --- [           main] org.hibernate.orm.jdbc.bind              : binding parameter (1:BIGINT) <- [26]
+2026-12-08T23:17:52.414+05:30 TRACE 21516 --- [           main] org.hibernate.orm.jdbc.bind              : binding parameter (2:BIGINT) <- [8]
+2026-12-08T23:17:52.414+05:30 TRACE 21516 --- [           main] org.hibernate.orm.jdbc.bind              : binding parameter (3:INTEGER) <- [1]
+2026-12-08T23:17:52.414+05:30 TRACE 21516 --- [           main] org.hibernate.orm.jdbc.bind              : binding parameter (4:NUMERIC) <- [9.99]
+2026-12-08T23:17:52.414+05:30 TRACE 21516 --- [           main] org.hibernate.orm.jdbc.bind              : binding parameter (5:BIGINT) <- [18]
+2026-12-08T23:17:52.416+05:30 DEBUG 21516 --- [           main] org.hibernate.SQL                        : insert into order_tag (order_id,tag_name,id) values (?,?,?)
+2026-12-08T23:17:52.416+05:30 TRACE 21516 --- [           main] org.hibernate.orm.jdbc.bind              : binding parameter (1:BIGINT) <- [1]
+2026-12-08T23:17:52.416+05:30 TRACE 21516 --- [           main] org.hibernate.orm.jdbc.bind              : binding parameter (2:VARCHAR) <- [priority]
+2026-12-08T23:17:52.416+05:30 TRACE 21516 --- [           main] org.hibernate.orm.jdbc.bind              : binding parameter (3:BIGINT) <- [1]
+2026-12-08T23:17:52.416+05:30 DEBUG 21516 --- [           main] org.hibernate.SQL                        : insert into order_tag (order_id,tag_name,id) values (?,?,?)
+2026-12-08T23:17:52.416+05:30 TRACE 21516 --- [           main] org.hibernate.orm.jdbc.bind              : binding parameter (1:BIGINT) <- [2]
+2026-12-08T23:17:52.416+05:30 TRACE 21516 --- [           main] org.hibernate.orm.jdbc.bind              : binding parameter (2:VARCHAR) <- [priority]
+2026-12-08T23:17:52.416+05:30 TRACE 21516 --- [           main] org.hibernate.orm.jdbc.bind              : binding parameter (3:BIGINT) <- [2]
+2026-12-08T23:17:52.416+05:30 DEBUG 21516 --- [           main] org.hibernate.SQL                        : insert into order_tag (order_id,tag_name,id) values (?,?,?)
+2026-12-08T23:17:52.416+05:30 TRACE 21516 --- [           main] org.hibernate.orm.jdbc.bind              : binding parameter (1:BIGINT) <- [3]
+2026-12-08T23:17:52.416+05:30 TRACE 21516 --- [           main] org.hibernate.orm.jdbc.bind              : binding parameter (2:VARCHAR) <- [priority]
+2026-12-08T23:17:52.416+05:30 TRACE 21516 --- [           main] org.hibernate.orm.jdbc.bind              : binding parameter (3:BIGINT) <- [3]
+2026-12-08T23:17:52.417+05:30 DEBUG 21516 --- [           main] org.hibernate.SQL                        : insert into order_tag (order_id,tag_name,id) values (?,?,?)
+2026-12-08T23:17:52.417+05:30 TRACE 21516 --- [           main] org.hibernate.orm.jdbc.bind              : binding parameter (1:BIGINT) <- [4]
+2026-12-08T23:17:52.417+05:30 TRACE 21516 --- [           main] org.hibernate.orm.jdbc.bind              : binding parameter (2:VARCHAR) <- [priority]
+2026-12-08T23:17:52.417+05:30 TRACE 21516 --- [           main] org.hibernate.orm.jdbc.bind              : binding parameter (3:BIGINT) <- [4]
+2026-12-08T23:17:52.417+05:30 DEBUG 21516 --- [           main] org.hibernate.SQL                        : insert into order_tag (order_id,tag_name,id) values (?,?,?)
+2026-12-08T23:17:52.417+05:30 TRACE 21516 --- [           main] org.hibernate.orm.jdbc.bind              : binding parameter (1:BIGINT) <- [5]
+2026-12-08T23:17:52.417+05:30 TRACE 21516 --- [           main] org.hibernate.orm.jdbc.bind              : binding parameter (2:VARCHAR) <- [priority]
+2026-12-08T23:17:52.417+05:30 TRACE 21516 --- [           main] org.hibernate.orm.jdbc.bind              : binding parameter (3:BIGINT) <- [5]
+2026-12-08T23:17:52.417+05:30 DEBUG 21516 --- [           main] org.hibernate.SQL                        : insert into order_tag (order_id,tag_name,id) values (?,?,?)
+2026-12-08T23:17:52.417+05:30 TRACE 21516 --- [           main] org.hibernate.orm.jdbc.bind              : binding parameter (1:BIGINT) <- [6]
+2026-12-08T23:17:52.417+05:30 TRACE 21516 --- [           main] org.hibernate.orm.jdbc.bind              : binding parameter (2:VARCHAR) <- [priority]
+2026-12-08T23:17:52.417+05:30 TRACE 21516 --- [           main] org.hibernate.orm.jdbc.bind              : binding parameter (3:BIGINT) <- [6]
+2026-12-08T23:17:52.417+05:30 DEBUG 21516 --- [           main] org.hibernate.SQL                        : insert into order_tag (order_id,tag_name,id) values (?,?,?)
+2026-12-08T23:17:52.417+05:30 TRACE 21516 --- [           main] org.hibernate.orm.jdbc.bind              : binding parameter (1:BIGINT) <- [7]
+2026-12-08T23:17:52.417+05:30 TRACE 21516 --- [           main] org.hibernate.orm.jdbc.bind              : binding parameter (2:VARCHAR) <- [priority]
+2026-12-08T23:17:52.417+05:30 TRACE 21516 --- [           main] org.hibernate.orm.jdbc.bind              : binding parameter (3:BIGINT) <- [7]
+2026-12-08T23:17:52.417+05:30 DEBUG 21516 --- [           main] org.hibernate.SQL                        : insert into order_tag (order_id,tag_name,id) values (?,?,?)
+2026-12-08T23:17:52.417+05:30 TRACE 21516 --- [           main] org.hibernate.orm.jdbc.bind              : binding parameter (1:BIGINT) <- [8]
+2026-12-08T23:17:52.417+05:30 TRACE 21516 --- [           main] org.hibernate.orm.jdbc.bind              : binding parameter (2:VARCHAR) <- [priority]
+2026-12-08T23:17:52.417+05:30 TRACE 21516 --- [           main] org.hibernate.orm.jdbc.bind              : binding parameter (3:BIGINT) <- [8]
+2026-12-08T23:17:52.417+05:30 DEBUG 21516 --- [           main] org.hibernate.SQL                        : insert into order_tag (order_id,tag_name,id) values (?,?,?)
+2026-12-08T23:17:52.418+05:30 TRACE 21516 --- [           main] org.hibernate.orm.jdbc.bind              : binding parameter (1:BIGINT) <- [9]
+2026-12-08T23:17:52.418+05:30 TRACE 21516 --- [           main] org.hibernate.orm.jdbc.bind              : binding parameter (2:VARCHAR) <- [priority]
+2026-12-08T23:17:52.418+05:30 TRACE 21516 --- [           main] org.hibernate.orm.jdbc.bind              : binding parameter (3:BIGINT) <- [9]
+2026-12-08T23:17:52.418+05:30 DEBUG 21516 --- [           main] org.hibernate.SQL                        : insert into order_tag (order_id,tag_name,id) values (?,?,?)
+2026-12-08T23:17:52.418+05:30 TRACE 21516 --- [           main] org.hibernate.orm.jdbc.bind              : binding parameter (1:BIGINT) <- [10]
+2026-12-08T23:17:52.418+05:30 TRACE 21516 --- [           main] org.hibernate.orm.jdbc.bind              : binding parameter (2:VARCHAR) <- [priority]
+2026-12-08T23:17:52.418+05:30 TRACE 21516 --- [           main] org.hibernate.orm.jdbc.bind              : binding parameter (3:BIGINT) <- [10]
+2026-12-08T23:17:52.423+05:30 DEBUG 21516 --- [           main] org.hibernate.SQL                        : insert into customer_label (customer_id,label) values (?,?)
+2026-12-08T23:17:52.423+05:30 TRACE 21516 --- [           main] org.hibernate.orm.jdbc.bind              : binding parameter (1:BIGINT) <- [1]
+2026-12-08T23:17:52.423+05:30 TRACE 21516 --- [           main] org.hibernate.orm.jdbc.bind              : binding parameter (2:VARCHAR) <- [tier-0]
+2026-12-08T23:17:52.424+05:30 DEBUG 21516 --- [           main] org.hibernate.SQL                        : insert into customer_label (customer_id,label) values (?,?)
+2026-12-08T23:17:52.424+05:30 TRACE 21516 --- [           main] org.hibernate.orm.jdbc.bind              : binding parameter (1:BIGINT) <- [1]
+2026-12-08T23:17:52.424+05:30 TRACE 21516 --- [           main] org.hibernate.orm.jdbc.bind              : binding parameter (2:VARCHAR) <- [region-west]
+2026-12-08T23:17:52.424+05:30 DEBUG 21516 --- [           main] org.hibernate.SQL                        : insert into customer_label (customer_id,label) values (?,?)
+2026-12-08T23:17:52.425+05:30 TRACE 21516 --- [           main] org.hibernate.orm.jdbc.bind              : binding parameter (1:BIGINT) <- [2]
+2026-12-08T23:17:52.425+05:30 TRACE 21516 --- [           main] org.hibernate.orm.jdbc.bind              : binding parameter (2:VARCHAR) <- [tier-1]
+2026-12-08T23:17:52.425+05:30 DEBUG 21516 --- [           main] org.hibernate.SQL                        : insert into customer_label (customer_id,label) values (?,?)
+2026-12-08T23:17:52.425+05:30 TRACE 21516 --- [           main] org.hibernate.orm.jdbc.bind              : binding parameter (1:BIGINT) <- [2]
+2026-12-08T23:17:52.425+05:30 TRACE 21516 --- [           main] org.hibernate.orm.jdbc.bind              : binding parameter (2:VARCHAR) <- [region-west]
+2026-12-08T23:17:52.425+05:30 DEBUG 21516 --- [           main] org.hibernate.SQL                        : insert into customer_label (customer_id,label) values (?,?)
+2026-12-08T23:17:52.425+05:30 TRACE 21516 --- [           main] org.hibernate.orm.jdbc.bind              : binding parameter (1:BIGINT) <- [3]
+2026-12-08T23:17:52.425+05:30 TRACE 21516 --- [           main] org.hibernate.orm.jdbc.bind              : binding parameter (2:VARCHAR) <- [tier-2]
+2026-12-08T23:17:52.425+05:30 DEBUG 21516 --- [           main] org.hibernate.SQL                        : insert into customer_label (customer_id,label) values (?,?)
+2026-12-08T23:17:52.425+05:30 TRACE 21516 --- [           main] org.hibernate.orm.jdbc.bind              : binding parameter (1:BIGINT) <- [3]
+2026-12-08T23:17:52.425+05:30 TRACE 21516 --- [           main] org.hibernate.orm.jdbc.bind              : binding parameter (2:VARCHAR) <- [region-west]
+2026-12-08T23:17:52.425+05:30 DEBUG 21516 --- [           main] org.hibernate.SQL                        : insert into customer_label (customer_id,label) values (?,?)
+2026-12-08T23:17:52.425+05:30 TRACE 21516 --- [           main] org.hibernate.orm.jdbc.bind              : binding parameter (1:BIGINT) <- [4]
+2026-12-08T23:17:52.425+05:30 TRACE 21516 --- [           main] org.hibernate.orm.jdbc.bind              : binding parameter (2:VARCHAR) <- [tier-0]
+2026-12-08T23:17:52.425+05:30 DEBUG 21516 --- [           main] org.hibernate.SQL                        : insert into customer_label (customer_id,label) values (?,?)
+2026-12-08T23:17:52.425+05:30 TRACE 21516 --- [           main] org.hibernate.orm.jdbc.bind              : binding parameter (1:BIGINT) <- [4]
+2026-12-08T23:17:52.425+05:30 TRACE 21516 --- [           main] org.hibernate.orm.jdbc.bind              : binding parameter (2:VARCHAR) <- [region-west]
+2026-12-08T23:17:52.425+05:30 DEBUG 21516 --- [           main] org.hibernate.SQL                        : insert into customer_label (customer_id,label) values (?,?)
+2026-12-08T23:17:52.425+05:30 TRACE 21516 --- [           main] org.hibernate.orm.jdbc.bind              : binding parameter (1:BIGINT) <- [5]
+2026-12-08T23:17:52.425+05:30 TRACE 21516 --- [           main] org.hibernate.orm.jdbc.bind              : binding parameter (2:VARCHAR) <- [tier-1]
+2026-12-08T23:17:52.425+05:30 DEBUG 21516 --- [           main] org.hibernate.SQL                        : insert into customer_label (customer_id,label) values (?,?)
+2026-12-08T23:17:52.425+05:30 TRACE 21516 --- [           main] org.hibernate.orm.jdbc.bind              : binding parameter (1:BIGINT) <- [5]
+2026-12-08T23:17:52.425+05:30 TRACE 21516 --- [           main] org.hibernate.orm.jdbc.bind              : binding parameter (2:VARCHAR) <- [region-west]
+2026-12-08T23:17:52.425+05:30 DEBUG 21516 --- [           main] org.hibernate.SQL                        : insert into customer_label (customer_id,label) values (?,?)
+2026-12-08T23:17:52.425+05:30 TRACE 21516 --- [           main] org.hibernate.orm.jdbc.bind              : binding parameter (1:BIGINT) <- [6]
+2026-12-08T23:17:52.425+05:30 TRACE 21516 --- [           main] org.hibernate.orm.jdbc.bind              : binding parameter (2:VARCHAR) <- [tier-2]
+2026-12-08T23:17:52.425+05:30 DEBUG 21516 --- [           main] org.hibernate.SQL                        : insert into customer_label (customer_id,label) values (?,?)
+2026-12-08T23:17:52.425+05:30 TRACE 21516 --- [           main] org.hibernate.orm.jdbc.bind              : binding parameter (1:BIGINT) <- [6]
+2026-12-08T23:17:52.425+05:30 TRACE 21516 --- [           main] org.hibernate.orm.jdbc.bind              : binding parameter (2:VARCHAR) <- [region-west]
+2026-12-08T23:17:52.425+05:30 DEBUG 21516 --- [           main] org.hibernate.SQL                        : insert into customer_label (customer_id,label) values (?,?)
+2026-12-08T23:17:52.425+05:30 TRACE 21516 --- [           main] org.hibernate.orm.jdbc.bind              : binding parameter (1:BIGINT) <- [7]
+2026-12-08T23:17:52.425+05:30 TRACE 21516 --- [           main] org.hibernate.orm.jdbc.bind              : binding parameter (2:VARCHAR) <- [tier-0]
+2026-12-08T23:17:52.425+05:30 DEBUG 21516 --- [           main] org.hibernate.SQL                        : insert into customer_label (customer_id,label) values (?,?)
+2026-12-08T23:17:52.425+05:30 TRACE 21516 --- [           main] org.hibernate.orm.jdbc.bind              : binding parameter (1:BIGINT) <- [7]
+2026-12-08T23:17:52.425+05:30 TRACE 21516 --- [           main] org.hibernate.orm.jdbc.bind              : binding parameter (2:VARCHAR) <- [region-west]
+2026-12-08T23:17:52.425+05:30 DEBUG 21516 --- [           main] org.hibernate.SQL                        : insert into customer_label (customer_id,label) values (?,?)
+2026-12-08T23:17:52.425+05:30 TRACE 21516 --- [           main] org.hibernate.orm.jdbc.bind              : binding parameter (1:BIGINT) <- [8]
+2026-12-08T23:17:52.425+05:30 TRACE 21516 --- [           main] org.hibernate.orm.jdbc.bind              : binding parameter (2:VARCHAR) <- [tier-1]
+2026-12-08T23:17:52.425+05:30 DEBUG 21516 --- [           main] org.hibernate.SQL                        : insert into customer_label (customer_id,label) values (?,?)
+2026-12-08T23:17:52.425+05:30 TRACE 21516 --- [           main] org.hibernate.orm.jdbc.bind              : binding parameter (1:BIGINT) <- [8]
+2026-12-08T23:17:52.425+05:30 TRACE 21516 --- [           main] org.hibernate.orm.jdbc.bind              : binding parameter (2:VARCHAR) <- [region-west]
+2026-12-08T23:17:52.425+05:30 DEBUG 21516 --- [           main] org.hibernate.SQL                        : insert into customer_label (customer_id,label) values (?,?)
+2026-12-08T23:17:52.425+05:30 TRACE 21516 --- [           main] org.hibernate.orm.jdbc.bind              : binding parameter (1:BIGINT) <- [9]
+2026-12-08T23:17:52.425+05:30 TRACE 21516 --- [           main] org.hibernate.orm.jdbc.bind              : binding parameter (2:VARCHAR) <- [tier-2]
+2026-12-08T23:17:52.425+05:30 DEBUG 21516 --- [           main] org.hibernate.SQL                        : insert into customer_label (customer_id,label) values (?,?)
+2026-12-08T23:17:52.430+05:30 TRACE 21516 --- [           main] org.hibernate.orm.jdbc.bind              : binding parameter (1:BIGINT) <- [9]
+2026-12-08T23:17:52.431+05:30 TRACE 21516 --- [           main] org.hibernate.orm.jdbc.bind              : binding parameter (2:VARCHAR) <- [region-west]
+2026-12-08T23:17:52.431+05:30 DEBUG 21516 --- [           main] org.hibernate.SQL                        : insert into customer_label (customer_id,label) values (?,?)
+2026-12-08T23:17:52.431+05:30 TRACE 21516 --- [           main] org.hibernate.orm.jdbc.bind              : binding parameter (1:BIGINT) <- [10]
+2026-12-08T23:17:52.431+05:30 TRACE 21516 --- [           main] org.hibernate.orm.jdbc.bind              : binding parameter (2:VARCHAR) <- [tier-0]
+2026-12-08T23:17:52.431+05:30 DEBUG 21516 --- [           main] org.hibernate.SQL                        : insert into customer_label (customer_id,label) values (?,?)
+2026-12-08T23:17:52.431+05:30 TRACE 21516 --- [           main] org.hibernate.orm.jdbc.bind              : binding parameter (1:BIGINT) <- [10]
+2026-12-08T23:17:52.431+05:30 TRACE 21516 --- [           main] org.hibernate.orm.jdbc.bind              : binding parameter (2:VARCHAR) <- [region-west]
+2026-12-08T23:17:52.479+05:30  INFO 21516 --- [     req-col-n1] com.acme.orders.ScenarioRunner           : SCENARIO START collection_n_plus_one
+2026-12-08T23:17:52.631+05:30 DEBUG 21516 --- [     req-col-n1] org.hibernate.SQL                        : select o1_0.id,o1_0.created_at,o1_0.customer_id,o1_0.order_number,o1_0.status from orders o1_0 where o1_0.status=? fetch first ? rows only
+2026-12-08T23:17:52.631+05:30 TRACE 21516 --- [     req-col-n1] org.hibernate.orm.jdbc.bind              : binding parameter (1:VARCHAR) <- [OPEN]
+2026-12-08T23:17:52.632+05:30 TRACE 21516 --- [     req-col-n1] org.hibernate.orm.jdbc.bind              : binding parameter (2:INTEGER) <- [10]
+2026-12-08T23:17:52.706+05:30 DEBUG 21516 --- [     req-col-n1] org.hibernate.SQL                        : select c1_0.id,c1_0.email,c1_0.name from customer c1_0 where c1_0.id=?
+2026-12-08T23:17:52.707+05:30 TRACE 21516 --- [     req-col-n1] org.hibernate.orm.jdbc.bind              : binding parameter (1:BIGINT) <- [1]
+2026-12-08T23:17:52.711+05:30 DEBUG 21516 --- [     req-col-n1] org.hibernate.SQL                        : select cp1_0.id,cp1_0.customer_id,cp1_0.loyalty_tier from customer_profile cp1_0 where cp1_0.customer_id=?
+2026-12-08T23:17:52.711+05:30 TRACE 21516 --- [     req-col-n1] org.hibernate.orm.jdbc.bind              : binding parameter (1:BIGINT) <- [1]
+2026-12-08T23:17:52.732+05:30 DEBUG 21516 --- [     req-col-n1] org.hibernate.SQL                        : select count(o1_0.id) from orders o1_0 where o1_0.status=?
+2026-12-08T23:17:52.734+05:30 TRACE 21516 --- [     req-col-n1] org.hibernate.orm.jdbc.bind              : binding parameter (1:VARCHAR) <- [OPEN]
+2026-12-08T23:17:52.748+05:30 DEBUG 21516 --- [     req-col-n1] org.hibernate.SQL                        : select i1_0.order_id,i1_0.id,i1_0.product_id,i1_0.quantity,i1_0.unit_price from order_item i1_0 where i1_0.order_id in (?,?,?,?,?)
+2026-12-08T23:17:52.749+05:30 TRACE 21516 --- [     req-col-n1] org.hibernate.orm.jdbc.bind              : binding parameter (1:BIGINT) <- [1]
+2026-12-08T23:17:52.749+05:30 TRACE 21516 --- [     req-col-n1] org.hibernate.orm.jdbc.bind              : binding parameter (2:BIGINT) <- [2]
+2026-12-08T23:17:52.749+05:30 TRACE 21516 --- [     req-col-n1] org.hibernate.orm.jdbc.bind              : binding parameter (3:BIGINT) <- [3]
+2026-12-08T23:17:52.749+05:30 TRACE 21516 --- [     req-col-n1] org.hibernate.orm.jdbc.bind              : binding parameter (4:BIGINT) <- [4]
+2026-12-08T23:17:52.749+05:30 TRACE 21516 --- [     req-col-n1] org.hibernate.orm.jdbc.bind              : binding parameter (5:BIGINT) <- [5]
+2026-12-08T23:17:52.758+05:30 DEBUG 21516 --- [     req-col-n1] org.hibernate.SQL                        : select i1_0.order_id,i1_0.id,i1_0.product_id,i1_0.quantity,i1_0.unit_price from order_item i1_0 where i1_0.order_id in (?,?,?,?,?)
+2026-12-08T23:17:52.758+05:30 TRACE 21516 --- [     req-col-n1] org.hibernate.orm.jdbc.bind              : binding parameter (1:BIGINT) <- [6]
+2026-12-08T23:17:52.758+05:30 TRACE 21516 --- [     req-col-n1] org.hibernate.orm.jdbc.bind              : binding parameter (2:BIGINT) <- [7]
+2026-12-08T23:17:52.758+05:30 TRACE 21516 --- [     req-col-n1] org.hibernate.orm.jdbc.bind              : binding parameter (3:BIGINT) <- [8]
+2026-12-08T23:17:52.758+05:30 TRACE 21516 --- [     req-col-n1] org.hibernate.orm.jdbc.bind              : binding parameter (4:BIGINT) <- [9]
+2026-12-08T23:17:52.758+05:30 TRACE 21516 --- [     req-col-n1] org.hibernate.orm.jdbc.bind              : binding parameter (5:BIGINT) <- [10]
+2026-12-08T23:17:52.760+05:30  INFO 21516 --- [     req-col-n1] com.acme.orders.ScenarioRunner           : SCENARIO END collection_n_plus_one
+2026-12-08T23:17:52.789+05:30  INFO 21516 --- [   req-toone-n1] com.acme.orders.ScenarioRunner           : SCENARIO START to_one_n_plus_one
+2026-12-08T23:17:52.797+05:30 DEBUG 21516 --- [   req-toone-n1] org.hibernate.SQL                        : select o1_0.id,o1_0.created_at,o1_0.customer_id,o1_0.order_number,o1_0.status from orders o1_0 where o1_0.status=?
+2026-12-08T23:17:52.797+05:30 TRACE 21516 --- [   req-toone-n1] org.hibernate.orm.jdbc.bind              : binding parameter (1:VARCHAR) <- [TO_ONE]
+2026-12-08T23:17:52.817+05:30 DEBUG 21516 --- [   req-toone-n1] org.hibernate.SQL                        : select c1_0.id,c1_0.email,c1_0.name from customer c1_0 where c1_0.id in (?,?,?,?,?)
+2026-12-08T23:17:52.818+05:30 TRACE 21516 --- [   req-toone-n1] org.hibernate.orm.jdbc.bind              : binding parameter (1:BIGINT) <- [4]
+2026-12-08T23:17:52.818+05:30 TRACE 21516 --- [   req-toone-n1] org.hibernate.orm.jdbc.bind              : binding parameter (2:BIGINT) <- [6]
+2026-12-08T23:17:52.818+05:30 TRACE 21516 --- [   req-toone-n1] org.hibernate.orm.jdbc.bind              : binding parameter (3:BIGINT) <- [7]
+2026-12-08T23:17:52.818+05:30 TRACE 21516 --- [   req-toone-n1] org.hibernate.orm.jdbc.bind              : binding parameter (4:BIGINT) <- [8]
+2026-12-08T23:17:52.818+05:30 TRACE 21516 --- [   req-toone-n1] org.hibernate.orm.jdbc.bind              : binding parameter (5:BIGINT) <- [5]
+2026-12-08T23:17:52.819+05:30 DEBUG 21516 --- [   req-toone-n1] org.hibernate.SQL                        : select cp1_0.id,cp1_0.customer_id,cp1_0.loyalty_tier from customer_profile cp1_0 where cp1_0.customer_id=?
+2026-12-08T23:17:52.819+05:30 TRACE 21516 --- [   req-toone-n1] org.hibernate.orm.jdbc.bind              : binding parameter (1:BIGINT) <- [4]
+2026-12-08T23:17:52.820+05:30 DEBUG 21516 --- [   req-toone-n1] org.hibernate.SQL                        : select cp1_0.id,cp1_0.customer_id,cp1_0.loyalty_tier from customer_profile cp1_0 where cp1_0.customer_id=?
+2026-12-08T23:17:52.820+05:30 TRACE 21516 --- [   req-toone-n1] org.hibernate.orm.jdbc.bind              : binding parameter (1:BIGINT) <- [5]
+2026-12-08T23:17:52.821+05:30 DEBUG 21516 --- [   req-toone-n1] org.hibernate.SQL                        : select cp1_0.id,cp1_0.customer_id,cp1_0.loyalty_tier from customer_profile cp1_0 where cp1_0.customer_id=?
+2026-12-08T23:17:52.821+05:30 TRACE 21516 --- [   req-toone-n1] org.hibernate.orm.jdbc.bind              : binding parameter (1:BIGINT) <- [6]
+2026-12-08T23:17:52.822+05:30 DEBUG 21516 --- [   req-toone-n1] org.hibernate.SQL                        : select cp1_0.id,cp1_0.customer_id,cp1_0.loyalty_tier from customer_profile cp1_0 where cp1_0.customer_id=?
+2026-12-08T23:17:52.822+05:30 TRACE 21516 --- [   req-toone-n1] org.hibernate.orm.jdbc.bind              : binding parameter (1:BIGINT) <- [7]
+2026-12-08T23:17:52.822+05:30 DEBUG 21516 --- [   req-toone-n1] org.hibernate.SQL                        : select cp1_0.id,cp1_0.customer_id,cp1_0.loyalty_tier from customer_profile cp1_0 where cp1_0.customer_id=?
+2026-12-08T23:17:52.822+05:30 TRACE 21516 --- [   req-toone-n1] org.hibernate.orm.jdbc.bind              : binding parameter (1:BIGINT) <- [8]
+2026-12-08T23:17:52.824+05:30 DEBUG 21516 --- [   req-toone-n1] org.hibernate.SQL                        : select c1_0.id,c1_0.email,c1_0.name from customer c1_0 where c1_0.id in (?,?,?,?,?)
+2026-12-08T23:17:52.824+05:30 TRACE 21516 --- [   req-toone-n1] org.hibernate.orm.jdbc.bind              : binding parameter (1:BIGINT) <- [1]
+2026-12-08T23:17:52.824+05:30 TRACE 21516 --- [   req-toone-n1] org.hibernate.orm.jdbc.bind              : binding parameter (2:BIGINT) <- [2]
+2026-12-08T23:17:52.824+05:30 TRACE 21516 --- [   req-toone-n1] org.hibernate.orm.jdbc.bind              : binding parameter (3:BIGINT) <- [3]
+2026-12-08T23:17:52.824+05:30 TRACE 21516 --- [   req-toone-n1] org.hibernate.orm.jdbc.bind              : binding parameter (4:BIGINT) <- [null]
+2026-12-08T23:17:52.826+05:30 TRACE 21516 --- [   req-toone-n1] org.hibernate.orm.jdbc.bind              : binding parameter (5:BIGINT) <- [null]
+2026-12-08T23:17:52.827+05:30 DEBUG 21516 --- [   req-toone-n1] org.hibernate.SQL                        : select cp1_0.id,cp1_0.customer_id,cp1_0.loyalty_tier from customer_profile cp1_0 where cp1_0.customer_id=?
+2026-12-08T23:17:52.827+05:30 TRACE 21516 --- [   req-toone-n1] org.hibernate.orm.jdbc.bind              : binding parameter (1:BIGINT) <- [1]
+2026-12-08T23:17:52.828+05:30 DEBUG 21516 --- [   req-toone-n1] org.hibernate.SQL                        : select cp1_0.id,cp1_0.customer_id,cp1_0.loyalty_tier from customer_profile cp1_0 where cp1_0.customer_id=?
+2026-12-08T23:17:52.828+05:30 TRACE 21516 --- [   req-toone-n1] org.hibernate.orm.jdbc.bind              : binding parameter (1:BIGINT) <- [2]
+2026-12-08T23:17:52.828+05:30 DEBUG 21516 --- [   req-toone-n1] org.hibernate.SQL                        : select cp1_0.id,cp1_0.customer_id,cp1_0.loyalty_tier from customer_profile cp1_0 where cp1_0.customer_id=?
+2026-12-08T23:17:52.829+05:30 TRACE 21516 --- [   req-toone-n1] org.hibernate.orm.jdbc.bind              : binding parameter (1:BIGINT) <- [3]
+2026-12-08T23:17:52.830+05:30  INFO 21516 --- [   req-toone-n1] com.acme.orders.ScenarioRunner           : SCENARIO END to_one_n_plus_one
+2026-12-08T23:17:52.840+05:30  INFO 21516 --- [  req-nested-n1] com.acme.orders.ScenarioRunner           : SCENARIO START nested_n_plus_one
+2026-12-08T23:17:52.841+05:30 DEBUG 21516 --- [  req-nested-n1] org.hibernate.SQL                        : select o1_0.id,o1_0.created_at,o1_0.customer_id,o1_0.order_number,o1_0.status from orders o1_0 where o1_0.status=?
+2026-12-08T23:17:52.850+05:30 TRACE 21516 --- [  req-nested-n1] org.hibernate.orm.jdbc.bind              : binding parameter (1:VARCHAR) <- [NESTED]
+2026-12-08T23:17:52.852+05:30 DEBUG 21516 --- [  req-nested-n1] org.hibernate.SQL                        : select c1_0.id,c1_0.email,c1_0.name from customer c1_0 where c1_0.id=?
+2026-12-08T23:17:52.852+05:30 TRACE 21516 --- [  req-nested-n1] org.hibernate.orm.jdbc.bind              : binding parameter (1:BIGINT) <- [1]
+2026-12-08T23:17:52.852+05:30 DEBUG 21516 --- [  req-nested-n1] org.hibernate.SQL                        : select cp1_0.id,cp1_0.customer_id,cp1_0.loyalty_tier from customer_profile cp1_0 where cp1_0.customer_id=?
+2026-12-08T23:17:52.853+05:30 TRACE 21516 --- [  req-nested-n1] org.hibernate.orm.jdbc.bind              : binding parameter (1:BIGINT) <- [1]
+2026-12-08T23:17:52.854+05:30 DEBUG 21516 --- [  req-nested-n1] org.hibernate.SQL                        : select i1_0.order_id,i1_0.id,i1_0.product_id,i1_0.quantity,i1_0.unit_price from order_item i1_0 where i1_0.order_id in (?,?,?,?,?)
+2026-12-08T23:17:52.854+05:30 TRACE 21516 --- [  req-nested-n1] org.hibernate.orm.jdbc.bind              : binding parameter (1:BIGINT) <- [19]
+2026-12-08T23:17:52.854+05:30 TRACE 21516 --- [  req-nested-n1] org.hibernate.orm.jdbc.bind              : binding parameter (2:BIGINT) <- [20]
+2026-12-08T23:17:52.854+05:30 TRACE 21516 --- [  req-nested-n1] org.hibernate.orm.jdbc.bind              : binding parameter (3:BIGINT) <- [21]
+2026-12-08T23:17:52.854+05:30 TRACE 21516 --- [  req-nested-n1] org.hibernate.orm.jdbc.bind              : binding parameter (4:BIGINT) <- [22]
+2026-12-08T23:17:52.854+05:30 TRACE 21516 --- [  req-nested-n1] org.hibernate.orm.jdbc.bind              : binding parameter (5:BIGINT) <- [23]
+2026-12-08T23:17:52.855+05:30 DEBUG 21516 --- [  req-nested-n1] org.hibernate.SQL                        : select p1_0.id,p1_0.name,p1_0.price,p1_0.sku from product p1_0 where p1_0.id in (?,?,?,?,?)
+2026-12-08T23:17:52.856+05:30 TRACE 21516 --- [  req-nested-n1] org.hibernate.orm.jdbc.bind              : binding parameter (1:BIGINT) <- [1]
+2026-12-08T23:17:52.856+05:30 TRACE 21516 --- [  req-nested-n1] org.hibernate.orm.jdbc.bind              : binding parameter (2:BIGINT) <- [2]
+2026-12-08T23:17:52.856+05:30 TRACE 21516 --- [  req-nested-n1] org.hibernate.orm.jdbc.bind              : binding parameter (3:BIGINT) <- [3]
+2026-12-08T23:17:52.856+05:30 TRACE 21516 --- [  req-nested-n1] org.hibernate.orm.jdbc.bind              : binding parameter (4:BIGINT) <- [4]
+2026-12-08T23:17:52.856+05:30 TRACE 21516 --- [  req-nested-n1] org.hibernate.orm.jdbc.bind              : binding parameter (5:BIGINT) <- [5]
+2026-12-08T23:17:52.858+05:30 DEBUG 21516 --- [  req-nested-n1] org.hibernate.SQL                        : select i1_0.order_id,i1_0.id,i1_0.product_id,i1_0.quantity,i1_0.unit_price from order_item i1_0 where i1_0.order_id in (?,?,?,?,?)
+2026-12-08T23:17:52.858+05:30 TRACE 21516 --- [  req-nested-n1] org.hibernate.orm.jdbc.bind              : binding parameter (1:BIGINT) <- [24]
+2026-12-08T23:17:52.858+05:30 TRACE 21516 --- [  req-nested-n1] org.hibernate.orm.jdbc.bind              : binding parameter (2:BIGINT) <- [25]
+2026-12-08T23:17:52.858+05:30 TRACE 21516 --- [  req-nested-n1] org.hibernate.orm.jdbc.bind              : binding parameter (3:BIGINT) <- [26]
+2026-12-08T23:17:52.858+05:30 TRACE 21516 --- [  req-nested-n1] org.hibernate.orm.jdbc.bind              : binding parameter (4:BIGINT) <- [null]
+2026-12-08T23:17:52.858+05:30 TRACE 21516 --- [  req-nested-n1] org.hibernate.orm.jdbc.bind              : binding parameter (5:BIGINT) <- [null]
+2026-12-08T23:17:52.859+05:30 DEBUG 21516 --- [  req-nested-n1] org.hibernate.SQL                        : select p1_0.id,p1_0.name,p1_0.price,p1_0.sku from product p1_0 where p1_0.id in (?,?,?,?,?)
+2026-12-08T23:17:52.859+05:30 TRACE 21516 --- [  req-nested-n1] org.hibernate.orm.jdbc.bind              : binding parameter (1:BIGINT) <- [6]
+2026-12-08T23:17:52.859+05:30 TRACE 21516 --- [  req-nested-n1] org.hibernate.orm.jdbc.bind              : binding parameter (2:BIGINT) <- [7]
+2026-12-08T23:17:52.859+05:30 TRACE 21516 --- [  req-nested-n1] org.hibernate.orm.jdbc.bind              : binding parameter (3:BIGINT) <- [8]
+2026-12-08T23:17:52.859+05:30 TRACE 21516 --- [  req-nested-n1] org.hibernate.orm.jdbc.bind              : binding parameter (4:BIGINT) <- [null]
+2026-12-08T23:17:52.859+05:30 TRACE 21516 --- [  req-nested-n1] org.hibernate.orm.jdbc.bind              : binding parameter (5:BIGINT) <- [null]
+2026-12-08T23:17:52.860+05:30  INFO 21516 --- [  req-nested-n1] com.acme.orders.ScenarioRunner           : SCENARIO END nested_n_plus_one
+2026-12-08T23:17:52.867+05:30  INFO 21516 --- [   req-inv-1to1] com.acme.orders.ScenarioRunner           : SCENARIO START inverse_one_to_one
+2026-12-08T23:17:52.873+05:30 DEBUG 21516 --- [   req-inv-1to1] org.hibernate.SQL                        : select c1_0.id,c1_0.email,c1_0.name from customer c1_0
+2026-12-08T23:17:52.874+05:30 DEBUG 21516 --- [   req-inv-1to1] org.hibernate.SQL                        : select cp1_0.id,cp1_0.customer_id,cp1_0.loyalty_tier from customer_profile cp1_0 where cp1_0.customer_id=?
+2026-12-08T23:17:52.874+05:30 TRACE 21516 --- [   req-inv-1to1] org.hibernate.orm.jdbc.bind              : binding parameter (1:BIGINT) <- [1]
+2026-12-08T23:17:52.875+05:30 DEBUG 21516 --- [   req-inv-1to1] org.hibernate.SQL                        : select cp1_0.id,cp1_0.customer_id,cp1_0.loyalty_tier from customer_profile cp1_0 where cp1_0.customer_id=?
+2026-12-08T23:17:52.875+05:30 TRACE 21516 --- [   req-inv-1to1] org.hibernate.orm.jdbc.bind              : binding parameter (1:BIGINT) <- [2]
+2026-12-08T23:17:52.876+05:30 DEBUG 21516 --- [   req-inv-1to1] org.hibernate.SQL                        : select cp1_0.id,cp1_0.customer_id,cp1_0.loyalty_tier from customer_profile cp1_0 where cp1_0.customer_id=?
+2026-12-08T23:17:52.876+05:30 TRACE 21516 --- [   req-inv-1to1] org.hibernate.orm.jdbc.bind              : binding parameter (1:BIGINT) <- [3]
+2026-12-08T23:17:52.877+05:30 DEBUG 21516 --- [   req-inv-1to1] org.hibernate.SQL                        : select cp1_0.id,cp1_0.customer_id,cp1_0.loyalty_tier from customer_profile cp1_0 where cp1_0.customer_id=?
+2026-12-08T23:17:52.877+05:30 TRACE 21516 --- [   req-inv-1to1] org.hibernate.orm.jdbc.bind              : binding parameter (1:BIGINT) <- [4]
+2026-12-08T23:17:52.878+05:30 DEBUG 21516 --- [   req-inv-1to1] org.hibernate.SQL                        : select cp1_0.id,cp1_0.customer_id,cp1_0.loyalty_tier from customer_profile cp1_0 where cp1_0.customer_id=?
+2026-12-08T23:17:52.878+05:30 TRACE 21516 --- [   req-inv-1to1] org.hibernate.orm.jdbc.bind              : binding parameter (1:BIGINT) <- [5]
+2026-12-08T23:17:52.878+05:30 DEBUG 21516 --- [   req-inv-1to1] org.hibernate.SQL                        : select cp1_0.id,cp1_0.customer_id,cp1_0.loyalty_tier from customer_profile cp1_0 where cp1_0.customer_id=?
+2026-12-08T23:17:52.878+05:30 TRACE 21516 --- [   req-inv-1to1] org.hibernate.orm.jdbc.bind              : binding parameter (1:BIGINT) <- [6]
+2026-12-08T23:17:52.879+05:30 DEBUG 21516 --- [   req-inv-1to1] org.hibernate.SQL                        : select cp1_0.id,cp1_0.customer_id,cp1_0.loyalty_tier from customer_profile cp1_0 where cp1_0.customer_id=?
+2026-12-08T23:17:52.879+05:30 TRACE 21516 --- [   req-inv-1to1] org.hibernate.orm.jdbc.bind              : binding parameter (1:BIGINT) <- [7]
+2026-12-08T23:17:52.879+05:30 DEBUG 21516 --- [   req-inv-1to1] org.hibernate.SQL                        : select cp1_0.id,cp1_0.customer_id,cp1_0.loyalty_tier from customer_profile cp1_0 where cp1_0.customer_id=?
+2026-12-08T23:17:52.879+05:30 TRACE 21516 --- [   req-inv-1to1] org.hibernate.orm.jdbc.bind              : binding parameter (1:BIGINT) <- [8]
+2026-12-08T23:17:52.880+05:30 DEBUG 21516 --- [   req-inv-1to1] org.hibernate.SQL                        : select cp1_0.id,cp1_0.customer_id,cp1_0.loyalty_tier from customer_profile cp1_0 where cp1_0.customer_id=?
+2026-12-08T23:17:52.880+05:30 TRACE 21516 --- [   req-inv-1to1] org.hibernate.orm.jdbc.bind              : binding parameter (1:BIGINT) <- [9]
+2026-12-08T23:17:52.880+05:30 DEBUG 21516 --- [   req-inv-1to1] org.hibernate.SQL                        : select cp1_0.id,cp1_0.customer_id,cp1_0.loyalty_tier from customer_profile cp1_0 where cp1_0.customer_id=?
+2026-12-08T23:17:52.881+05:30 TRACE 21516 --- [   req-inv-1to1] org.hibernate.orm.jdbc.bind              : binding parameter (1:BIGINT) <- [10]
+2026-12-08T23:17:52.882+05:30  INFO 21516 --- [   req-inv-1to1] com.acme.orders.ScenarioRunner           : SCENARIO END inverse_one_to_one
+2026-12-08T23:17:52.906+05:30  INFO 21516 --- [    req-elem-n1] com.acme.orders.ScenarioRunner           : SCENARIO START element_collection_n_plus_one
+2026-12-08T23:17:52.915+05:30 DEBUG 21516 --- [    req-elem-n1] org.hibernate.SQL                        : select c1_0.id,c1_0.email,c1_0.name from customer c1_0
+2026-12-08T23:17:52.918+05:30 DEBUG 21516 --- [    req-elem-n1] org.hibernate.SQL                        : select cp1_0.id,cp1_0.customer_id,cp1_0.loyalty_tier from customer_profile cp1_0 where cp1_0.customer_id=?
+2026-12-08T23:17:52.918+05:30 TRACE 21516 --- [    req-elem-n1] org.hibernate.orm.jdbc.bind              : binding parameter (1:BIGINT) <- [1]
+2026-12-08T23:17:52.919+05:30 DEBUG 21516 --- [    req-elem-n1] org.hibernate.SQL                        : select cp1_0.id,cp1_0.customer_id,cp1_0.loyalty_tier from customer_profile cp1_0 where cp1_0.customer_id=?
+2026-12-08T23:17:52.919+05:30 TRACE 21516 --- [    req-elem-n1] org.hibernate.orm.jdbc.bind              : binding parameter (1:BIGINT) <- [2]
+2026-12-08T23:17:52.920+05:30 DEBUG 21516 --- [    req-elem-n1] org.hibernate.SQL                        : select cp1_0.id,cp1_0.customer_id,cp1_0.loyalty_tier from customer_profile cp1_0 where cp1_0.customer_id=?
+2026-12-08T23:17:52.920+05:30 TRACE 21516 --- [    req-elem-n1] org.hibernate.orm.jdbc.bind              : binding parameter (1:BIGINT) <- [3]
+2026-12-08T23:17:52.921+05:30 DEBUG 21516 --- [    req-elem-n1] org.hibernate.SQL                        : select cp1_0.id,cp1_0.customer_id,cp1_0.loyalty_tier from customer_profile cp1_0 where cp1_0.customer_id=?
+2026-12-08T23:17:52.921+05:30 TRACE 21516 --- [    req-elem-n1] org.hibernate.orm.jdbc.bind              : binding parameter (1:BIGINT) <- [4]
+2026-12-08T23:17:52.921+05:30 DEBUG 21516 --- [    req-elem-n1] org.hibernate.SQL                        : select cp1_0.id,cp1_0.customer_id,cp1_0.loyalty_tier from customer_profile cp1_0 where cp1_0.customer_id=?
+2026-12-08T23:17:52.922+05:30 TRACE 21516 --- [    req-elem-n1] org.hibernate.orm.jdbc.bind              : binding parameter (1:BIGINT) <- [5]
+2026-12-08T23:17:52.922+05:30 DEBUG 21516 --- [    req-elem-n1] org.hibernate.SQL                        : select cp1_0.id,cp1_0.customer_id,cp1_0.loyalty_tier from customer_profile cp1_0 where cp1_0.customer_id=?
+2026-12-08T23:17:52.923+05:30 TRACE 21516 --- [    req-elem-n1] org.hibernate.orm.jdbc.bind              : binding parameter (1:BIGINT) <- [6]
+2026-12-08T23:17:52.923+05:30 DEBUG 21516 --- [    req-elem-n1] org.hibernate.SQL                        : select cp1_0.id,cp1_0.customer_id,cp1_0.loyalty_tier from customer_profile cp1_0 where cp1_0.customer_id=?
+2026-12-08T23:17:52.923+05:30 TRACE 21516 --- [    req-elem-n1] org.hibernate.orm.jdbc.bind              : binding parameter (1:BIGINT) <- [7]
+2026-12-08T23:17:52.924+05:30 DEBUG 21516 --- [    req-elem-n1] org.hibernate.SQL                        : select cp1_0.id,cp1_0.customer_id,cp1_0.loyalty_tier from customer_profile cp1_0 where cp1_0.customer_id=?
+2026-12-08T23:17:52.924+05:30 TRACE 21516 --- [    req-elem-n1] org.hibernate.orm.jdbc.bind              : binding parameter (1:BIGINT) <- [8]
+2026-12-08T23:17:52.925+05:30 DEBUG 21516 --- [    req-elem-n1] org.hibernate.SQL                        : select cp1_0.id,cp1_0.customer_id,cp1_0.loyalty_tier from customer_profile cp1_0 where cp1_0.customer_id=?
+2026-12-08T23:17:52.925+05:30 TRACE 21516 --- [    req-elem-n1] org.hibernate.orm.jdbc.bind              : binding parameter (1:BIGINT) <- [9]
+2026-12-08T23:17:52.926+05:30 DEBUG 21516 --- [    req-elem-n1] org.hibernate.SQL                        : select cp1_0.id,cp1_0.customer_id,cp1_0.loyalty_tier from customer_profile cp1_0 where cp1_0.customer_id=?
+2026-12-08T23:17:52.926+05:30 TRACE 21516 --- [    req-elem-n1] org.hibernate.orm.jdbc.bind              : binding parameter (1:BIGINT) <- [10]
+2026-12-08T23:17:52.927+05:30 DEBUG 21516 --- [    req-elem-n1] org.hibernate.SQL                        : select l1_0.customer_id,l1_0.label from customer_label l1_0 where l1_0.customer_id in (?,?,?,?,?)
+2026-12-08T23:17:52.928+05:30 TRACE 21516 --- [    req-elem-n1] org.hibernate.orm.jdbc.bind              : binding parameter (1:BIGINT) <- [1]
+2026-12-08T23:17:52.928+05:30 TRACE 21516 --- [    req-elem-n1] org.hibernate.orm.jdbc.bind              : binding parameter (2:BIGINT) <- [2]
+2026-12-08T23:17:52.928+05:30 TRACE 21516 --- [    req-elem-n1] org.hibernate.orm.jdbc.bind              : binding parameter (3:BIGINT) <- [3]
+2026-12-08T23:17:52.928+05:30 TRACE 21516 --- [    req-elem-n1] org.hibernate.orm.jdbc.bind              : binding parameter (4:BIGINT) <- [4]
+2026-12-08T23:17:52.928+05:30 TRACE 21516 --- [    req-elem-n1] org.hibernate.orm.jdbc.bind              : binding parameter (5:BIGINT) <- [5]
+2026-12-08T23:17:52.929+05:30 DEBUG 21516 --- [    req-elem-n1] org.hibernate.SQL                        : select l1_0.customer_id,l1_0.label from customer_label l1_0 where l1_0.customer_id in (?,?,?,?,?)
+2026-12-08T23:17:52.929+05:30 TRACE 21516 --- [    req-elem-n1] org.hibernate.orm.jdbc.bind              : binding parameter (1:BIGINT) <- [6]
+2026-12-08T23:17:52.929+05:30 TRACE 21516 --- [    req-elem-n1] org.hibernate.orm.jdbc.bind              : binding parameter (2:BIGINT) <- [7]
+2026-12-08T23:17:52.929+05:30 TRACE 21516 --- [    req-elem-n1] org.hibernate.orm.jdbc.bind              : binding parameter (3:BIGINT) <- [8]
+2026-12-08T23:17:52.929+05:30 TRACE 21516 --- [    req-elem-n1] org.hibernate.orm.jdbc.bind              : binding parameter (4:BIGINT) <- [9]
+2026-12-08T23:17:52.929+05:30 TRACE 21516 --- [    req-elem-n1] org.hibernate.orm.jdbc.bind              : binding parameter (5:BIGINT) <- [10]
+2026-12-08T23:17:52.930+05:30  INFO 21516 --- [    req-elem-n1] com.acme.orders.ScenarioRunner           : SCENARIO END element_collection_n_plus_one
+2026-12-08T23:17:52.950+05:30  INFO 21516 --- [   req-paged-jf] com.acme.orders.ScenarioRunner           : SCENARIO START paged_collection_fetch
+2026-12-08T23:17:52.967+05:30  WARN 21516 --- [   req-paged-jf] org.hibernate.orm.query                  : HHH90003004: firstResult/maxResults specified with collection fetch; applying in memory
+2026-12-08T23:17:52.975+05:30 DEBUG 21516 --- [   req-paged-jf] org.hibernate.SQL                        : select o1_0.id,o1_0.created_at,o1_0.customer_id,i1_0.order_id,i1_0.id,i1_0.product_id,i1_0.quantity,i1_0.unit_price,o1_0.order_number,o1_0.status from orders o1_0 join order_item i1_0 on o1_0.id=i1_0.order_id where o1_0.status=?
+2026-12-08T23:17:52.976+05:30 TRACE 21516 --- [   req-paged-jf] org.hibernate.orm.jdbc.bind              : binding parameter (1:VARCHAR) <- [OPEN]
+2026-12-08T23:17:52.995+05:30 DEBUG 21516 --- [   req-paged-jf] org.hibernate.SQL                        : select c1_0.id,c1_0.email,c1_0.name from customer c1_0 where c1_0.id=?
+2026-12-08T23:17:52.996+05:30 TRACE 21516 --- [   req-paged-jf] org.hibernate.orm.jdbc.bind              : binding parameter (1:BIGINT) <- [1]
+2026-12-08T23:17:52.996+05:30 DEBUG 21516 --- [   req-paged-jf] org.hibernate.SQL                        : select cp1_0.id,cp1_0.customer_id,cp1_0.loyalty_tier from customer_profile cp1_0 where cp1_0.customer_id=?
+2026-12-08T23:17:52.996+05:30 TRACE 21516 --- [   req-paged-jf] org.hibernate.orm.jdbc.bind              : binding parameter (1:BIGINT) <- [1]
+2026-12-08T23:17:53.005+05:30 DEBUG 21516 --- [   req-paged-jf] org.hibernate.SQL                        : select count(o1_0.id) from orders o1_0 where o1_0.status=?
+2026-12-08T23:17:53.006+05:30 TRACE 21516 --- [   req-paged-jf] org.hibernate.orm.jdbc.bind              : binding parameter (1:VARCHAR) <- [OPEN]
+2026-12-08T23:17:53.039+05:30  WARN 21516 --- [   req-paged-jf] com.acme.orders.ScenarioService          : Caught expected two-bag exception: org.hibernate.loader.MultipleBagFetchException: cannot simultaneously fetch multiple bags: [com.acme.orders.entity.Order.items, com.acme.orders.entity.Order.tags]
+2026-12-08T23:17:53.040+05:30  INFO 21516 --- [   req-paged-jf] com.acme.orders.ScenarioRunner           : SCENARIO END paged_collection_fetch
+2026-12-08T23:17:53.062+05:30  INFO 21516 --- [   req-eg-fixed] com.acme.orders.ScenarioRunner           : SCENARIO START entity_graph_fixed
+2026-12-08T23:17:53.085+05:30 DEBUG 21516 --- [   req-eg-fixed] org.hibernate.SQL                        : select o1_0.id,o1_0.created_at,o1_0.customer_id,c1_0.id,c1_0.email,c1_0.name,i1_0.order_id,i1_0.id,i1_0.product_id,i1_0.quantity,i1_0.unit_price,o1_0.order_number,o1_0.status from orders o1_0 join customer c1_0 on c1_0.id=o1_0.customer_id left join order_item i1_0 on o1_0.id=i1_0.order_id where o1_0.status=?
+2026-12-08T23:17:53.085+05:30 TRACE 21516 --- [   req-eg-fixed] org.hibernate.orm.jdbc.bind              : binding parameter (1:VARCHAR) <- [OPEN]
+2026-12-08T23:17:53.088+05:30 DEBUG 21516 --- [   req-eg-fixed] org.hibernate.SQL                        : select cp1_0.id,cp1_0.customer_id,cp1_0.loyalty_tier from customer_profile cp1_0 where cp1_0.customer_id=?
+2026-12-08T23:17:53.088+05:30 TRACE 21516 --- [   req-eg-fixed] org.hibernate.orm.jdbc.bind              : binding parameter (1:BIGINT) <- [1]
+2026-12-08T23:17:53.092+05:30  INFO 21516 --- [   req-eg-fixed] com.acme.orders.ScenarioRunner           : SCENARIO END entity_graph_fixed
+2026-12-08T23:17:53.111+05:30  INFO 21516 --- [    req-rep-qry] com.acme.orders.ScenarioRunner           : SCENARIO START repeated_identical_query
+2026-12-08T23:17:53.118+05:30 DEBUG 21516 --- [    req-rep-qry] org.hibernate.SQL                        : select o1_0.id,o1_0.created_at,o1_0.customer_id,o1_0.order_number,o1_0.status from orders o1_0 where o1_0.order_number=?
+2026-12-08T23:17:53.119+05:30 TRACE 21516 --- [    req-rep-qry] org.hibernate.orm.jdbc.bind              : binding parameter (1:VARCHAR) <- [ORD-OPEN-0]
+2026-12-08T23:17:53.120+05:30 DEBUG 21516 --- [    req-rep-qry] org.hibernate.SQL                        : select c1_0.id,c1_0.email,c1_0.name from customer c1_0 where c1_0.id=?
+2026-12-08T23:17:53.120+05:30 TRACE 21516 --- [    req-rep-qry] org.hibernate.orm.jdbc.bind              : binding parameter (1:BIGINT) <- [1]
+2026-12-08T23:17:53.120+05:30 DEBUG 21516 --- [    req-rep-qry] org.hibernate.SQL                        : select cp1_0.id,cp1_0.customer_id,cp1_0.loyalty_tier from customer_profile cp1_0 where cp1_0.customer_id=?
+2026-12-08T23:17:53.120+05:30 TRACE 21516 --- [    req-rep-qry] org.hibernate.orm.jdbc.bind              : binding parameter (1:BIGINT) <- [1]
+2026-12-08T23:17:53.123+05:30 DEBUG 21516 --- [    req-rep-qry] org.hibernate.SQL                        : select o1_0.id,o1_0.created_at,o1_0.customer_id,o1_0.order_number,o1_0.status from orders o1_0 where o1_0.order_number=?
+2026-12-08T23:17:53.123+05:30 TRACE 21516 --- [    req-rep-qry] org.hibernate.orm.jdbc.bind              : binding parameter (1:VARCHAR) <- [ORD-OPEN-0]
+2026-12-08T23:17:53.125+05:30 DEBUG 21516 --- [    req-rep-qry] org.hibernate.SQL                        : select o1_0.id,o1_0.created_at,o1_0.customer_id,o1_0.order_number,o1_0.status from orders o1_0 where o1_0.order_number=?
+2026-12-08T23:17:53.125+05:30 TRACE 21516 --- [    req-rep-qry] org.hibernate.orm.jdbc.bind              : binding parameter (1:VARCHAR) <- [ORD-OPEN-0]
+2026-12-08T23:17:53.128+05:30 DEBUG 21516 --- [    req-rep-qry] org.hibernate.SQL                        : select o1_0.id,o1_0.created_at,o1_0.customer_id,o1_0.order_number,o1_0.status from orders o1_0 where o1_0.order_number=?
+2026-12-08T23:17:53.128+05:30 TRACE 21516 --- [    req-rep-qry] org.hibernate.orm.jdbc.bind              : binding parameter (1:VARCHAR) <- [ORD-OPEN-0]
+2026-12-08T23:17:53.130+05:30 DEBUG 21516 --- [    req-rep-qry] org.hibernate.SQL                        : select o1_0.id,o1_0.created_at,o1_0.customer_id,o1_0.order_number,o1_0.status from orders o1_0 where o1_0.order_number=?
+2026-12-08T23:17:53.130+05:30 TRACE 21516 --- [    req-rep-qry] org.hibernate.orm.jdbc.bind              : binding parameter (1:VARCHAR) <- [ORD-OPEN-0]
+2026-12-08T23:17:53.131+05:30  INFO 21516 --- [    req-rep-qry] com.acme.orders.ScenarioRunner           : SCENARIO END repeated_identical_query
+2026-12-08T23:17:53.147+05:30  INFO 21516 --- [     req-id-ins] com.acme.orders.ScenarioRunner           : SCENARIO START unbatched_identity_inserts
+2026-12-08T23:17:53.150+05:30 DEBUG 21516 --- [     req-id-ins] org.hibernate.SQL                        : insert into audit_entry (action,detail,id) values (?,?,default)
+2026-12-08T23:17:53.151+05:30 TRACE 21516 --- [     req-id-ins] org.hibernate.orm.jdbc.bind              : binding parameter (1:VARCHAR) <- [CREATE]
+2026-12-08T23:17:53.151+05:30 TRACE 21516 --- [     req-id-ins] org.hibernate.orm.jdbc.bind              : binding parameter (2:VARCHAR) <- [audit-detail-0]
+2026-12-08T23:17:53.162+05:30 DEBUG 21516 --- [     req-id-ins] org.hibernate.SQL                        : insert into audit_entry (action,detail,id) values (?,?,default)
+2026-12-08T23:17:53.163+05:30 TRACE 21516 --- [     req-id-ins] org.hibernate.orm.jdbc.bind              : binding parameter (1:VARCHAR) <- [CREATE]
+2026-12-08T23:17:53.163+05:30 TRACE 21516 --- [     req-id-ins] org.hibernate.orm.jdbc.bind              : binding parameter (2:VARCHAR) <- [audit-detail-1]
+2026-12-08T23:17:53.164+05:30 DEBUG 21516 --- [     req-id-ins] org.hibernate.SQL                        : insert into audit_entry (action,detail,id) values (?,?,default)
+2026-12-08T23:17:53.164+05:30 TRACE 21516 --- [     req-id-ins] org.hibernate.orm.jdbc.bind              : binding parameter (1:VARCHAR) <- [CREATE]
+2026-12-08T23:17:53.164+05:30 TRACE 21516 --- [     req-id-ins] org.hibernate.orm.jdbc.bind              : binding parameter (2:VARCHAR) <- [audit-detail-2]
+2026-12-08T23:17:53.165+05:30 DEBUG 21516 --- [     req-id-ins] org.hibernate.SQL                        : insert into audit_entry (action,detail,id) values (?,?,default)
+2026-12-08T23:17:53.165+05:30 TRACE 21516 --- [     req-id-ins] org.hibernate.orm.jdbc.bind              : binding parameter (1:VARCHAR) <- [CREATE]
+2026-12-08T23:17:53.165+05:30 TRACE 21516 --- [     req-id-ins] org.hibernate.orm.jdbc.bind              : binding parameter (2:VARCHAR) <- [audit-detail-3]
+2026-12-08T23:17:53.165+05:30 DEBUG 21516 --- [     req-id-ins] org.hibernate.SQL                        : insert into audit_entry (action,detail,id) values (?,?,default)
+2026-12-08T23:17:53.165+05:30 TRACE 21516 --- [     req-id-ins] org.hibernate.orm.jdbc.bind              : binding parameter (1:VARCHAR) <- [CREATE]
+2026-12-08T23:17:53.165+05:30 TRACE 21516 --- [     req-id-ins] org.hibernate.orm.jdbc.bind              : binding parameter (2:VARCHAR) <- [audit-detail-4]
+2026-12-08T23:17:53.174+05:30 DEBUG 21516 --- [     req-id-ins] org.hibernate.SQL                        : insert into audit_entry (action,detail,id) values (?,?,default)
+2026-12-08T23:17:53.174+05:30 TRACE 21516 --- [     req-id-ins] org.hibernate.orm.jdbc.bind              : binding parameter (1:VARCHAR) <- [CREATE]
+2026-12-08T23:17:53.174+05:30 TRACE 21516 --- [     req-id-ins] org.hibernate.orm.jdbc.bind              : binding parameter (2:VARCHAR) <- [audit-detail-5]
+2026-12-08T23:17:53.175+05:30 DEBUG 21516 --- [     req-id-ins] org.hibernate.SQL                        : insert into audit_entry (action,detail,id) values (?,?,default)
+2026-12-08T23:17:53.175+05:30 TRACE 21516 --- [     req-id-ins] org.hibernate.orm.jdbc.bind              : binding parameter (1:VARCHAR) <- [CREATE]
+2026-12-08T23:17:53.175+05:30 TRACE 21516 --- [     req-id-ins] org.hibernate.orm.jdbc.bind              : binding parameter (2:VARCHAR) <- [audit-detail-6]
+2026-12-08T23:17:53.176+05:30 DEBUG 21516 --- [     req-id-ins] org.hibernate.SQL                        : insert into audit_entry (action,detail,id) values (?,?,default)
+2026-12-08T23:17:53.176+05:30 TRACE 21516 --- [     req-id-ins] org.hibernate.orm.jdbc.bind              : binding parameter (1:VARCHAR) <- [CREATE]
+2026-12-08T23:17:53.176+05:30 TRACE 21516 --- [     req-id-ins] org.hibernate.orm.jdbc.bind              : binding parameter (2:VARCHAR) <- [audit-detail-7]
+2026-12-08T23:17:53.176+05:30 DEBUG 21516 --- [     req-id-ins] org.hibernate.SQL                        : insert into audit_entry (action,detail,id) values (?,?,default)
+2026-12-08T23:17:53.177+05:30 TRACE 21516 --- [     req-id-ins] org.hibernate.orm.jdbc.bind              : binding parameter (1:VARCHAR) <- [CREATE]
+2026-12-08T23:17:53.177+05:30 TRACE 21516 --- [     req-id-ins] org.hibernate.orm.jdbc.bind              : binding parameter (2:VARCHAR) <- [audit-detail-8]
+2026-12-08T23:17:53.177+05:30 DEBUG 21516 --- [     req-id-ins] org.hibernate.SQL                        : insert into audit_entry (action,detail,id) values (?,?,default)
+2026-12-08T23:17:53.177+05:30 TRACE 21516 --- [     req-id-ins] org.hibernate.orm.jdbc.bind              : binding parameter (1:VARCHAR) <- [CREATE]
+2026-12-08T23:17:53.177+05:30 TRACE 21516 --- [     req-id-ins] org.hibernate.orm.jdbc.bind              : binding parameter (2:VARCHAR) <- [audit-detail-9]
+2026-12-08T23:17:53.178+05:30 DEBUG 21516 --- [     req-id-ins] org.hibernate.SQL                        : insert into audit_entry (action,detail,id) values (?,?,default)
+2026-12-08T23:17:53.178+05:30 TRACE 21516 --- [     req-id-ins] org.hibernate.orm.jdbc.bind              : binding parameter (1:VARCHAR) <- [CREATE]
+2026-12-08T23:17:53.178+05:30 TRACE 21516 --- [     req-id-ins] org.hibernate.orm.jdbc.bind              : binding parameter (2:VARCHAR) <- [audit-detail-10]
+2026-12-08T23:17:53.179+05:30 DEBUG 21516 --- [     req-id-ins] org.hibernate.SQL                        : insert into audit_entry (action,detail,id) values (?,?,default)
+2026-12-08T23:17:53.179+05:30 TRACE 21516 --- [     req-id-ins] org.hibernate.orm.jdbc.bind              : binding parameter (1:VARCHAR) <- [CREATE]
+2026-12-08T23:17:53.179+05:30 TRACE 21516 --- [     req-id-ins] org.hibernate.orm.jdbc.bind              : binding parameter (2:VARCHAR) <- [audit-detail-11]
+2026-12-08T23:17:53.180+05:30 DEBUG 21516 --- [     req-id-ins] org.hibernate.SQL                        : insert into audit_entry (action,detail,id) values (?,?,default)
+2026-12-08T23:17:53.180+05:30 TRACE 21516 --- [     req-id-ins] org.hibernate.orm.jdbc.bind              : binding parameter (1:VARCHAR) <- [CREATE]
+2026-12-08T23:17:53.180+05:30 TRACE 21516 --- [     req-id-ins] org.hibernate.orm.jdbc.bind              : binding parameter (2:VARCHAR) <- [audit-detail-12]
+2026-12-08T23:17:53.180+05:30 DEBUG 21516 --- [     req-id-ins] org.hibernate.SQL                        : insert into audit_entry (action,detail,id) values (?,?,default)
+2026-12-08T23:17:53.180+05:30 TRACE 21516 --- [     req-id-ins] org.hibernate.orm.jdbc.bind              : binding parameter (1:VARCHAR) <- [CREATE]
+2026-12-08T23:17:53.180+05:30 TRACE 21516 --- [     req-id-ins] org.hibernate.orm.jdbc.bind              : binding parameter (2:VARCHAR) <- [audit-detail-13]
+2026-12-08T23:17:53.181+05:30 DEBUG 21516 --- [     req-id-ins] org.hibernate.SQL                        : insert into audit_entry (action,detail,id) values (?,?,default)
+2026-12-08T23:17:53.181+05:30 TRACE 21516 --- [     req-id-ins] org.hibernate.orm.jdbc.bind              : binding parameter (1:VARCHAR) <- [CREATE]
+2026-12-08T23:17:53.181+05:30 TRACE 21516 --- [     req-id-ins] org.hibernate.orm.jdbc.bind              : binding parameter (2:VARCHAR) <- [audit-detail-14]
+2026-12-08T23:17:53.186+05:30 DEBUG 21516 --- [     req-id-ins] org.hibernate.SQL                        : insert into audit_entry (action,detail,id) values (?,?,default)
+2026-12-08T23:17:53.186+05:30 TRACE 21516 --- [     req-id-ins] org.hibernate.orm.jdbc.bind              : binding parameter (1:VARCHAR) <- [CREATE]
+2026-12-08T23:17:53.186+05:30 TRACE 21516 --- [     req-id-ins] org.hibernate.orm.jdbc.bind              : binding parameter (2:VARCHAR) <- [audit-detail-15]
+2026-12-08T23:17:53.187+05:30 DEBUG 21516 --- [     req-id-ins] org.hibernate.SQL                        : insert into audit_entry (action,detail,id) values (?,?,default)
+2026-12-08T23:17:53.187+05:30 TRACE 21516 --- [     req-id-ins] org.hibernate.orm.jdbc.bind              : binding parameter (1:VARCHAR) <- [CREATE]
+2026-12-08T23:17:53.187+05:30 TRACE 21516 --- [     req-id-ins] org.hibernate.orm.jdbc.bind              : binding parameter (2:VARCHAR) <- [audit-detail-16]
+2026-12-08T23:17:53.188+05:30 DEBUG 21516 --- [     req-id-ins] org.hibernate.SQL                        : insert into audit_entry (action,detail,id) values (?,?,default)
+2026-12-08T23:17:53.188+05:30 TRACE 21516 --- [     req-id-ins] org.hibernate.orm.jdbc.bind              : binding parameter (1:VARCHAR) <- [CREATE]
+2026-12-08T23:17:53.188+05:30 TRACE 21516 --- [     req-id-ins] org.hibernate.orm.jdbc.bind              : binding parameter (2:VARCHAR) <- [audit-detail-17]
+2026-12-08T23:17:53.189+05:30 DEBUG 21516 --- [     req-id-ins] org.hibernate.SQL                        : insert into audit_entry (action,detail,id) values (?,?,default)
+2026-12-08T23:17:53.189+05:30 TRACE 21516 --- [     req-id-ins] org.hibernate.orm.jdbc.bind              : binding parameter (1:VARCHAR) <- [CREATE]
+2026-12-08T23:17:53.189+05:30 TRACE 21516 --- [     req-id-ins] org.hibernate.orm.jdbc.bind              : binding parameter (2:VARCHAR) <- [audit-detail-18]
+2026-12-08T23:17:53.189+05:30 DEBUG 21516 --- [     req-id-ins] org.hibernate.SQL                        : insert into audit_entry (action,detail,id) values (?,?,default)
+2026-12-08T23:17:53.189+05:30 TRACE 21516 --- [     req-id-ins] org.hibernate.orm.jdbc.bind              : binding parameter (1:VARCHAR) <- [CREATE]
+2026-12-08T23:17:53.189+05:30 TRACE 21516 --- [     req-id-ins] org.hibernate.orm.jdbc.bind              : binding parameter (2:VARCHAR) <- [audit-detail-19]
+2026-12-08T23:17:53.190+05:30 DEBUG 21516 --- [     req-id-ins] org.hibernate.SQL                        : insert into audit_entry (action,detail,id) values (?,?,default)
+2026-12-08T23:17:53.190+05:30 TRACE 21516 --- [     req-id-ins] org.hibernate.orm.jdbc.bind              : binding parameter (1:VARCHAR) <- [CREATE]
+2026-12-08T23:17:53.190+05:30 TRACE 21516 --- [     req-id-ins] org.hibernate.orm.jdbc.bind              : binding parameter (2:VARCHAR) <- [audit-detail-20]
+2026-12-08T23:17:53.190+05:30 DEBUG 21516 --- [     req-id-ins] org.hibernate.SQL                        : insert into audit_entry (action,detail,id) values (?,?,default)
+2026-12-08T23:17:53.190+05:30 TRACE 21516 --- [     req-id-ins] org.hibernate.orm.jdbc.bind              : binding parameter (1:VARCHAR) <- [CREATE]
+2026-12-08T23:17:53.190+05:30 TRACE 21516 --- [     req-id-ins] org.hibernate.orm.jdbc.bind              : binding parameter (2:VARCHAR) <- [audit-detail-21]
+2026-12-08T23:17:53.191+05:30 DEBUG 21516 --- [     req-id-ins] org.hibernate.SQL                        : insert into audit_entry (action,detail,id) values (?,?,default)
+2026-12-08T23:17:53.191+05:30 TRACE 21516 --- [     req-id-ins] org.hibernate.orm.jdbc.bind              : binding parameter (1:VARCHAR) <- [CREATE]
+2026-12-08T23:17:53.191+05:30 TRACE 21516 --- [     req-id-ins] org.hibernate.orm.jdbc.bind              : binding parameter (2:VARCHAR) <- [audit-detail-22]
+2026-12-08T23:17:53.191+05:30 DEBUG 21516 --- [     req-id-ins] org.hibernate.SQL                        : insert into audit_entry (action,detail,id) values (?,?,default)
+2026-12-08T23:17:53.191+05:30 TRACE 21516 --- [     req-id-ins] org.hibernate.orm.jdbc.bind              : binding parameter (1:VARCHAR) <- [CREATE]
+2026-12-08T23:17:53.191+05:30 TRACE 21516 --- [     req-id-ins] org.hibernate.orm.jdbc.bind              : binding parameter (2:VARCHAR) <- [audit-detail-23]
+2026-12-08T23:17:53.193+05:30 DEBUG 21516 --- [     req-id-ins] org.hibernate.SQL                        : insert into audit_entry (action,detail,id) values (?,?,default)
+2026-12-08T23:17:53.193+05:30 TRACE 21516 --- [     req-id-ins] org.hibernate.orm.jdbc.bind              : binding parameter (1:VARCHAR) <- [CREATE]
+2026-12-08T23:17:53.193+05:30 TRACE 21516 --- [     req-id-ins] org.hibernate.orm.jdbc.bind              : binding parameter (2:VARCHAR) <- [audit-detail-24]
+2026-12-08T23:17:53.194+05:30 DEBUG 21516 --- [     req-id-ins] org.hibernate.SQL                        : insert into audit_entry (action,detail,id) values (?,?,default)
+2026-12-08T23:17:53.195+05:30 TRACE 21516 --- [     req-id-ins] org.hibernate.orm.jdbc.bind              : binding parameter (1:VARCHAR) <- [CREATE]
+2026-12-08T23:17:53.195+05:30 TRACE 21516 --- [     req-id-ins] org.hibernate.orm.jdbc.bind              : binding parameter (2:VARCHAR) <- [audit-detail-25]
+2026-12-08T23:17:53.196+05:30 DEBUG 21516 --- [     req-id-ins] org.hibernate.SQL                        : insert into audit_entry (action,detail,id) values (?,?,default)
+2026-12-08T23:17:53.196+05:30 TRACE 21516 --- [     req-id-ins] org.hibernate.orm.jdbc.bind              : binding parameter (1:VARCHAR) <- [CREATE]
+2026-12-08T23:17:53.196+05:30 TRACE 21516 --- [     req-id-ins] org.hibernate.orm.jdbc.bind              : binding parameter (2:VARCHAR) <- [audit-detail-26]
+2026-12-08T23:17:53.196+05:30 DEBUG 21516 --- [     req-id-ins] org.hibernate.SQL                        : insert into audit_entry (action,detail,id) values (?,?,default)
+2026-12-08T23:17:53.196+05:30 TRACE 21516 --- [     req-id-ins] org.hibernate.orm.jdbc.bind              : binding parameter (1:VARCHAR) <- [CREATE]
+2026-12-08T23:17:53.197+05:30 TRACE 21516 --- [     req-id-ins] org.hibernate.orm.jdbc.bind              : binding parameter (2:VARCHAR) <- [audit-detail-27]
+2026-12-08T23:17:53.206+05:30 DEBUG 21516 --- [     req-id-ins] org.hibernate.SQL                        : insert into audit_entry (action,detail,id) values (?,?,default)
+2026-12-08T23:17:53.206+05:30 TRACE 21516 --- [     req-id-ins] org.hibernate.orm.jdbc.bind              : binding parameter (1:VARCHAR) <- [CREATE]
+2026-12-08T23:17:53.206+05:30 TRACE 21516 --- [     req-id-ins] org.hibernate.orm.jdbc.bind              : binding parameter (2:VARCHAR) <- [audit-detail-28]
+2026-12-08T23:17:53.207+05:30 DEBUG 21516 --- [     req-id-ins] org.hibernate.SQL                        : insert into audit_entry (action,detail,id) values (?,?,default)
+2026-12-08T23:17:53.207+05:30 TRACE 21516 --- [     req-id-ins] org.hibernate.orm.jdbc.bind              : binding parameter (1:VARCHAR) <- [CREATE]
+2026-12-08T23:17:53.207+05:30 TRACE 21516 --- [     req-id-ins] org.hibernate.orm.jdbc.bind              : binding parameter (2:VARCHAR) <- [audit-detail-29]
+2026-12-08T23:17:53.208+05:30 DEBUG 21516 --- [     req-id-ins] org.hibernate.SQL                        : insert into audit_entry (action,detail,id) values (?,?,default)
+2026-12-08T23:17:53.209+05:30 TRACE 21516 --- [     req-id-ins] org.hibernate.orm.jdbc.bind              : binding parameter (1:VARCHAR) <- [CREATE]
+2026-12-08T23:17:53.209+05:30 TRACE 21516 --- [     req-id-ins] org.hibernate.orm.jdbc.bind              : binding parameter (2:VARCHAR) <- [audit-detail-30]
+2026-12-08T23:17:53.209+05:30 DEBUG 21516 --- [     req-id-ins] org.hibernate.SQL                        : insert into audit_entry (action,detail,id) values (?,?,default)
+2026-12-08T23:17:53.209+05:30 TRACE 21516 --- [     req-id-ins] org.hibernate.orm.jdbc.bind              : binding parameter (1:VARCHAR) <- [CREATE]
+2026-12-08T23:17:53.209+05:30 TRACE 21516 --- [     req-id-ins] org.hibernate.orm.jdbc.bind              : binding parameter (2:VARCHAR) <- [audit-detail-31]
+2026-12-08T23:17:53.210+05:30 DEBUG 21516 --- [     req-id-ins] org.hibernate.SQL                        : insert into audit_entry (action,detail,id) values (?,?,default)
+2026-12-08T23:17:53.210+05:30 TRACE 21516 --- [     req-id-ins] org.hibernate.orm.jdbc.bind              : binding parameter (1:VARCHAR) <- [CREATE]
+2026-12-08T23:17:53.210+05:30 TRACE 21516 --- [     req-id-ins] org.hibernate.orm.jdbc.bind              : binding parameter (2:VARCHAR) <- [audit-detail-32]
+2026-12-08T23:17:53.211+05:30 DEBUG 21516 --- [     req-id-ins] org.hibernate.SQL                        : insert into audit_entry (action,detail,id) values (?,?,default)
+2026-12-08T23:17:53.211+05:30 TRACE 21516 --- [     req-id-ins] org.hibernate.orm.jdbc.bind              : binding parameter (1:VARCHAR) <- [CREATE]
+2026-12-08T23:17:53.211+05:30 TRACE 21516 --- [     req-id-ins] org.hibernate.orm.jdbc.bind              : binding parameter (2:VARCHAR) <- [audit-detail-33]
+2026-12-08T23:17:53.212+05:30 DEBUG 21516 --- [     req-id-ins] org.hibernate.SQL                        : insert into audit_entry (action,detail,id) values (?,?,default)
+2026-12-08T23:17:53.212+05:30 TRACE 21516 --- [     req-id-ins] org.hibernate.orm.jdbc.bind              : binding parameter (1:VARCHAR) <- [CREATE]
+2026-12-08T23:17:53.212+05:30 TRACE 21516 --- [     req-id-ins] org.hibernate.orm.jdbc.bind              : binding parameter (2:VARCHAR) <- [audit-detail-34]
+2026-12-08T23:17:53.212+05:30 DEBUG 21516 --- [     req-id-ins] org.hibernate.SQL                        : insert into audit_entry (action,detail,id) values (?,?,default)
+2026-12-08T23:17:53.212+05:30 TRACE 21516 --- [     req-id-ins] org.hibernate.orm.jdbc.bind              : binding parameter (1:VARCHAR) <- [CREATE]
+2026-12-08T23:17:53.212+05:30 TRACE 21516 --- [     req-id-ins] org.hibernate.orm.jdbc.bind              : binding parameter (2:VARCHAR) <- [audit-detail-35]
+2026-12-08T23:17:53.213+05:30 DEBUG 21516 --- [     req-id-ins] org.hibernate.SQL                        : insert into audit_entry (action,detail,id) values (?,?,default)
+2026-12-08T23:17:53.213+05:30 TRACE 21516 --- [     req-id-ins] org.hibernate.orm.jdbc.bind              : binding parameter (1:VARCHAR) <- [CREATE]
+2026-12-08T23:17:53.213+05:30 TRACE 21516 --- [     req-id-ins] org.hibernate.orm.jdbc.bind              : binding parameter (2:VARCHAR) <- [audit-detail-36]
+2026-12-08T23:17:53.214+05:30 DEBUG 21516 --- [     req-id-ins] org.hibernate.SQL                        : insert into audit_entry (action,detail,id) values (?,?,default)
+2026-12-08T23:17:53.214+05:30 TRACE 21516 --- [     req-id-ins] org.hibernate.orm.jdbc.bind              : binding parameter (1:VARCHAR) <- [CREATE]
+2026-12-08T23:17:53.214+05:30 TRACE 21516 --- [     req-id-ins] org.hibernate.orm.jdbc.bind              : binding parameter (2:VARCHAR) <- [audit-detail-37]
+2026-12-08T23:17:53.215+05:30 DEBUG 21516 --- [     req-id-ins] org.hibernate.SQL                        : insert into audit_entry (action,detail,id) values (?,?,default)
+2026-12-08T23:17:53.215+05:30 TRACE 21516 --- [     req-id-ins] org.hibernate.orm.jdbc.bind              : binding parameter (1:VARCHAR) <- [CREATE]
+2026-12-08T23:17:53.215+05:30 TRACE 21516 --- [     req-id-ins] org.hibernate.orm.jdbc.bind              : binding parameter (2:VARCHAR) <- [audit-detail-38]
+2026-12-08T23:17:53.216+05:30 DEBUG 21516 --- [     req-id-ins] org.hibernate.SQL                        : insert into audit_entry (action,detail,id) values (?,?,default)
+2026-12-08T23:17:53.216+05:30 TRACE 21516 --- [     req-id-ins] org.hibernate.orm.jdbc.bind              : binding parameter (1:VARCHAR) <- [CREATE]
+2026-12-08T23:17:53.216+05:30 TRACE 21516 --- [     req-id-ins] org.hibernate.orm.jdbc.bind              : binding parameter (2:VARCHAR) <- [audit-detail-39]
+2026-12-08T23:17:53.216+05:30 DEBUG 21516 --- [     req-id-ins] org.hibernate.SQL                        : insert into audit_entry (action,detail,id) values (?,?,default)
+2026-12-08T23:17:53.216+05:30 TRACE 21516 --- [     req-id-ins] org.hibernate.orm.jdbc.bind              : binding parameter (1:VARCHAR) <- [CREATE]
+2026-12-08T23:17:53.216+05:30 TRACE 21516 --- [     req-id-ins] org.hibernate.orm.jdbc.bind              : binding parameter (2:VARCHAR) <- [audit-detail-40]
+2026-12-08T23:17:53.218+05:30 DEBUG 21516 --- [     req-id-ins] org.hibernate.SQL                        : insert into audit_entry (action,detail,id) values (?,?,default)
+2026-12-08T23:17:53.219+05:30 TRACE 21516 --- [     req-id-ins] org.hibernate.orm.jdbc.bind              : binding parameter (1:VARCHAR) <- [CREATE]
+2026-12-08T23:17:53.219+05:30 TRACE 21516 --- [     req-id-ins] org.hibernate.orm.jdbc.bind              : binding parameter (2:VARCHAR) <- [audit-detail-41]
+2026-12-08T23:17:53.220+05:30 DEBUG 21516 --- [     req-id-ins] org.hibernate.SQL                        : insert into audit_entry (action,detail,id) values (?,?,default)
+2026-12-08T23:17:53.220+05:30 TRACE 21516 --- [     req-id-ins] org.hibernate.orm.jdbc.bind              : binding parameter (1:VARCHAR) <- [CREATE]
+2026-12-08T23:17:53.220+05:30 TRACE 21516 --- [     req-id-ins] org.hibernate.orm.jdbc.bind              : binding parameter (2:VARCHAR) <- [audit-detail-42]
+2026-12-08T23:17:53.222+05:30 DEBUG 21516 --- [     req-id-ins] org.hibernate.SQL                        : insert into audit_entry (action,detail,id) values (?,?,default)
+2026-12-08T23:17:53.222+05:30 TRACE 21516 --- [     req-id-ins] org.hibernate.orm.jdbc.bind              : binding parameter (1:VARCHAR) <- [CREATE]
+2026-12-08T23:17:53.222+05:30 TRACE 21516 --- [     req-id-ins] org.hibernate.orm.jdbc.bind              : binding parameter (2:VARCHAR) <- [audit-detail-43]
+2026-12-08T23:17:53.222+05:30 DEBUG 21516 --- [     req-id-ins] org.hibernate.SQL                        : insert into audit_entry (action,detail,id) values (?,?,default)
+2026-12-08T23:17:53.222+05:30 TRACE 21516 --- [     req-id-ins] org.hibernate.orm.jdbc.bind              : binding parameter (1:VARCHAR) <- [CREATE]
+2026-12-08T23:17:53.222+05:30 TRACE 21516 --- [     req-id-ins] org.hibernate.orm.jdbc.bind              : binding parameter (2:VARCHAR) <- [audit-detail-44]
+2026-12-08T23:17:53.224+05:30 DEBUG 21516 --- [     req-id-ins] org.hibernate.SQL                        : insert into audit_entry (action,detail,id) values (?,?,default)
+2026-12-08T23:17:53.224+05:30 TRACE 21516 --- [     req-id-ins] org.hibernate.orm.jdbc.bind              : binding parameter (1:VARCHAR) <- [CREATE]
+2026-12-08T23:17:53.224+05:30 TRACE 21516 --- [     req-id-ins] org.hibernate.orm.jdbc.bind              : binding parameter (2:VARCHAR) <- [audit-detail-45]
+2026-12-08T23:17:53.224+05:30 DEBUG 21516 --- [     req-id-ins] org.hibernate.SQL                        : insert into audit_entry (action,detail,id) values (?,?,default)
+2026-12-08T23:17:53.224+05:30 TRACE 21516 --- [     req-id-ins] org.hibernate.orm.jdbc.bind              : binding parameter (1:VARCHAR) <- [CREATE]
+2026-12-08T23:17:53.224+05:30 TRACE 21516 --- [     req-id-ins] org.hibernate.orm.jdbc.bind              : binding parameter (2:VARCHAR) <- [audit-detail-46]
+2026-12-08T23:17:53.225+05:30 DEBUG 21516 --- [     req-id-ins] org.hibernate.SQL                        : insert into audit_entry (action,detail,id) values (?,?,default)
+2026-12-08T23:17:53.225+05:30 TRACE 21516 --- [     req-id-ins] org.hibernate.orm.jdbc.bind              : binding parameter (1:VARCHAR) <- [CREATE]
+2026-12-08T23:17:53.225+05:30 TRACE 21516 --- [     req-id-ins] org.hibernate.orm.jdbc.bind              : binding parameter (2:VARCHAR) <- [audit-detail-47]
+2026-12-08T23:17:53.226+05:30 DEBUG 21516 --- [     req-id-ins] org.hibernate.SQL                        : insert into audit_entry (action,detail,id) values (?,?,default)
+2026-12-08T23:17:53.226+05:30 TRACE 21516 --- [     req-id-ins] org.hibernate.orm.jdbc.bind              : binding parameter (1:VARCHAR) <- [CREATE]
+2026-12-08T23:17:53.226+05:30 TRACE 21516 --- [     req-id-ins] org.hibernate.orm.jdbc.bind              : binding parameter (2:VARCHAR) <- [audit-detail-48]
+2026-12-08T23:17:53.226+05:30 DEBUG 21516 --- [     req-id-ins] org.hibernate.SQL                        : insert into audit_entry (action,detail,id) values (?,?,default)
+2026-12-08T23:17:53.226+05:30 TRACE 21516 --- [     req-id-ins] org.hibernate.orm.jdbc.bind              : binding parameter (1:VARCHAR) <- [CREATE]
+2026-12-08T23:17:53.226+05:30 TRACE 21516 --- [     req-id-ins] org.hibernate.orm.jdbc.bind              : binding parameter (2:VARCHAR) <- [audit-detail-49]
+2026-12-08T23:17:53.229+05:30  INFO 21516 --- [     req-id-ins] com.acme.orders.ScenarioRunner           : SCENARIO END unbatched_identity_inserts
+2026-12-08T23:17:53.240+05:30  INFO 21516 --- [    req-seq-ins] com.acme.orders.ScenarioRunner           : SCENARIO START batched_sequence_inserts
+2026-12-08T23:17:53.248+05:30 DEBUG 21516 --- [    req-seq-ins] org.hibernate.SQL                        : select next value for batch_item_seq
+2026-12-08T23:17:53.249+05:30 DEBUG 21516 --- [    req-seq-ins] org.hibernate.SQL                        : select next value for batch_item_seq
+2026-12-08T23:17:53.266+05:30 DEBUG 21516 --- [    req-seq-ins] org.hibernate.SQL                        : insert into batch_item (code,qty,id) values (?,?,?)
+2026-12-08T23:17:53.266+05:30 TRACE 21516 --- [    req-seq-ins] org.hibernate.orm.jdbc.bind              : binding parameter (1:VARCHAR) <- [BATCH-0]
+2026-12-08T23:17:53.266+05:30 TRACE 21516 --- [    req-seq-ins] org.hibernate.orm.jdbc.bind              : binding parameter (2:INTEGER) <- [1]
+2026-12-08T23:17:53.266+05:30 TRACE 21516 --- [    req-seq-ins] org.hibernate.orm.jdbc.bind              : binding parameter (3:BIGINT) <- [1]
+2026-12-08T23:17:53.268+05:30 DEBUG 21516 --- [    req-seq-ins] org.hibernate.SQL                        : insert into batch_item (code,qty,id) values (?,?,?)
+2026-12-08T23:17:53.269+05:30 TRACE 21516 --- [    req-seq-ins] org.hibernate.orm.jdbc.bind              : binding parameter (1:VARCHAR) <- [BATCH-1]
+2026-12-08T23:17:53.269+05:30 TRACE 21516 --- [    req-seq-ins] org.hibernate.orm.jdbc.bind              : binding parameter (2:INTEGER) <- [2]
+2026-12-08T23:17:53.269+05:30 TRACE 21516 --- [    req-seq-ins] org.hibernate.orm.jdbc.bind              : binding parameter (3:BIGINT) <- [2]
+2026-12-08T23:17:53.269+05:30 DEBUG 21516 --- [    req-seq-ins] org.hibernate.SQL                        : insert into batch_item (code,qty,id) values (?,?,?)
+2026-12-08T23:17:53.269+05:30 TRACE 21516 --- [    req-seq-ins] org.hibernate.orm.jdbc.bind              : binding parameter (1:VARCHAR) <- [BATCH-2]
+2026-12-08T23:17:53.269+05:30 TRACE 21516 --- [    req-seq-ins] org.hibernate.orm.jdbc.bind              : binding parameter (2:INTEGER) <- [3]
+2026-12-08T23:17:53.269+05:30 TRACE 21516 --- [    req-seq-ins] org.hibernate.orm.jdbc.bind              : binding parameter (3:BIGINT) <- [3]
+2026-12-08T23:17:53.269+05:30 DEBUG 21516 --- [    req-seq-ins] org.hibernate.SQL                        : insert into batch_item (code,qty,id) values (?,?,?)
+2026-12-08T23:17:53.269+05:30 TRACE 21516 --- [    req-seq-ins] org.hibernate.orm.jdbc.bind              : binding parameter (1:VARCHAR) <- [BATCH-3]
+2026-12-08T23:17:53.269+05:30 TRACE 21516 --- [    req-seq-ins] org.hibernate.orm.jdbc.bind              : binding parameter (2:INTEGER) <- [4]
+2026-12-08T23:17:53.269+05:30 TRACE 21516 --- [    req-seq-ins] org.hibernate.orm.jdbc.bind              : binding parameter (3:BIGINT) <- [4]
+2026-12-08T23:17:53.269+05:30 DEBUG 21516 --- [    req-seq-ins] org.hibernate.SQL                        : insert into batch_item (code,qty,id) values (?,?,?)
+2026-12-08T23:17:53.269+05:30 TRACE 21516 --- [    req-seq-ins] org.hibernate.orm.jdbc.bind              : binding parameter (1:VARCHAR) <- [BATCH-4]
+2026-12-08T23:17:53.269+05:30 TRACE 21516 --- [    req-seq-ins] org.hibernate.orm.jdbc.bind              : binding parameter (2:INTEGER) <- [5]
+2026-12-08T23:17:53.269+05:30 TRACE 21516 --- [    req-seq-ins] org.hibernate.orm.jdbc.bind              : binding parameter (3:BIGINT) <- [5]
+2026-12-08T23:17:53.269+05:30 DEBUG 21516 --- [    req-seq-ins] org.hibernate.SQL                        : insert into batch_item (code,qty,id) values (?,?,?)
+2026-12-08T23:17:53.269+05:30 TRACE 21516 --- [    req-seq-ins] org.hibernate.orm.jdbc.bind              : binding parameter (1:VARCHAR) <- [BATCH-5]
+2026-12-08T23:17:53.269+05:30 TRACE 21516 --- [    req-seq-ins] org.hibernate.orm.jdbc.bind              : binding parameter (2:INTEGER) <- [6]
+2026-12-08T23:17:53.269+05:30 TRACE 21516 --- [    req-seq-ins] org.hibernate.orm.jdbc.bind              : binding parameter (3:BIGINT) <- [6]
+2026-12-08T23:17:53.269+05:30 DEBUG 21516 --- [    req-seq-ins] org.hibernate.SQL                        : insert into batch_item (code,qty,id) values (?,?,?)
+2026-12-08T23:17:53.269+05:30 TRACE 21516 --- [    req-seq-ins] org.hibernate.orm.jdbc.bind              : binding parameter (1:VARCHAR) <- [BATCH-6]
+2026-12-08T23:17:53.269+05:30 TRACE 21516 --- [    req-seq-ins] org.hibernate.orm.jdbc.bind              : binding parameter (2:INTEGER) <- [7]
+2026-12-08T23:17:53.269+05:30 TRACE 21516 --- [    req-seq-ins] org.hibernate.orm.jdbc.bind              : binding parameter (3:BIGINT) <- [7]
+2026-12-08T23:17:53.269+05:30 DEBUG 21516 --- [    req-seq-ins] org.hibernate.SQL                        : insert into batch_item (code,qty,id) values (?,?,?)
+2026-12-08T23:17:53.269+05:30 TRACE 21516 --- [    req-seq-ins] org.hibernate.orm.jdbc.bind              : binding parameter (1:VARCHAR) <- [BATCH-7]
+2026-12-08T23:17:53.269+05:30 TRACE 21516 --- [    req-seq-ins] org.hibernate.orm.jdbc.bind              : binding parameter (2:INTEGER) <- [8]
+2026-12-08T23:17:53.269+05:30 TRACE 21516 --- [    req-seq-ins] org.hibernate.orm.jdbc.bind              : binding parameter (3:BIGINT) <- [8]
+2026-12-08T23:17:53.269+05:30 DEBUG 21516 --- [    req-seq-ins] org.hibernate.SQL                        : insert into batch_item (code,qty,id) values (?,?,?)
+2026-12-08T23:17:53.269+05:30 TRACE 21516 --- [    req-seq-ins] org.hibernate.orm.jdbc.bind              : binding parameter (1:VARCHAR) <- [BATCH-8]
+2026-12-08T23:17:53.269+05:30 TRACE 21516 --- [    req-seq-ins] org.hibernate.orm.jdbc.bind              : binding parameter (2:INTEGER) <- [9]
+2026-12-08T23:17:53.269+05:30 TRACE 21516 --- [    req-seq-ins] org.hibernate.orm.jdbc.bind              : binding parameter (3:BIGINT) <- [9]
+2026-12-08T23:17:53.269+05:30 DEBUG 21516 --- [    req-seq-ins] org.hibernate.SQL                        : insert into batch_item (code,qty,id) values (?,?,?)
+2026-12-08T23:17:53.269+05:30 TRACE 21516 --- [    req-seq-ins] org.hibernate.orm.jdbc.bind              : binding parameter (1:VARCHAR) <- [BATCH-9]
+2026-12-08T23:17:53.269+05:30 TRACE 21516 --- [    req-seq-ins] org.hibernate.orm.jdbc.bind              : binding parameter (2:INTEGER) <- [10]
+2026-12-08T23:17:53.269+05:30 TRACE 21516 --- [    req-seq-ins] org.hibernate.orm.jdbc.bind              : binding parameter (3:BIGINT) <- [10]
+2026-12-08T23:17:53.271+05:30 DEBUG 21516 --- [    req-seq-ins] org.hibernate.SQL                        : insert into batch_item (code,qty,id) values (?,?,?)
+2026-12-08T23:17:53.271+05:30 TRACE 21516 --- [    req-seq-ins] org.hibernate.orm.jdbc.bind              : binding parameter (1:VARCHAR) <- [BATCH-10]
+2026-12-08T23:17:53.271+05:30 TRACE 21516 --- [    req-seq-ins] org.hibernate.orm.jdbc.bind              : binding parameter (2:INTEGER) <- [11]
+2026-12-08T23:17:53.271+05:30 TRACE 21516 --- [    req-seq-ins] org.hibernate.orm.jdbc.bind              : binding parameter (3:BIGINT) <- [11]
+2026-12-08T23:17:53.271+05:30 DEBUG 21516 --- [    req-seq-ins] org.hibernate.SQL                        : insert into batch_item (code,qty,id) values (?,?,?)
+2026-12-08T23:17:53.271+05:30 TRACE 21516 --- [    req-seq-ins] org.hibernate.orm.jdbc.bind              : binding parameter (1:VARCHAR) <- [BATCH-11]
+2026-12-08T23:17:53.271+05:30 TRACE 21516 --- [    req-seq-ins] org.hibernate.orm.jdbc.bind              : binding parameter (2:INTEGER) <- [12]
+2026-12-08T23:17:53.271+05:30 TRACE 21516 --- [    req-seq-ins] org.hibernate.orm.jdbc.bind              : binding parameter (3:BIGINT) <- [12]
+2026-12-08T23:17:53.272+05:30 DEBUG 21516 --- [    req-seq-ins] org.hibernate.SQL                        : insert into batch_item (code,qty,id) values (?,?,?)
+2026-12-08T23:17:53.272+05:30 TRACE 21516 --- [    req-seq-ins] org.hibernate.orm.jdbc.bind              : binding parameter (1:VARCHAR) <- [BATCH-12]
+2026-12-08T23:17:53.273+05:30 TRACE 21516 --- [    req-seq-ins] org.hibernate.orm.jdbc.bind              : binding parameter (2:INTEGER) <- [13]
+2026-12-08T23:17:53.273+05:30 TRACE 21516 --- [    req-seq-ins] org.hibernate.orm.jdbc.bind              : binding parameter (3:BIGINT) <- [13]
+2026-12-08T23:17:53.273+05:30 DEBUG 21516 --- [    req-seq-ins] org.hibernate.SQL                        : insert into batch_item (code,qty,id) values (?,?,?)
+2026-12-08T23:17:53.273+05:30 TRACE 21516 --- [    req-seq-ins] org.hibernate.orm.jdbc.bind              : binding parameter (1:VARCHAR) <- [BATCH-13]
+2026-12-08T23:17:53.273+05:30 TRACE 21516 --- [    req-seq-ins] org.hibernate.orm.jdbc.bind              : binding parameter (2:INTEGER) <- [14]
+2026-12-08T23:17:53.273+05:30 TRACE 21516 --- [    req-seq-ins] org.hibernate.orm.jdbc.bind              : binding parameter (3:BIGINT) <- [14]
+2026-12-08T23:17:53.273+05:30 DEBUG 21516 --- [    req-seq-ins] org.hibernate.SQL                        : insert into batch_item (code,qty,id) values (?,?,?)
+2026-12-08T23:17:53.273+05:30 TRACE 21516 --- [    req-seq-ins] org.hibernate.orm.jdbc.bind              : binding parameter (1:VARCHAR) <- [BATCH-14]
+2026-12-08T23:17:53.273+05:30 TRACE 21516 --- [    req-seq-ins] org.hibernate.orm.jdbc.bind              : binding parameter (2:INTEGER) <- [15]
+2026-12-08T23:17:53.273+05:30 TRACE 21516 --- [    req-seq-ins] org.hibernate.orm.jdbc.bind              : binding parameter (3:BIGINT) <- [15]
+2026-12-08T23:17:53.273+05:30 DEBUG 21516 --- [    req-seq-ins] org.hibernate.SQL                        : insert into batch_item (code,qty,id) values (?,?,?)
+2026-12-08T23:17:53.273+05:30 TRACE 21516 --- [    req-seq-ins] org.hibernate.orm.jdbc.bind              : binding parameter (1:VARCHAR) <- [BATCH-15]
+2026-12-08T23:17:53.273+05:30 TRACE 21516 --- [    req-seq-ins] org.hibernate.orm.jdbc.bind              : binding parameter (2:INTEGER) <- [16]
+2026-12-08T23:17:53.273+05:30 TRACE 21516 --- [    req-seq-ins] org.hibernate.orm.jdbc.bind              : binding parameter (3:BIGINT) <- [16]
+2026-12-08T23:17:53.273+05:30 DEBUG 21516 --- [    req-seq-ins] org.hibernate.SQL                        : insert into batch_item (code,qty,id) values (?,?,?)
+2026-12-08T23:17:53.273+05:30 TRACE 21516 --- [    req-seq-ins] org.hibernate.orm.jdbc.bind              : binding parameter (1:VARCHAR) <- [BATCH-16]
+2026-12-08T23:17:53.273+05:30 TRACE 21516 --- [    req-seq-ins] org.hibernate.orm.jdbc.bind              : binding parameter (2:INTEGER) <- [17]
+2026-12-08T23:17:53.273+05:30 TRACE 21516 --- [    req-seq-ins] org.hibernate.orm.jdbc.bind              : binding parameter (3:BIGINT) <- [17]
+2026-12-08T23:17:53.273+05:30 DEBUG 21516 --- [    req-seq-ins] org.hibernate.SQL                        : insert into batch_item (code,qty,id) values (?,?,?)
+2026-12-08T23:17:53.273+05:30 TRACE 21516 --- [    req-seq-ins] org.hibernate.orm.jdbc.bind              : binding parameter (1:VARCHAR) <- [BATCH-17]
+2026-12-08T23:17:53.273+05:30 TRACE 21516 --- [    req-seq-ins] org.hibernate.orm.jdbc.bind              : binding parameter (2:INTEGER) <- [18]
+2026-12-08T23:17:53.273+05:30 TRACE 21516 --- [    req-seq-ins] org.hibernate.orm.jdbc.bind              : binding parameter (3:BIGINT) <- [18]
+2026-12-08T23:17:53.273+05:30 DEBUG 21516 --- [    req-seq-ins] org.hibernate.SQL                        : insert into batch_item (code,qty,id) values (?,?,?)
+2026-12-08T23:17:53.273+05:30 TRACE 21516 --- [    req-seq-ins] org.hibernate.orm.jdbc.bind              : binding parameter (1:VARCHAR) <- [BATCH-18]
+2026-12-08T23:17:53.273+05:30 TRACE 21516 --- [    req-seq-ins] org.hibernate.orm.jdbc.bind              : binding parameter (2:INTEGER) <- [19]
+2026-12-08T23:17:53.273+05:30 TRACE 21516 --- [    req-seq-ins] org.hibernate.orm.jdbc.bind              : binding parameter (3:BIGINT) <- [19]
+2026-12-08T23:17:53.274+05:30 DEBUG 21516 --- [    req-seq-ins] org.hibernate.SQL                        : insert into batch_item (code,qty,id) values (?,?,?)
+2026-12-08T23:17:53.274+05:30 TRACE 21516 --- [    req-seq-ins] org.hibernate.orm.jdbc.bind              : binding parameter (1:VARCHAR) <- [BATCH-19]
+2026-12-08T23:17:53.274+05:30 TRACE 21516 --- [    req-seq-ins] org.hibernate.orm.jdbc.bind              : binding parameter (2:INTEGER) <- [20]
+2026-12-08T23:17:53.274+05:30 TRACE 21516 --- [    req-seq-ins] org.hibernate.orm.jdbc.bind              : binding parameter (3:BIGINT) <- [20]
+2026-12-08T23:17:53.274+05:30 DEBUG 21516 --- [    req-seq-ins] org.hibernate.SQL                        : insert into batch_item (code,qty,id) values (?,?,?)
+2026-12-08T23:17:53.274+05:30 TRACE 21516 --- [    req-seq-ins] org.hibernate.orm.jdbc.bind              : binding parameter (1:VARCHAR) <- [BATCH-20]
+2026-12-08T23:17:53.274+05:30 TRACE 21516 --- [    req-seq-ins] org.hibernate.orm.jdbc.bind              : binding parameter (2:INTEGER) <- [21]
+2026-12-08T23:17:53.274+05:30 TRACE 21516 --- [    req-seq-ins] org.hibernate.orm.jdbc.bind              : binding parameter (3:BIGINT) <- [21]
+2026-12-08T23:17:53.274+05:30 DEBUG 21516 --- [    req-seq-ins] org.hibernate.SQL                        : insert into batch_item (code,qty,id) values (?,?,?)
+2026-12-08T23:17:53.274+05:30 TRACE 21516 --- [    req-seq-ins] org.hibernate.orm.jdbc.bind              : binding parameter (1:VARCHAR) <- [BATCH-21]
+2026-12-08T23:17:53.274+05:30 TRACE 21516 --- [    req-seq-ins] org.hibernate.orm.jdbc.bind              : binding parameter (2:INTEGER) <- [22]
+2026-12-08T23:17:53.274+05:30 TRACE 21516 --- [    req-seq-ins] org.hibernate.orm.jdbc.bind              : binding parameter (3:BIGINT) <- [22]
+2026-12-08T23:17:53.274+05:30 DEBUG 21516 --- [    req-seq-ins] org.hibernate.SQL                        : insert into batch_item (code,qty,id) values (?,?,?)
+2026-12-08T23:17:53.274+05:30 TRACE 21516 --- [    req-seq-ins] org.hibernate.orm.jdbc.bind              : binding parameter (1:VARCHAR) <- [BATCH-22]
+2026-12-08T23:17:53.274+05:30 TRACE 21516 --- [    req-seq-ins] org.hibernate.orm.jdbc.bind              : binding parameter (2:INTEGER) <- [23]
+2026-12-08T23:17:53.274+05:30 TRACE 21516 --- [    req-seq-ins] org.hibernate.orm.jdbc.bind              : binding parameter (3:BIGINT) <- [23]
+2026-12-08T23:17:53.274+05:30 DEBUG 21516 --- [    req-seq-ins] org.hibernate.SQL                        : insert into batch_item (code,qty,id) values (?,?,?)
+2026-12-08T23:17:53.274+05:30 TRACE 21516 --- [    req-seq-ins] org.hibernate.orm.jdbc.bind              : binding parameter (1:VARCHAR) <- [BATCH-23]
+2026-12-08T23:17:53.274+05:30 TRACE 21516 --- [    req-seq-ins] org.hibernate.orm.jdbc.bind              : binding parameter (2:INTEGER) <- [24]
+2026-12-08T23:17:53.274+05:30 TRACE 21516 --- [    req-seq-ins] org.hibernate.orm.jdbc.bind              : binding parameter (3:BIGINT) <- [24]
+2026-12-08T23:17:53.274+05:30 DEBUG 21516 --- [    req-seq-ins] org.hibernate.SQL                        : insert into batch_item (code,qty,id) values (?,?,?)
+2026-12-08T23:17:53.274+05:30 TRACE 21516 --- [    req-seq-ins] org.hibernate.orm.jdbc.bind              : binding parameter (1:VARCHAR) <- [BATCH-24]
+2026-12-08T23:17:53.274+05:30 TRACE 21516 --- [    req-seq-ins] org.hibernate.orm.jdbc.bind              : binding parameter (2:INTEGER) <- [25]
+2026-12-08T23:17:53.274+05:30 TRACE 21516 --- [    req-seq-ins] org.hibernate.orm.jdbc.bind              : binding parameter (3:BIGINT) <- [25]
+2026-12-08T23:17:53.275+05:30 DEBUG 21516 --- [    req-seq-ins] org.hibernate.SQL                        : insert into batch_item (code,qty,id) values (?,?,?)
+2026-12-08T23:17:53.275+05:30 TRACE 21516 --- [    req-seq-ins] org.hibernate.orm.jdbc.bind              : binding parameter (1:VARCHAR) <- [BATCH-25]
+2026-12-08T23:17:53.275+05:30 TRACE 21516 --- [    req-seq-ins] org.hibernate.orm.jdbc.bind              : binding parameter (2:INTEGER) <- [26]
+2026-12-08T23:17:53.275+05:30 TRACE 21516 --- [    req-seq-ins] org.hibernate.orm.jdbc.bind              : binding parameter (3:BIGINT) <- [26]
+2026-12-08T23:17:53.275+05:30 DEBUG 21516 --- [    req-seq-ins] org.hibernate.SQL                        : insert into batch_item (code,qty,id) values (?,?,?)
+2026-12-08T23:17:53.275+05:30 TRACE 21516 --- [    req-seq-ins] org.hibernate.orm.jdbc.bind              : binding parameter (1:VARCHAR) <- [BATCH-26]
+2026-12-08T23:17:53.275+05:30 TRACE 21516 --- [    req-seq-ins] org.hibernate.orm.jdbc.bind              : binding parameter (2:INTEGER) <- [27]
+2026-12-08T23:17:53.275+05:30 TRACE 21516 --- [    req-seq-ins] org.hibernate.orm.jdbc.bind              : binding parameter (3:BIGINT) <- [27]
+2026-12-08T23:17:53.276+05:30 DEBUG 21516 --- [    req-seq-ins] org.hibernate.SQL                        : insert into batch_item (code,qty,id) values (?,?,?)
+2026-12-08T23:17:53.276+05:30 TRACE 21516 --- [    req-seq-ins] org.hibernate.orm.jdbc.bind              : binding parameter (1:VARCHAR) <- [BATCH-27]
+2026-12-08T23:17:53.276+05:30 TRACE 21516 --- [    req-seq-ins] org.hibernate.orm.jdbc.bind              : binding parameter (2:INTEGER) <- [28]
+2026-12-08T23:17:53.276+05:30 TRACE 21516 --- [    req-seq-ins] org.hibernate.orm.jdbc.bind              : binding parameter (3:BIGINT) <- [28]
+2026-12-08T23:17:53.276+05:30 DEBUG 21516 --- [    req-seq-ins] org.hibernate.SQL                        : insert into batch_item (code,qty,id) values (?,?,?)
+2026-12-08T23:17:53.276+05:30 TRACE 21516 --- [    req-seq-ins] org.hibernate.orm.jdbc.bind              : binding parameter (1:VARCHAR) <- [BATCH-28]
+2026-12-08T23:17:53.276+05:30 TRACE 21516 --- [    req-seq-ins] org.hibernate.orm.jdbc.bind              : binding parameter (2:INTEGER) <- [29]
+2026-12-08T23:17:53.276+05:30 TRACE 21516 --- [    req-seq-ins] org.hibernate.orm.jdbc.bind              : binding parameter (3:BIGINT) <- [29]
+2026-12-08T23:17:53.276+05:30 DEBUG 21516 --- [    req-seq-ins] org.hibernate.SQL                        : insert into batch_item (code,qty,id) values (?,?,?)
+2026-12-08T23:17:53.276+05:30 TRACE 21516 --- [    req-seq-ins] org.hibernate.orm.jdbc.bind              : binding parameter (1:VARCHAR) <- [BATCH-29]
+2026-12-08T23:17:53.276+05:30 TRACE 21516 --- [    req-seq-ins] org.hibernate.orm.jdbc.bind              : binding parameter (2:INTEGER) <- [30]
+2026-12-08T23:17:53.276+05:30 TRACE 21516 --- [    req-seq-ins] org.hibernate.orm.jdbc.bind              : binding parameter (3:BIGINT) <- [30]
+2026-12-08T23:17:53.276+05:30 DEBUG 21516 --- [    req-seq-ins] org.hibernate.SQL                        : insert into batch_item (code,qty,id) values (?,?,?)
+2026-12-08T23:17:53.276+05:30 TRACE 21516 --- [    req-seq-ins] org.hibernate.orm.jdbc.bind              : binding parameter (1:VARCHAR) <- [BATCH-30]
+2026-12-08T23:17:53.276+05:30 TRACE 21516 --- [    req-seq-ins] org.hibernate.orm.jdbc.bind              : binding parameter (2:INTEGER) <- [31]
+2026-12-08T23:17:53.276+05:30 TRACE 21516 --- [    req-seq-ins] org.hibernate.orm.jdbc.bind              : binding parameter (3:BIGINT) <- [31]
+2026-12-08T23:17:53.276+05:30 DEBUG 21516 --- [    req-seq-ins] org.hibernate.SQL                        : insert into batch_item (code,qty,id) values (?,?,?)
+2026-12-08T23:17:53.276+05:30 TRACE 21516 --- [    req-seq-ins] org.hibernate.orm.jdbc.bind              : binding parameter (1:VARCHAR) <- [BATCH-31]
+2026-12-08T23:17:53.276+05:30 TRACE 21516 --- [    req-seq-ins] org.hibernate.orm.jdbc.bind              : binding parameter (2:INTEGER) <- [32]
+2026-12-08T23:17:53.276+05:30 TRACE 21516 --- [    req-seq-ins] org.hibernate.orm.jdbc.bind              : binding parameter (3:BIGINT) <- [32]
+2026-12-08T23:17:53.276+05:30 DEBUG 21516 --- [    req-seq-ins] org.hibernate.SQL                        : insert into batch_item (code,qty,id) values (?,?,?)
+2026-12-08T23:17:53.276+05:30 TRACE 21516 --- [    req-seq-ins] org.hibernate.orm.jdbc.bind              : binding parameter (1:VARCHAR) <- [BATCH-32]
+2026-12-08T23:17:53.276+05:30 TRACE 21516 --- [    req-seq-ins] org.hibernate.orm.jdbc.bind              : binding parameter (2:INTEGER) <- [33]
+2026-12-08T23:17:53.276+05:30 TRACE 21516 --- [    req-seq-ins] org.hibernate.orm.jdbc.bind              : binding parameter (3:BIGINT) <- [33]
+2026-12-08T23:17:53.276+05:30 DEBUG 21516 --- [    req-seq-ins] org.hibernate.SQL                        : insert into batch_item (code,qty,id) values (?,?,?)
+2026-12-08T23:17:53.276+05:30 TRACE 21516 --- [    req-seq-ins] org.hibernate.orm.jdbc.bind              : binding parameter (1:VARCHAR) <- [BATCH-33]
+2026-12-08T23:17:53.276+05:30 TRACE 21516 --- [    req-seq-ins] org.hibernate.orm.jdbc.bind              : binding parameter (2:INTEGER) <- [34]
+2026-12-08T23:17:53.276+05:30 TRACE 21516 --- [    req-seq-ins] org.hibernate.orm.jdbc.bind              : binding parameter (3:BIGINT) <- [34]
+2026-12-08T23:17:53.277+05:30 DEBUG 21516 --- [    req-seq-ins] org.hibernate.SQL                        : insert into batch_item (code,qty,id) values (?,?,?)
+2026-12-08T23:17:53.277+05:30 TRACE 21516 --- [    req-seq-ins] org.hibernate.orm.jdbc.bind              : binding parameter (1:VARCHAR) <- [BATCH-34]
+2026-12-08T23:17:53.277+05:30 TRACE 21516 --- [    req-seq-ins] org.hibernate.orm.jdbc.bind              : binding parameter (2:INTEGER) <- [35]
+2026-12-08T23:17:53.277+05:30 TRACE 21516 --- [    req-seq-ins] org.hibernate.orm.jdbc.bind              : binding parameter (3:BIGINT) <- [35]
+2026-12-08T23:17:53.277+05:30 DEBUG 21516 --- [    req-seq-ins] org.hibernate.SQL                        : insert into batch_item (code,qty,id) values (?,?,?)
+2026-12-08T23:17:53.277+05:30 TRACE 21516 --- [    req-seq-ins] org.hibernate.orm.jdbc.bind              : binding parameter (1:VARCHAR) <- [BATCH-35]
+2026-12-08T23:17:53.277+05:30 TRACE 21516 --- [    req-seq-ins] org.hibernate.orm.jdbc.bind              : binding parameter (2:INTEGER) <- [36]
+2026-12-08T23:17:53.277+05:30 TRACE 21516 --- [    req-seq-ins] org.hibernate.orm.jdbc.bind              : binding parameter (3:BIGINT) <- [36]
+2026-12-08T23:17:53.277+05:30 DEBUG 21516 --- [    req-seq-ins] org.hibernate.SQL                        : insert into batch_item (code,qty,id) values (?,?,?)
+2026-12-08T23:17:53.277+05:30 TRACE 21516 --- [    req-seq-ins] org.hibernate.orm.jdbc.bind              : binding parameter (1:VARCHAR) <- [BATCH-36]
+2026-12-08T23:17:53.277+05:30 TRACE 21516 --- [    req-seq-ins] org.hibernate.orm.jdbc.bind              : binding parameter (2:INTEGER) <- [37]
+2026-12-08T23:17:53.277+05:30 TRACE 21516 --- [    req-seq-ins] org.hibernate.orm.jdbc.bind              : binding parameter (3:BIGINT) <- [37]
+2026-12-08T23:17:53.277+05:30 DEBUG 21516 --- [    req-seq-ins] org.hibernate.SQL                        : insert into batch_item (code,qty,id) values (?,?,?)
+2026-12-08T23:17:53.277+05:30 TRACE 21516 --- [    req-seq-ins] org.hibernate.orm.jdbc.bind              : binding parameter (1:VARCHAR) <- [BATCH-37]
+2026-12-08T23:17:53.277+05:30 TRACE 21516 --- [    req-seq-ins] org.hibernate.orm.jdbc.bind              : binding parameter (2:INTEGER) <- [38]
+2026-12-08T23:17:53.277+05:30 TRACE 21516 --- [    req-seq-ins] org.hibernate.orm.jdbc.bind              : binding parameter (3:BIGINT) <- [38]
+2026-12-08T23:17:53.277+05:30 DEBUG 21516 --- [    req-seq-ins] org.hibernate.SQL                        : insert into batch_item (code,qty,id) values (?,?,?)
+2026-12-08T23:17:53.277+05:30 TRACE 21516 --- [    req-seq-ins] org.hibernate.orm.jdbc.bind              : binding parameter (1:VARCHAR) <- [BATCH-38]
+2026-12-08T23:17:53.277+05:30 TRACE 21516 --- [    req-seq-ins] org.hibernate.orm.jdbc.bind              : binding parameter (2:INTEGER) <- [39]
+2026-12-08T23:17:53.277+05:30 TRACE 21516 --- [    req-seq-ins] org.hibernate.orm.jdbc.bind              : binding parameter (3:BIGINT) <- [39]
+2026-12-08T23:17:53.277+05:30 DEBUG 21516 --- [    req-seq-ins] org.hibernate.SQL                        : insert into batch_item (code,qty,id) values (?,?,?)
+2026-12-08T23:17:53.277+05:30 TRACE 21516 --- [    req-seq-ins] org.hibernate.orm.jdbc.bind              : binding parameter (1:VARCHAR) <- [BATCH-39]
+2026-12-08T23:17:53.277+05:30 TRACE 21516 --- [    req-seq-ins] org.hibernate.orm.jdbc.bind              : binding parameter (2:INTEGER) <- [40]
+2026-12-08T23:17:53.277+05:30 TRACE 21516 --- [    req-seq-ins] org.hibernate.orm.jdbc.bind              : binding parameter (3:BIGINT) <- [40]
+2026-12-08T23:17:53.277+05:30 DEBUG 21516 --- [    req-seq-ins] org.hibernate.SQL                        : insert into batch_item (code,qty,id) values (?,?,?)
+2026-12-08T23:17:53.277+05:30 TRACE 21516 --- [    req-seq-ins] org.hibernate.orm.jdbc.bind              : binding parameter (1:VARCHAR) <- [BATCH-40]
+2026-12-08T23:17:53.277+05:30 TRACE 21516 --- [    req-seq-ins] org.hibernate.orm.jdbc.bind              : binding parameter (2:INTEGER) <- [41]
+2026-12-08T23:17:53.277+05:30 TRACE 21516 --- [    req-seq-ins] org.hibernate.orm.jdbc.bind              : binding parameter (3:BIGINT) <- [41]
+2026-12-08T23:17:53.277+05:30 DEBUG 21516 --- [    req-seq-ins] org.hibernate.SQL                        : insert into batch_item (code,qty,id) values (?,?,?)
+2026-12-08T23:17:53.277+05:30 TRACE 21516 --- [    req-seq-ins] org.hibernate.orm.jdbc.bind              : binding parameter (1:VARCHAR) <- [BATCH-41]
+2026-12-08T23:17:53.277+05:30 TRACE 21516 --- [    req-seq-ins] org.hibernate.orm.jdbc.bind              : binding parameter (2:INTEGER) <- [42]
+2026-12-08T23:17:53.277+05:30 TRACE 21516 --- [    req-seq-ins] org.hibernate.orm.jdbc.bind              : binding parameter (3:BIGINT) <- [42]
+2026-12-08T23:17:53.278+05:30 DEBUG 21516 --- [    req-seq-ins] org.hibernate.SQL                        : insert into batch_item (code,qty,id) values (?,?,?)
+2026-12-08T23:17:53.278+05:30 TRACE 21516 --- [    req-seq-ins] org.hibernate.orm.jdbc.bind              : binding parameter (1:VARCHAR) <- [BATCH-42]
+2026-12-08T23:17:53.278+05:30 TRACE 21516 --- [    req-seq-ins] org.hibernate.orm.jdbc.bind              : binding parameter (2:INTEGER) <- [43]
+2026-12-08T23:17:53.278+05:30 TRACE 21516 --- [    req-seq-ins] org.hibernate.orm.jdbc.bind              : binding parameter (3:BIGINT) <- [43]
+2026-12-08T23:17:53.278+05:30 DEBUG 21516 --- [    req-seq-ins] org.hibernate.SQL                        : insert into batch_item (code,qty,id) values (?,?,?)
+2026-12-08T23:17:53.278+05:30 TRACE 21516 --- [    req-seq-ins] org.hibernate.orm.jdbc.bind              : binding parameter (1:VARCHAR) <- [BATCH-43]
+2026-12-08T23:17:53.278+05:30 TRACE 21516 --- [    req-seq-ins] org.hibernate.orm.jdbc.bind              : binding parameter (2:INTEGER) <- [44]
+2026-12-08T23:17:53.278+05:30 TRACE 21516 --- [    req-seq-ins] org.hibernate.orm.jdbc.bind              : binding parameter (3:BIGINT) <- [44]
+2026-12-08T23:17:53.278+05:30 DEBUG 21516 --- [    req-seq-ins] org.hibernate.SQL                        : insert into batch_item (code,qty,id) values (?,?,?)
+2026-12-08T23:17:53.278+05:30 TRACE 21516 --- [    req-seq-ins] org.hibernate.orm.jdbc.bind              : binding parameter (1:VARCHAR) <- [BATCH-44]
+2026-12-08T23:17:53.278+05:30 TRACE 21516 --- [    req-seq-ins] org.hibernate.orm.jdbc.bind              : binding parameter (2:INTEGER) <- [45]
+2026-12-08T23:17:53.278+05:30 TRACE 21516 --- [    req-seq-ins] org.hibernate.orm.jdbc.bind              : binding parameter (3:BIGINT) <- [45]
+2026-12-08T23:17:53.278+05:30 DEBUG 21516 --- [    req-seq-ins] org.hibernate.SQL                        : insert into batch_item (code,qty,id) values (?,?,?)
+2026-12-08T23:17:53.278+05:30 TRACE 21516 --- [    req-seq-ins] org.hibernate.orm.jdbc.bind              : binding parameter (1:VARCHAR) <- [BATCH-45]
+2026-12-08T23:17:53.278+05:30 TRACE 21516 --- [    req-seq-ins] org.hibernate.orm.jdbc.bind              : binding parameter (2:INTEGER) <- [46]
+2026-12-08T23:17:53.278+05:30 TRACE 21516 --- [    req-seq-ins] org.hibernate.orm.jdbc.bind              : binding parameter (3:BIGINT) <- [46]
+2026-12-08T23:17:53.278+05:30 DEBUG 21516 --- [    req-seq-ins] org.hibernate.SQL                        : insert into batch_item (code,qty,id) values (?,?,?)
+2026-12-08T23:17:53.278+05:30 TRACE 21516 --- [    req-seq-ins] org.hibernate.orm.jdbc.bind              : binding parameter (1:VARCHAR) <- [BATCH-46]
+2026-12-08T23:17:53.278+05:30 TRACE 21516 --- [    req-seq-ins] org.hibernate.orm.jdbc.bind              : binding parameter (2:INTEGER) <- [47]
+2026-12-08T23:17:53.278+05:30 TRACE 21516 --- [    req-seq-ins] org.hibernate.orm.jdbc.bind              : binding parameter (3:BIGINT) <- [47]
+2026-12-08T23:17:53.278+05:30 DEBUG 21516 --- [    req-seq-ins] org.hibernate.SQL                        : insert into batch_item (code,qty,id) values (?,?,?)
+2026-12-08T23:17:53.278+05:30 TRACE 21516 --- [    req-seq-ins] org.hibernate.orm.jdbc.bind              : binding parameter (1:VARCHAR) <- [BATCH-47]
+2026-12-08T23:17:53.278+05:30 TRACE 21516 --- [    req-seq-ins] org.hibernate.orm.jdbc.bind              : binding parameter (2:INTEGER) <- [48]
+2026-12-08T23:17:53.278+05:30 TRACE 21516 --- [    req-seq-ins] org.hibernate.orm.jdbc.bind              : binding parameter (3:BIGINT) <- [48]
+2026-12-08T23:17:53.278+05:30 DEBUG 21516 --- [    req-seq-ins] org.hibernate.SQL                        : insert into batch_item (code,qty,id) values (?,?,?)
+2026-12-08T23:17:53.278+05:30 TRACE 21516 --- [    req-seq-ins] org.hibernate.orm.jdbc.bind              : binding parameter (1:VARCHAR) <- [BATCH-48]
+2026-12-08T23:17:53.278+05:30 TRACE 21516 --- [    req-seq-ins] org.hibernate.orm.jdbc.bind              : binding parameter (2:INTEGER) <- [49]
+2026-12-08T23:17:53.278+05:30 TRACE 21516 --- [    req-seq-ins] org.hibernate.orm.jdbc.bind              : binding parameter (3:BIGINT) <- [49]
+2026-12-08T23:17:53.278+05:30 DEBUG 21516 --- [    req-seq-ins] org.hibernate.SQL                        : insert into batch_item (code,qty,id) values (?,?,?)
+2026-12-08T23:17:53.278+05:30 TRACE 21516 --- [    req-seq-ins] org.hibernate.orm.jdbc.bind              : binding parameter (1:VARCHAR) <- [BATCH-49]
+2026-12-08T23:17:53.278+05:30 TRACE 21516 --- [    req-seq-ins] org.hibernate.orm.jdbc.bind              : binding parameter (2:INTEGER) <- [50]
+2026-12-08T23:17:53.278+05:30 TRACE 21516 --- [    req-seq-ins] org.hibernate.orm.jdbc.bind              : binding parameter (3:BIGINT) <- [50]
+2026-12-08T23:17:53.281+05:30  INFO 21516 --- [    req-seq-ins] com.acme.orders.ScenarioRunner           : SCENARIO END batched_sequence_inserts
+2026-12-08T23:17:53.320+05:30  INFO 21516 --- [ionShutdownHook] j.LocalContainerEntityManagerFactoryBean : Closing JPA EntityManagerFactory for persistence unit 'default'
+2026-12-08T23:17:53.322+05:30  INFO 21516 --- [ionShutdownHook] com.zaxxer.hikari.HikariDataSource       : HikariPool-1 - Shutdown initiated...
+2026-12-08T23:17:53.346+05:30  INFO 21516 --- [ionShutdownHook] com.zaxxer.hikari.HikariDataSource       : HikariPool-1 - Shutdown completed.
