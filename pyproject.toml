@@ -1,0 +1,62 @@
+[build-system]
+requires = ["hatchling"]
+build-backend = "hatchling.build"
+
+[project]
+name = "jpa-sql-analyzer-mcp"
+version = "1.0.0"
+description = "JPA/Hibernate SQL performance analyzer MCP server: find N+1 queries, slow and repeated SQL, un-batched writes, and missing indexes from Hibernate logs and entity mappings; prepare EXPLAIN calls for db-mcp and propose concrete JPA fixes"
+readme = "README.md"
+requires-python = ">=3.10"
+license = { text = "MIT" }
+authors = [
+    { name = "Pawan Gunjkar", email = "pawangunjkar@gmail.com" },
+]
+keywords = [
+    "mcp",
+    "jpa",
+    "hibernate",
+    "sql",
+    "n+1",
+    "performance",
+    "spring-data",
+    "explain",
+    "index",
+]
+classifiers = [
+    "Development Status :: 5 - Production/Stable",
+    "Intended Audience :: Developers",
+    "License :: OSI Approved :: MIT License",
+    "Operating System :: OS Independent",
+    "Programming Language :: Python :: 3",
+    "Programming Language :: Python :: 3.10",
+    "Programming Language :: Python :: 3.11",
+    "Programming Language :: Python :: 3.12",
+    "Programming Language :: Python :: 3.13",
+    "Programming Language :: Python :: 3.14",
+    "Topic :: Software Development :: Debuggers",
+    "Topic :: Database",
+]
+dependencies = [
+    "mcp[cli]>=1.28,<2",
+]
+
+[project.optional-dependencies]
+dev = [
+    "pytest>=8.0",
+]
+
+[project.scripts]
+jpa-sql-analyzer-mcp = "jpa_sql_analyzer_mcp.server:main"
+
+[project.urls]
+Homepage = "https://github.com/Pawangunjkar/jpa-sql-analyzer-mcp"
+Repository = "https://github.com/Pawangunjkar/jpa-sql-analyzer-mcp"
+Issues = "https://github.com/Pawangunjkar/jpa-sql-analyzer-mcp/issues"
+Documentation = "https://github.com/Pawangunjkar/jpa-sql-analyzer-mcp#readme"
+
+[tool.hatch.build.targets.wheel]
+packages = ["src/jpa_sql_analyzer_mcp"]
+
+[tool.pytest.ini_options]
+testpaths = ["tests"]
