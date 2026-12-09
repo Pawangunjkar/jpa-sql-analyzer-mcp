@@ -593,9 +593,13 @@ def register_mapping_tools(mcp: "FastMCP", ctx: "JpaContext") -> None:
 
             lines.append("")
             lines.append("Next")
-            if queries:
+            real_q = next(
+                (q for q in queries if q.kind == "select" and q.tables and not q.normal_form.startswith("select next value for")),
+                queries[0] if queries else None,
+            )
+            if real_q:
                 lines.append(
-                    f"  1. {call('jpa_explain_request', sql_or_group=sql.strip() or queries[0].normal_form, dialect=eff_dialect, evidence=evidence_ref(ev_src) if ev_src else None)}"
+                    f"  1. {call('jpa_explain_request', sql_or_group=sql.strip() or real_q.normal_form, dialect=eff_dialect, evidence=evidence_ref(ev_src) if ev_src else None)}"
                     " — check query plan via db-mcp"
                 )
             lines.append(

@@ -66,3 +66,33 @@ Real captures: verified fixes, `jpa_compare_runs`, and `jpa_analyze` directly on
 Decisions: none (existing DEC-001..DEC-013 applied)
 Known gaps: none
 Next: Phase 6 — `jpa_report`, `prompts.py`, `README.md`, `CHANGELOG.md`, safety/hygiene/registration tests, `uv build` wheel verification, `smoke_stdio.py` against fresh wheel venv, and full Phase 6 self-review on every real capture over stdio.
+
+## Phase 6 — Report, Prompts, Docs, Packaging, Hygiene & Self-Review — 2026-12-09 15:04 UTC
+Gate: PASSED
+Done:
+- Implemented `jpa_report(title="", save=False)` in `analyze_tools.py` (Summary, Findings by severity, Fixes with code, Expected counts, Database checks, optional `jpa_compare_runs` before/after table, redacted Normalised SQL appendix, and `<JPA_REPORT_DIR>/<UTC>-<slug>.md` file export).
+- Implemented 4 MCP prompts in `prompts.py` (`jpa_find_n_plus_one`, `jpa_slow_endpoint`, `jpa_check_indexes`, `jpa_verify_fix`) and wired into `server.py`.
+- Wrote full `README.md` (with Boot 2/3 capture guides, p6spy/datasource-proxy setup, TRACE bind warning, db-mcp & appserver-mcp integration, worked `orders-boot3` example, configuration, safety, and limitations) and `CHANGELOG.md` (`1.0.0`).
+- Added `tests/test_phase6_report_hygiene.py` covering Section 13.3 items 17 & 18 (15 tools, 4 prompts, `jpa://rules`, `Args:` + read-only annotations, outside-root refusal, `JPA_SHOW_BIND_VALUES=false`, secret masking in `db_query`, placeholder-free check across all 15 tools, plurals/alignment, `jpa_report` disk save).
+- Built sdist and wheel via `uv build`, installed `dist/jpa_sql_analyzer_mcp-1.0.0-py3-none-any.whl` into fresh `.venv-wheel` with Section 2 pinned packages, and verified `PYTHONIOENCODING=utf-8 .venv-wheel\Scripts\python.exe scripts\smoke_stdio.py` -> `SMOKE OK`.
+
+### Phase 6 Self-Review Checklist (Sections 6, 8, 9, 10, 11, 12 against code + stdio output inspection)
+- Section 6 (Safety): ✅ Read-only tools with `ToolAnnotations(readOnlyHint=True)`, path guard (`resolve_allowed`), hardened git (`rev-parse`/`ls-files`/`log`), central `@_guarded` redaction + `JPA_SHOW_BIND_VALUES`, no `db_execute`, `ANALYZE` strictly refused on non-SELECTs.
+- Section 8 (SQL Evidence): ✅ All 9 SQL log formats (`hibernate_sql` 5/6 + `format_sql` + `use_sql_comments`, `show_sql`, `BasicBinder` / `orm.jdbc.bind` TRACE, `SQL_SLOW` 5/6, `p6spy`, `datasource-proxy`, PG slow, MySQL slow, `pg_stat_statements` 12 & 13+), Hibernate 5/6 alias folding, noise filtering, cross-logger de-duplication, 4 unit-boundary strategies, `Session Metrics` + `HHH000117` + `logSummary()`.
+- Section 9 (Rules & Migrations): ✅ 33 rules (`nplus=6`, `fetch=6`, `query=6`, `index=5`, `plan=6`, `config=4`), positive & negative test per rule, `jpa://rules` Markdown resource, `@Table(indexes)` + Flyway version order + Liquibase XML/YAML/JSON.
+- Section 10 (Fixes): ✅ Paged vs unpaged N+1 separation (`@BatchSize`/two-query vs `@EntityGraph`/`JOIN FETCH`, never `JOIN FETCH` on `Pageable`), `FETCH-002`/`FETCH-003` bag & cartesian caveats, EAGER->LAZY + OSIV `LazyInitializationException` caveat, inverse `@OneToOne` `@MapsId`/bytecode enhancement, read-only DTO projection, `IDENTITY`->`SEQUENCE`, Flyway next-version & `CONCURRENTLY` `-- flyway:executeInTransaction=false`.
+- Section 11 (Plans & db-mcp): ✅ `?` -> `:pN` (typed `params_json`, secret binds masked `<a real ...>`) or PG 16+ `GENERIC_PLAN` `$1..$n`, PG/MySQL/SQLite index queries, Oracle/SQL Server multi-statement notes, `db-mcp` wrapper + PG/MySQL/SQLite/Oracle/MSSQL plan parsers, estimates vs measured distinction, `PLAN-001`..`PLAN-006`.
+- Section 12 (Tools, Prompt & Format): ✅ Exact 15 tools + 4 prompts + `jpa://rules`; `jpa_analyze` follows 12.1 format with complete `db_query` SQL.
+- Self-review fixes applied after reading stdio outputs across all 15 tools:
+  1. Fixed `_map_association` step-2 fallback in `patterns.py` so `parent_table` is checked (`orders` matched instead of `customer_profile` on `collection_n_plus_one`, enabling exact `OrderRepository.findByStatus(Pageable)` + `FIX-PAGED-COLLECTION` detection).
+  2. Stripped `(args)` signature in `fixes.py` `_resolve_repo_method` (removed double `()()`), deduplicated identical fixes, sorted `unbatched_writes` to prioritize `QRY-005` `IDENTITY`.
+  3. Coerced integer strings with SQL type `NUMERIC`/`DECIMAL` to `int` rather than `float` in `plans.py` (`{"p1": 1}` instead of `1.0`).
+  4. Deduplicated `FETCH-001`/`FETCH-002` in `analyze_tools.py` and prioritized non-sequence SELECTs in `mapping_tools.py` `Next` lines.
+
+Tests: 68/69 passed (1 skipped: Windows `os.symlink` privilege check in `test_symlink_escape_rejected`)
+Real captures: verified all 15 tools over live stdio against `orders-boot2`, `orders-boot3`, and `db_mcp_sqlite_*.json`
+Decisions: DEC-001..DEC-013 (all recorded)
+Known gaps:
+- PostgreSQL and MySQL binaries are not installed locally, so `postgresql_slow.log`, `mysql_slow.log`, `pg_stat_statements_*.csv`, `postgresql_explain.*`, `mysql_explain.json`, `oracle_xplan.txt`, and `sqlserver_showplan.txt` under `tests/fixtures/docs/` are from official documentation (marked `from documentation, not generated`), rather than locally captured runs.
+- `test_symlink_escape_rejected` in `tests/test_phase1_safety.py` skips on Windows without Developer Mode / SeCreateSymbolicLinkPrivilege.
+Next: Project complete (Phases 1–6 done).

@@ -42,30 +42,12 @@ def test_fix_paged_vs_unpaged_and_multiple_bags_and_flyway_version() -> None:
     schema_model = collect_schema_indexes(str(repo_path), repo_model, ctx)
     pat = analyze_patterns(parsed, repo_model=repo_model, min_repeats=5)
 
-    # Unpaged collection N+1 -> EntityGraph / JOIN FETCH + FETCH-002 multiple-bag caveat on Order
-    unpaged_p = next(
+    # Real collection_n_plus_one in orders-boot3 IS paged (findByStatus(String, Pageable))!
+    # Paged collection N+1 must NEVER recommend JOIN FETCH; must recommend batch size / two-query
+    paged_p = next(
         p for p in pat.n_plus_one
         if "collection_n_plus_one" in p.origin and p.association and p.association.attr_name == "items"
     )
-    unpaged_fix = generate_nplus_fix(unpaged_p, repo_model=repo_model)
-    assert unpaged_fix.fix_id == "FIX-NPLUS-COLLECTION"
-    unpaged_blob = "\n".join(unpaged_fix.code_lines)
-    assert "@EntityGraph" in unpaged_blob or "join fetch" in unpaged_blob.lower()
-    assert any("FETCH-002" in c or "MultipleBagFetchException" in c for c in unpaged_fix.caveats)
-    assert "1 select" in unpaged_fix.expected_count
-
-    # Paged collection N+1 must NEVER recommend JOIN FETCH; must recommend batch size / two-query
-    from dataclasses import replace
-    from jpa_sql_analyzer_mcp.patterns import RepoMethodMatch
-    paged_method = RepoMethodMatch(
-        repo_name="OrderRepository",
-        method_name="findByStatus",
-        file=str(repo_path / "src/main/java/com/acme/orders/OrderRepository.java"),
-        line=20,
-        is_paged=True,
-        reason="paged",
-    )
-    paged_p = replace(unpaged_p, starting_methods=[paged_method])
     paged_fix = generate_nplus_fix(paged_p, repo_model=repo_model)
     assert paged_fix.fix_id == "FIX-PAGED-COLLECTION"
     code_blob = "\n".join(paged_fix.code_lines)
@@ -73,6 +55,29 @@ def test_fix_paged_vs_unpaged_and_multiple_bags_and_flyway_version() -> None:
     assert "FETCH-001" in code_blob
     assert "left join fetch" not in code_blob.lower()
     assert "1 +" in paged_fix.expected_count
+
+    # Unpaged collection N+1 -> EntityGraph / JOIN FETCH + FETCH-002 multiple-bag caveat on Order
+    from dataclasses import replace
+    from jpa_sql_analyzer_mcp.patterns import RepoMethodMatch
+    unpaged_method = RepoMethodMatch(
+        repo_name="OrderRepository",
+        method_name="findAllByStatus",
+        file=str(repo_path / "src/main/java/com/acme/orders/repo/OrderRepository.java"),
+        line=15,
+        is_paged=False,
+        reason="unpaged predicate",
+    )
+    unpaged_parent = replace(
+        paged_p.parent_stmt,
+        norm=replace(paged_p.parent_stmt.norm, is_paged=False),
+    )
+    unpaged_p = replace(paged_p, parent_stmt=unpaged_parent, starting_methods=[unpaged_method])
+    unpaged_fix = generate_nplus_fix(unpaged_p, repo_model=repo_model)
+    assert unpaged_fix.fix_id == "FIX-NPLUS-COLLECTION"
+    unpaged_blob = "\n".join(unpaged_fix.code_lines)
+    assert "@EntityGraph" in unpaged_blob or "join fetch" in unpaged_blob.lower()
+    assert any("FETCH-002" in c or "MultipleBagFetchException" in c for c in unpaged_fix.caveats)
+    assert "1 select" in unpaged_fix.expected_count
 
     # Next Flyway version after V1__init.sql -> V2__...sql
     idx_finding = IndexFinding(

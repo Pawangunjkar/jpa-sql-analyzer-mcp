@@ -1,13 +1,12 @@
 """
-End-to-end JPA analysis tool (`jpa_analyze`) orchestrating log parsing, unit grouping,
-N+1 / pattern / slow detection, entity & index mapping, concrete fixes, and db-mcp
-EXPLAIN hand-off calls.
+End-to-end JPA analysis (`jpa_analyze`) and Markdown report generation (`jpa_report`).
 
 Author: Pawan Gunjkar (pawangunjkar@gmail.com)
 """
 
 from __future__ import annotations
 
+import re
 import time
 from collections import defaultdict
 from datetime import datetime, timezone
@@ -356,12 +355,15 @@ def run_full_analysis(
         any_finding = True
         lines.append(f"  🔁 {w.rule_id}  {w.reason}")
 
+    emitted_rule_ids: set[str] = set()
     for warn in pat.pagination_in_memory[:2]:
         any_finding = True
+        emitted_rule_ids.add("FETCH-001")
         lines.append(f"  ⚠️ FETCH-001  {warn}")
 
     for bag in pat.multiple_bag_errors[:2]:
         any_finding = True
+        emitted_rule_ids.add("FETCH-002")
         lines.append(f"  ⚠️ FETCH-002  {bag}")
 
     if slowest:
@@ -375,8 +377,11 @@ def run_full_analysis(
 
     # Config & Fetch static hits
     for mr in matched_rules:
+        if mr.rule.id in emitted_rule_ids:
+            continue
         if mr.rule.category in ("config",) or (mr.rule.category == "fetch" and mr.rule.id in ("FETCH-001", "FETCH-002", "FETCH-003", "FETCH-004", "FETCH-005", "FETCH-006")):
             any_finding = True
+            emitted_rule_ids.add(mr.rule.id)
             ev_txt = mr.match.evidence[0] if mr.match.evidence else mr.rule.title
             lines.append(f"  ⚙️  {mr.rule.id}  {ev_txt}")
 
@@ -445,8 +450,146 @@ def run_full_analysis(
     return "\n".join(lines)
 
 
+def _render_markdown_report(ctx: JpaContext, title: str = "") -> str:
+    """Build structured Markdown report from ctx.last_analysis and optional ctx.last_comparison."""
+    snap = ctx.last_analysis
+    cmp_snap = ctx.last_comparison
+    heading = (title or "").strip() or "JPA SQL Performance Analysis Report"
+    ts_utc = snap["timestamp_utc"] if snap else datetime.now(timezone.utc).strftime("%Y-%m-%d %H:%M UTC")
+
+    lines: list[str] = [
+        f"# {heading}",
+        "",
+        f"*Generated:* {ts_utc}",
+        "",
+        "## Summary",
+        "",
+    ]
+    if snap:
+        lines.extend([
+            f"- **Source:** `{snap['source']}` ({' + '.join(snap['sources_detected'])})",
+            f"- **Dialect:** `{snap['dialect']}`",
+            f"- **Units of work:** {snap['unit_count']} (boundary: `{snap['boundary_kind']}`)",
+            f"- **Application SQL statements:** {snap['active_statement_count']}",
+        ])
+        if snap.get("repo_path"):
+            lines.append(f"- **Repository:** `{snap['repo_path']}`")
+        if snap.get("slowest"):
+            sl = snap["slowest"]
+            lines.append(
+                f"- **Slowest SQL fingerprint:** `{sl['fp']}` (total {sl['total_ms']:.1f} ms, "
+                f"mean {sl['mean_ms']:.2f} ms across {sl['count']} calls)"
+            )
+    else:
+        lines.append("- No full `jpa_analyze` snapshot in this session (showing latest comparison).")
+
+    # Findings by severity with evidence
+    lines.extend(["", "## Findings by Severity", ""])
+    if snap:
+        pat: PatternAnalysis = snap["patterns"]
+        idx_findings: list[IndexFinding] = snap.get("index_findings") or []
+        matched_rules: list[MatchedRule] = snap.get("matched_rules") or []
+
+        sev_items: list[tuple[str, str, str, list[str]]] = []
+        for p in pat.n_plus_one:
+            sev = "high" if p.confidence == "high" else "medium"
+            ev_lines = [
+                f"Unit `{p.origin or p.unit_id}` — `{p.total_selects_display}` selects"
+                + (f" in {p.unit_time_ms:.1f} ms" if p.unit_time_ms is not None else ""),
+                f"Child `{shorten_sql_preview(p.child_stmt.norm.normal_form, 100)}` ×{p.child_count}",
+            ]
+            if p.association:
+                ev_lines.append(
+                    f"Mapping `{p.association.parent_entity}.{p.association.attr_name}` ({p.association.kind}, fetch={p.association.fetch})"
+                )
+            sev_items.append((sev, f"{p.rule_id} — {p.kind_label}", ", ".join(p.reasons), ev_lines))
+
+        for w in pat.unbatched_writes:
+            sev_items.append(("high" if w.rule_id == "QRY-005" else "medium", f"{w.rule_id} — Un-batched writes", w.reason, []))
+
+        for rq in pat.repeated_queries:
+            sev_items.append(("medium", f"QRY-001 — Repeated identical query (×{rq.repeat_count})", shorten_sql_preview(rq.stmt.norm.normal_form, 100), []))
+
+        for idxf in idx_findings:
+            sev_items.append((idxf.severity, f"{idxf.rule_id} — Index gap on `{idxf.table}({', '.join(idxf.columns)})`", idxf.reason, []))
+
+        for mr in matched_rules:
+            if mr.rule.category in ("config", "fetch"):
+                sev_items.append((mr.confidence, f"{mr.rule.id} — {mr.rule.title}", mr.match.evidence[0] if mr.match.evidence else mr.rule.what_it_matches, []))
+
+        sev_order = {"high": 0, "medium": 1, "low": 2, "info": 3}
+        sev_items.sort(key=lambda it: (sev_order.get(it[0], 9), it[1]))
+
+        if not sev_items:
+            lines.append("No performance anti-patterns detected.")
+        else:
+            for sev, hdr, detail, ev_lines in sev_items:
+                lines.append(f"- **[{sev.upper()}] {hdr}:** {detail}")
+                for el in ev_lines:
+                    lines.append(f"  - {el}")
+    else:
+        lines.append("_Run `jpa_analyze` to populate entity, query, and index findings._")
+
+    # Fixes with code & Expected statement counts
+    lines.extend(["", "## Recommended Fixes & Expected Statement Counts", ""])
+    fixes: list[FixRecommendation] = (snap.get("fixes") or []) if snap else []
+    if not fixes:
+        lines.append("No fixes generated.")
+    else:
+        for i, fx in enumerate(fixes, start=1):
+            lines.append(f"### {i}. [{fx.rule_id}] {fx.title} (`{fx.target_location}`)")
+            lines.append("")
+            lines.append(f"- **Expected statement count:** {fx.expected_count}")
+            lines.append("")
+            lines.append("```java")
+            lines.extend(fx.code_lines)
+            lines.append("```")
+            for cav in fx.caveats:
+                lines.append(f"- **Caveat:** {cav}")
+            lines.append("")
+
+    # Database checks to run
+    lines.extend(["## Database Checks to Run (db-mcp)", ""])
+    db_calls: list[str] = (snap.get("db_calls") or []) if snap else []
+    if db_calls:
+        for dc in db_calls:
+            lines.append(f"- `{dc}`")
+    else:
+        lines.append("_No SQL statements selected for EXPLAIN hand-off._")
+
+    # Before/After comparison if jpa_compare_runs ran
+    if cmp_snap:
+        lines.extend([
+            "",
+            "## Before / After Comparison (`jpa_compare_runs`)",
+            "",
+            f"- **Total SQL statements:** {cmp_snap['before_count']} → {cmp_snap['after_count']} ({cmp_snap['delta']:+d}, {cmp_snap['pct']:+.1f}%)",
+            "",
+            "| Unit / Scope | Before | After | Delta |",
+            "| --- | ---: | ---: | ---: |",
+        ])
+        for ur in cmp_snap.get("units", [])[:20]:
+            d_u = ur["after"] - ur["before"]
+            lines.append(f"| `{ur['unit']}` | {ur['before']} | {ur['after']} | {d_u:+d} |")
+
+    # Appendix: normalized SQL
+    appendix = (snap.get("appendix") or []) if snap else []
+    lines.extend(["", "## Appendix — Normalised SQL (Redacted)", ""])
+    if not appendix:
+        lines.append("_No statements captured._")
+    else:
+        lines.append("| Fingerprint | Kind | Sample Binds | Normalised SQL |")
+        lines.append("| --- | --- | --- | --- |")
+        for row in appendix:
+            sql_safe = row["sql"].replace("|", "\\|")
+            binds_safe = (row["binds"] or "—").replace("|", "\\|")
+            lines.append(f"| `{row['fp']}` | `{row['kind']}` | `{binds_safe}` | `{sql_safe}` |")
+
+    return "\n".join(lines) + "\n"
+
+
 def register_analyze_tools(mcp: FastMCP, ctx: JpaContext) -> None:
-    """Register one-shot jpa_analyze tool (jpa_report added in Phase 6)."""
+    """Register jpa_analyze and jpa_report."""
 
     @mcp.tool(annotations=_READ_ONLY_ANNOTATIONS)
     @_guarded
@@ -465,3 +608,37 @@ def register_analyze_tools(mcp: FastMCP, ctx: JpaContext) -> None:
             dialect: Optional database dialect ('postgresql', 'mysql', 'mariadb', 'sqlite', 'oracle', 'sqlserver').
         """
         return await anyio.to_thread.run_sync(lambda: run_full_analysis(ctx, evidence, repo_path, dialect))
+
+    @mcp.tool(annotations=_READ_ONLY_ANNOTATIONS)
+    @_guarded
+    async def jpa_report(title: str = "", save: bool = False) -> str:
+        """
+        Render the last jpa_analyze (and optional jpa_compare_runs) result as a Markdown report.
+
+        Args:
+            title: Optional Markdown report heading and filename slug.
+            save: When True, writes `<JPA_REPORT_DIR>/<UTC>-<slug>.md` and returns the saved path along with the report.
+        """
+        def _run() -> str:
+            if ctx.last_analysis is None and ctx.last_comparison is None:
+                return (
+                    "⚠️ No analysis or run comparison has been performed in this session yet.\n\n"
+                    "Next\n"
+                    f"  1. {call('jpa_analyze', evidence='<log path>', repo_path='<repo path>')}"
+                )
+            md = _render_markdown_report(ctx, title=title)
+            saved_line = ""
+            if save:
+                slug_raw = (title or "jpa-analysis").strip().lower()
+                slug = re.sub(r"[^a-z0-9]+", "-", slug_raw).strip("-") or "jpa-analysis"
+                utc_stamp = datetime.now(timezone.utc).strftime("%Y%m%dT%H%M%SZ")
+                report_dir = ctx.settings.report_dir.resolve()
+                report_dir.mkdir(parents=True, exist_ok=True)
+                target = (report_dir / f"{utc_stamp}-{slug}.md").resolve()
+                if not target.is_relative_to(report_dir):
+                    return "❌ Invalid report target path."
+                target.write_text(md, encoding="utf-8")
+                saved_line = f"✅ Saved Markdown report to {target}\n\n"
+            return saved_line + md
+
+        return await anyio.to_thread.run_sync(_run)

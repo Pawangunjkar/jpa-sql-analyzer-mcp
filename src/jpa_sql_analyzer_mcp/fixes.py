@@ -64,19 +64,22 @@ def _pascal(name: str) -> str:
 
 
 def _resolve_repo_method(repo_model: Optional[RepoModel], match) -> tuple[str, str, str]:
-    """Return (method_name, return_type, params) from RepoModel + RepoMethodMatch."""
+    """Return (bare_method_name, return_type, params) from RepoModel + RepoMethodMatch."""
     if match is None:
         return "findByCriteria", "", ""
+    bare = match.method_name.split("(", 1)[0].strip() or match.method_name
     if repo_model is not None:
         for repo in repo_model.repositories:
             if repo.name == match.repo_name:
                 for rm in repo.methods:
-                    if rm.name == match.method_name and rm.line == match.line:
-                        return rm.name, rm.return_type, rm.params
+                    rm_bare = rm.name.split("(", 1)[0].strip()
+                    if (rm.name == match.method_name or rm_bare == bare) and rm.line == match.line:
+                        return rm_bare, rm.return_type, rm.params
                 for rm in repo.methods:
-                    if rm.name == match.method_name:
-                        return rm.name, rm.return_type, rm.params
-    return match.method_name, "", ""
+                    rm_bare = rm.name.split("(", 1)[0].strip()
+                    if rm.name == match.method_name or rm_bare == bare:
+                        return rm_bare, rm.return_type, rm.params
+    return bare, "", ""
 
 
 def generate_nplus_fix(
@@ -123,7 +126,7 @@ def generate_nplus_fix(
         return FixRecommendation(
             fix_id="FIX-INVERSE-ONE-TO-ONE",
             rule_id="NPLUS-004",
-            title=f"Avoid implicit eager load on inverse @OneToOne(mappedBy=...) ({parent_entity_name}.{attr_name})",
+            title=f"Avoid implicit eager load on inverse @OneToOne(mappedBy) ({parent_entity_name}.{attr_name})",
             target_location=entity_loc,
             code_lines=code,
             expected_count=f"1 query (or 0 extra selects when unread) instead of {pattern.total_selects_display}",
@@ -485,4 +488,11 @@ def generate_fixes_for_analysis(
             )
         )
 
-    return fixes
+    seen_fixes: set[tuple[str, str, str]] = set()
+    unique_fixes: list[FixRecommendation] = []
+    for fx in fixes:
+        k = (fx.rule_id, fx.fix_id, fx.target_location)
+        if k not in seen_fixes:
+            seen_fixes.add(k)
+            unique_fixes.append(fx)
+    return unique_fixes

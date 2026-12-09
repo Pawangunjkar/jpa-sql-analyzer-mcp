@@ -29,6 +29,7 @@ from jpa_sql_analyzer_mcp.fix_tools import register_fix_tools
 from jpa_sql_analyzer_mcp.hints import call
 from jpa_sql_analyzer_mcp.log_tools import register_log_tools
 from jpa_sql_analyzer_mcp.mapping_tools import register_mapping_tools
+from jpa_sql_analyzer_mcp.prompts import register_prompts
 from jpa_sql_analyzer_mcp.rules import render_rules_markdown
 from jpa_sql_analyzer_mcp.safety import _guarded, run_tool
 
@@ -56,6 +57,7 @@ register_mapping_tools(mcp, ctx)
 register_db_tools(mcp, ctx)
 register_fix_tools(mcp, ctx)
 register_analyze_tools(mcp, ctx)
+register_prompts(mcp, ctx)
 
 
 @mcp.resource("jpa://rules")

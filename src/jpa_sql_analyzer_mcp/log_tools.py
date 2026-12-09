@@ -132,7 +132,7 @@ def summarize_slow_queries(
         f"🐢 Slow queries — {plural(len(slow_only), 'fingerprint')} >= {threshold_ms:g} ms "
         f"(of {plural(len(rows), 'timed fingerprint')}, timing source: {src_label})",
         "",
-        "  fp            calls  total_ms   mean_ms   p95/max   SQL preview",
+        f"  {'fp':<12}  {'calls':>5}  {'total_ms':>8}  {'mean_ms':>8}  {'p95/max':>10}  SQL preview",
     ]
     for r in shown:
         w: SqlStatement = r["worst"]

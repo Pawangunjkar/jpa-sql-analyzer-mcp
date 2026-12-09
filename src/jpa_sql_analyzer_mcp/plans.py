@@ -137,7 +137,7 @@ def _coerce_bind_json_value(
             return True
         if s.lower() == "false":
             return False
-    if sql_t in _INT_SQL_TYPES or (not sql_t and re.fullmatch(r"-?\d+", s)):
+    if (sql_t in _INT_SQL_TYPES or sql_t in ("NUMERIC", "DECIMAL", "")) and re.fullmatch(r"-?\d+", s):
         try:
             return int(s)
         except ValueError:
@@ -368,7 +368,7 @@ def build_explain_request(
         ]
         notes.append(
             "Oracle EXPLAIN PLAN requires two statements that a single db_query call cannot hold. "
-            "Run the statements above in SQL*Plus/SQLcl and pass the DBMS_XPLAN output to jpa_analyze_plan(plan=..., dialect='oracle')."
+            "Run the statements above in SQL*Plus/SQLcl and pass the DBMS_XPLAN output to jpa_analyze_plan(plan='<DBMS_XPLAN output>', dialect='oracle')."
         )
         explain_call = ""
     elif d == "sqlserver":
@@ -381,7 +381,7 @@ def build_explain_request(
         ]
         notes.append(
             "SQL Server SHOWPLAN_TEXT uses session SET options that a single db_query call cannot hold. "
-            "Run the statements above in SSMS/sqlcmd and pass the output to jpa_analyze_plan(plan=..., dialect='sqlserver')."
+            "Run the statements above in SSMS/sqlcmd and pass the output to jpa_analyze_plan(plan='<SHOWPLAN_TEXT output>', dialect='sqlserver')."
         )
         explain_call = ""
     else:

@@ -271,12 +271,12 @@ def _map_association(
                             "",
                         )
 
-    # 2. Fallback: look directly on c_ent for a @ManyToOne matching pred_col
+    # 2. Fallback: look directly on c_ent for a @ManyToOne matching pred_col (must match parent_table when known)
     if c_ent is not None:
         for asoc in c_ent.associations:
             if asoc.kind in ("ManyToOne", "OneToOne") and asoc.join_column == pred_col:
                 target = repo_model.entity_by_name(asoc.target_entity)
-                if target:
+                if target and (not parent_table or _table_bare(target.table_name) == _table_bare(parent_table)):
                     for p_asoc in target.associations:
                         if p_asoc.target_entity == c_ent.name and p_asoc.kind in ("OneToMany", "OneToOne"):
                             rid = "NPLUS-004" if p_asoc.kind == "OneToOne" else "NPLUS-001"
@@ -676,4 +676,5 @@ def analyze_patterns(
                 seen_in_fp.add(st.norm.fingerprint)
                 result.large_in_lists.append((st, max(st.norm.in_list_arities)))
 
+    result.unbatched_writes.sort(key=lambda w: (0 if w.rule_id == "QRY-005" else 1, -w.write_count, w.table_name))
     return result
