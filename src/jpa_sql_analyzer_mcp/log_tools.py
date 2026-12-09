@@ -1,6 +1,6 @@
 """
-Log analysis MCP tools: jpa_parse_sql_log, jpa_slow_queries, jpa_parse_statistics
-(plus jpa_find_n_plus_one in Phase 3 and jpa_compare_runs in Phase 5).
+Log analysis MCP tools: jpa_parse_sql_log, jpa_slow_queries, jpa_parse_statistics,
+jpa_find_n_plus_one, and jpa_compare_runs.
 
 Author: Pawan Gunjkar (pawangunjkar@gmail.com)
 """
@@ -9,7 +9,7 @@ from __future__ import annotations
 
 import math
 from collections import defaultdict
-from typing import TYPE_CHECKING
+from typing import TYPE_CHECKING, Optional
 
 import anyio
 from mcp.types import ToolAnnotations
@@ -513,3 +513,152 @@ def register_log_tools(mcp: "FastMCP", ctx: "JpaContext") -> None:
             return "\n".join(lines)
 
         return await anyio.to_thread.run_sync(_work)
+
+    @mcp.tool(annotations=_READ_ONLY_ANNOTATIONS)
+    @_guarded
+    async def jpa_compare_runs(before: str, after: str) -> str:
+        """
+        Compare statement counts and timings per unit of work and per SQL fingerprint between two captures.
+
+        Args:
+            before: Baseline SQL log text or file path inside JPA_ALLOWED_ROOTS (before optimization).
+            after: Post-fix SQL log text or file path inside JPA_ALLOWED_ROOTS (after optimization).
+        """
+        def _work() -> str:
+            ev_b = load_evidence(before, ctx)
+            ev_a = load_evidence(after, ctx)
+            p_b = parse_sql_log(
+                ev_b.text,
+                unit_gap_ms=ctx.settings.unit_gap_ms,
+                unit_marker=ctx.settings.unit_marker,
+                default_dialect=ctx.settings.default_dialect,
+            )
+            p_a = parse_sql_log(
+                ev_a.text,
+                unit_gap_ms=ctx.settings.unit_gap_ms,
+                unit_marker=ctx.settings.unit_marker,
+                default_dialect=ctx.settings.default_dialect,
+            )
+
+            cnt_b = len(p_b.active_statements)
+            cnt_a = len(p_a.active_statements)
+            delta = cnt_a - cnt_b
+            pct = (delta / cnt_b * 100.0) if cnt_b > 0 else 0.0
+
+            def _unit_stats(parsed: SqlLogAnalysis) -> dict[str, tuple[int, Optional[float]]]:
+                out: dict[str, tuple[int, Optional[float]]] = {}
+                for i, u in enumerate(parsed.grouping.units, start=1):
+                    key = (u.origin or "").strip() or f"unit#{i}"
+                    u_stmts = [s for s in u.statements if not s.norm.is_noise]
+                    if not u_stmts:
+                        continue
+                    prev_c, prev_t = out.get(key, (0, None))
+                    t_vals = [s.duration_ms for s in u_stmts if s.duration_ms is not None]
+                    add_t = sum(t_vals) if t_vals else None
+                    new_t = ((prev_t or 0.0) + add_t) if add_t is not None or prev_t is not None else None
+                    out[key] = (prev_c + len(u_stmts), new_t)
+                return out
+
+            u_b = _unit_stats(p_b)
+            u_a = _unit_stats(p_a)
+
+            def _fp_stats(parsed: SqlLogAnalysis) -> dict[str, dict]:
+                out: dict[str, dict] = {}
+                for st in parsed.active_statements:
+                    fp = st.norm.fingerprint
+                    rec = out.setdefault(
+                        fp,
+                        {"count": 0, "time_ms": 0.0, "has_time": False, "preview": shorten_sql_preview(st.norm.normal_form, 60)},
+                    )
+                    rec["count"] += st.exec_count if st.source == "pg_stat_statements" else 1
+                    if st.total_time_ms is not None:
+                        rec["time_ms"] += st.total_time_ms
+                        rec["has_time"] = True
+                    elif st.duration_ms is not None:
+                        rec["time_ms"] += st.duration_ms
+                        rec["has_time"] = True
+                return out
+
+            fp_b = _fp_stats(p_b)
+            fp_a = _fp_stats(p_a)
+
+            all_units: list[str] = list(dict.fromkeys(list(u_b.keys()) + list(u_a.keys())))
+            unit_rows: list[dict] = []
+            for uk in all_units:
+                bc, bt = u_b.get(uk, (0, None))
+                ac, at = u_a.get(uk, (0, None))
+                if bc == 0 and ac == 0:
+                    continue
+                unit_rows.append({"unit": uk, "before": bc, "after": ac, "before_ms": bt, "after_ms": at})
+
+            all_fps = sorted(
+                set(fp_b.keys()) | set(fp_a.keys()),
+                key=lambda fp: (-(fp_b.get(fp, {}).get("count", 0) - fp_a.get(fp, {}).get("count", 0)), fp),
+            )
+            fp_rows: list[dict] = []
+            for fp in all_fps:
+                preview = (fp_b.get(fp) or fp_a.get(fp) or {}).get("preview", "")
+                rb = fp_b.get(fp, {"count": 0, "time_ms": 0.0, "has_time": False, "preview": preview})
+                ra = fp_a.get(fp, {"count": 0, "time_ms": 0.0, "has_time": False, "preview": preview})
+                fp_rows.append({
+                    "fp": fp,
+                    "before": rb["count"],
+                    "after": ra["count"],
+                    "before_ms": rb["time_ms"] if rb["has_time"] else None,
+                    "after_ms": ra["time_ms"] if ra["has_time"] else None,
+                    "preview": preview,
+                })
+
+            ctx.last_comparison = {
+                "before_source": str(ev_b.source),
+                "after_source": str(ev_a.source),
+                "before_count": cnt_b,
+                "after_count": cnt_a,
+                "delta": delta,
+                "pct": pct,
+                "units": unit_rows,
+                "fingerprints": fp_rows,
+            }
+
+            icon = "✅" if delta <= 0 else "⚠️"
+            lines = [
+                f"🧭 Run comparison — {icon} {plural(cnt_b, 'statement')} → {plural(cnt_a, 'statement')} ({delta:+d}, {pct:+.1f}%)",
+                f"Before: {ev_b.note} ({plural(len(p_b.grouping.units), 'unit')})",
+                f"After:  {ev_a.note} ({plural(len(p_a.grouping.units), 'unit')})",
+            ]
+
+            if unit_rows:
+                lines.append("")
+                lines.append("By unit of work")
+                for ur in unit_rows[:15]:
+                    t_note = ""
+                    if ur["before_ms"] is not None or ur["after_ms"] is not None:
+                        bms = f"{ur['before_ms']:.1f}ms" if ur["before_ms"] is not None else "n/a"
+                        ams = f"{ur['after_ms']:.1f}ms" if ur["after_ms"] is not None else "n/a"
+                        t_note = f"  [{bms} → {ams}]"
+                    lines.append(
+                        f"  • {clip(ur['unit'], 42)}: {ur['before']} → {plural(ur['after'], 'statement')}{t_note}"
+                    )
+
+            lines.append("")
+            lines.append("Top fingerprint deltas")
+            lines.append(f"  {'Fingerprint':<10} {'Before':>7} {'After':>7} {'Delta':>7}  SQL Preview")
+            for fr in fp_rows[:12]:
+                d_fp = fr["after"] - fr["before"]
+                lines.append(
+                    f"  {fr['fp'][:10]:<10} {fr['before']:>7} {fr['after']:>7} {d_fp:>+7}  {clip(fr['preview'], 60)}"
+                )
+
+            ref_b = evidence_ref(ev_b.source)
+            ref_a = evidence_ref(ev_a.source)
+            lines.extend([
+                "",
+                "Next",
+                f"  1. {call('jpa_find_n_plus_one', evidence=ref_a)} — verify no remaining N+1 patterns",
+                f"  2. {call('jpa_report', title='JPA Fix Verification')} — export Markdown before/after report",
+            ])
+            return "\n".join(lines)
+
+        return await anyio.to_thread.run_sync(_work)
+
+    return None

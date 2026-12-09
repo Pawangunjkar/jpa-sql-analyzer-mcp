@@ -22,8 +22,10 @@ from mcp.server.fastmcp import FastMCP
 from mcp.types import ToolAnnotations
 
 from jpa_sql_analyzer_mcp import __version__
+from jpa_sql_analyzer_mcp.analyze_tools import register_analyze_tools
 from jpa_sql_analyzer_mcp.context import JpaContext
 from jpa_sql_analyzer_mcp.db_tools import register_db_tools
+from jpa_sql_analyzer_mcp.fix_tools import register_fix_tools
 from jpa_sql_analyzer_mcp.hints import call
 from jpa_sql_analyzer_mcp.log_tools import register_log_tools
 from jpa_sql_analyzer_mcp.mapping_tools import register_mapping_tools
@@ -52,6 +54,8 @@ ctx = JpaContext.from_env()
 register_log_tools(mcp, ctx)
 register_mapping_tools(mcp, ctx)
 register_db_tools(mcp, ctx)
+register_fix_tools(mcp, ctx)
+register_analyze_tools(mcp, ctx)
 
 
 @mcp.resource("jpa://rules")

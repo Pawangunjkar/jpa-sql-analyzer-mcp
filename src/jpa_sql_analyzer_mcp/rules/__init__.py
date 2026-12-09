@@ -163,8 +163,20 @@ def lookup_rule(query: str) -> tuple[Optional[Rule], list[str]]:
             suggestions.append(f"{r_obj.id} — {r_obj.title}")
         if len(suggestions) >= 5:
             break
-    if not suggestions:
-        suggestions = [f"{r.id} — {r.title}" for r in rules[:5]]
+    if len(suggestions) < 5:
+        scored = sorted(
+            rules,
+            key=lambda r: -max(
+                difflib.SequenceMatcher(None, ql, cand.lower()).ratio()
+                for cand in (r.id, r.title, *r.aliases)
+            ),
+        )
+        for r_obj in scored:
+            if r_obj.id not in seen:
+                seen.add(r_obj.id)
+                suggestions.append(f"{r_obj.id} — {r_obj.title}")
+            if len(suggestions) >= 5:
+                break
     return None, suggestions[:5]
 
 

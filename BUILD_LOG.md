@@ -52,3 +52,17 @@ Real captures: `db_mcp_sqlite_explain_scan.json`, `db_mcp_sqlite_explain_index.j
 Decisions: DEC-013
 Known gaps: none
 Next: Phase 5 — `fixes.py`, `fix_tools.py` (`jpa_suggest_fix`, `jpa_explain_rule`), `jpa_compare_runs`, and `analyze_tools.py` (`jpa_analyze`).
+
+## Phase 5 — Fix Generator, Compare Runs, Rule Lookup & End-to-End Analyzer — 2026-12-09 14:59 UTC
+Gate: PASSED
+Done:
+- Implemented `fixes.py` (pagination-aware collection fixes avoiding `JOIN FETCH` when paged via `@BatchSize` / `default_batch_fetch_size` or two-query ID pattern, unpaged `@EntityGraph` / `JOIN FETCH` + `FETCH-002` multiple-bag / `FETCH-003` Cartesian caveats, `ManyToOne`/`OneToOne` EAGER -> LAZY + `LazyInitializationException` caveat, inverse `@OneToOne(mappedBy)` `@MapsId` / bytecode enhancement, read-only interface projection, JDBC batching + `IDENTITY` -> `SEQUENCE`, repeated query hoisting without blind L2C, `Page` -> `Slice`, Flyway next-version & `CONCURRENTLY` index DDL, `open-in-view=false` with controller entity-return list).
+- Implemented `fix_tools.py` (`jpa_suggest_fix`, `jpa_explain_rule` returning exact rule cards or closest 5 matches) and upgraded `lookup_rule` in `rules/__init__.py` to always return 5 suggestions for unknown ids.
+- Added `jpa_compare_runs` to `log_tools.py` (unit-of-work + per-fingerprint count and timing deltas, stored on `ctx.last_comparison`).
+- Implemented `analyze_tools.py` (`jpa_analyze` implementing Section 12.1 structure with 60s time budget, complete SQL in `Database evidence (db-mcp)`, and `ctx.last_analysis` snapshot) and wired `fix_tools` & `analyze_tools` into `server.py`.
+- Added `tests/test_phase5_fixes_analyze.py` (Section 13.3 items 15–16 and Section 12.1 output structure on `orders-boot3`).
+Tests: 62/63 passed (1 skipped: Windows `os.symlink` privilege check in `test_symlink_escape_rejected`)
+Real captures: verified fixes, `jpa_compare_runs`, and `jpa_analyze` directly on `orders-boot3/sql-binds.log`, `orders-boot3/batch-fixed.log`, and `orders-boot3/p6spy.log`
+Decisions: none (existing DEC-001..DEC-013 applied)
+Known gaps: none
+Next: Phase 6 — `jpa_report`, `prompts.py`, `README.md`, `CHANGELOG.md`, safety/hygiene/registration tests, `uv build` wheel verification, `smoke_stdio.py` against fresh wheel venv, and full Phase 6 self-review on every real capture over stdio.
