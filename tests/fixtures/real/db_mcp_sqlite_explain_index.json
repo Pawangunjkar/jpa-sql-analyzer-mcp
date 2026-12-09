@@ -1,0 +1,12 @@
+{
+  "rowCount": 1,
+  "limit": 50,
+  "rows": [
+    {
+      "id": 3,
+      "parent": 0,
+      "notused": 62,
+      "detail": "SEARCH i1_0 USING INDEX idx_order_item_order_id (order_id=?)"
+    }
+  ]
+}

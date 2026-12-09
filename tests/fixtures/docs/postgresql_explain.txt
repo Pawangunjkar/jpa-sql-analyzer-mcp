@@ -1,0 +1,5 @@
+Nested Loop  (cost=0.42..24850.10 rows=200 width=128)
+  ->  Index Scan using idx_orders_status_created on orders o1_0  (cost=0.42..42.10 rows=200 width=64)
+        Index Cond: ((status)::text = 'NEW'::text)
+  ->  Seq Scan on order_item i1_0  (cost=0.00..124.00 rows=5 width=64)
+        Filter: (o1_0.id = i1_0.order_id)

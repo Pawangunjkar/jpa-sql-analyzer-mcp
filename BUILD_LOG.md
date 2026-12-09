@@ -40,3 +40,15 @@ Real captures: verified against `orders-boot2` and `orders-boot3` real logs and 
 Decisions: DEC-010, DEC-011, DEC-012
 Known gaps: none
 Next: Phase 4 — `plans.py`, `db_tools.py` (`jpa_explain_request`, `jpa_analyze_plan`), db-mcp SQLite output capture, and SQLite/doc plan fixtures.
+
+## Phase 4 — EXPLAIN Request Builder, Multi-Dialect Plan Parser & Database Tools — 2026-12-09 14:55 UTC
+Gate: PASSED
+Done:
+- Implemented `plans.py` (`build_explain_request` converting `?` outside strings/comments to `:pN` or PostgreSQL 16+ `GENERIC_PLAN` `$1..$n`, typed `params_json` with secret-bind `<a real ...>` substitution, `ANALYZE` refusal on non-SELECTs, PostgreSQL/MySQL/SQLite index lookup calls, Oracle `DBMS_XPLAN` & SQL Server `SHOWPLAN_TEXT` multi-statement limitations; `analyze_plan` unwrapping `db-mcp` JSON wrappers, PostgreSQL JSON/text, MySQL JSON, SQLite rows, Oracle/SQL Server text, indented tree, estimate-only disclaimers, `PLAN-001`..`PLAN-006`, alias-to-table resolution against SQL, and `CREATE INDEX` suggestions).
+- Implemented `db_tools.py` (`jpa_explain_request`, `jpa_analyze_plan`) and wired `register_db_tools(mcp, ctx)` into `server.py`.
+- Added real `db-mcp` SQLite JSON captures (`db_mcp_sqlite_explain_scan.json`, `db_mcp_sqlite_explain_index.json`, `db_mcp_sqlite_indexes.json`), documentation plan fixtures (`postgresql_explain.json`, `postgresql_explain.txt`, `mysql_explain.json`, `oracle_xplan.txt`, `sqlserver_showplan.txt`), shared `tests/helpers.py`, and `tests/test_phase4_plans.py` (Section 13.3 items 13–14 + dynamic live `sqlite3` `EXPLAIN QUERY PLAN` generation).
+Tests: 58/59 passed (1 skipped: Windows `os.symlink` privilege check in `test_symlink_escape_rejected`)
+Real captures: `db_mcp_sqlite_explain_scan.json`, `db_mcp_sqlite_explain_index.json`, `db_mcp_sqlite_indexes.json` (captured in-process from `db-mcp` `db_query` on SQLite); doc fixtures added under `tests/fixtures/docs/` and documented in `tests/fixtures/README.md`
+Decisions: DEC-013
+Known gaps: none
+Next: Phase 5 — `fixes.py`, `fix_tools.py` (`jpa_suggest_fix`, `jpa_explain_rule`), `jpa_compare_runs`, and `analyze_tools.py` (`jpa_analyze`).

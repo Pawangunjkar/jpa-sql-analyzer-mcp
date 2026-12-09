@@ -1,0 +1,12 @@
+{
+  "rowCount": 1,
+  "limit": 50,
+  "rows": [
+    {
+      "id": 2,
+      "parent": 0,
+      "notused": 216,
+      "detail": "SCAN i1_0"
+    }
+  ]
+}

@@ -1,0 +1,4 @@
+StmtText
+------------------------------------------------------------------------------------------------
+  |--Sort(ORDER BY:([i1_0].[created_at] DESC))
+       |--Table Scan(OBJECT:([orders_db].[dbo].[order_item] AS [i1_0]), WHERE:([orders_db].[dbo].[order_item].[order_id] as [i1_0].[order_id]=(@P0)))

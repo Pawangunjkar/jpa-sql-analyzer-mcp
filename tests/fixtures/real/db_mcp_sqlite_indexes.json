@@ -1,0 +1,27 @@
+{
+  "rowCount": 3,
+  "limit": 50,
+  "rows": [
+    {
+      "seq": 0,
+      "name": "idx_orders_status_created",
+      "unique": 0,
+      "origin": "c",
+      "partial": 0
+    },
+    {
+      "seq": 1,
+      "name": "idx_orders_customer_id",
+      "unique": 0,
+      "origin": "c",
+      "partial": 0
+    },
+    {
+      "seq": 2,
+      "name": "sqlite_autoindex_orders_1",
+      "unique": 1,
+      "origin": "u",
+      "partial": 0
+    }
+  ]
+}

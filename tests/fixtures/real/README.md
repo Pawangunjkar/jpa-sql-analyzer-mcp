@@ -26,3 +26,10 @@ Captured on 2026-12-08 17:47 UTC by `scripts/capture_real_logs.py`.
 - `orders-boot3/datasource-proxy.log`: `java -jar target/orders-boot3-1.0.0.jar --spring.profiles.active=datasource-proxy`
 - `orders-boot3/batch-fixed.log`: `java -jar target/orders-boot3-1.0.0.jar --spring.profiles.active=sql-binds,batch-fixed`
 - `orders-boot3/sql-p6spy.log`: `java -jar target/orders-boot3-1.0.0.jar --spring.profiles.active=sql-binds,p6spy`
+
+## Real `db-mcp` Captures (SQLite)
+
+Captured by running `db-mcp`'s `db_query` in-process against a temporary SQLite database with the sample `orders` / `order_item` schema:
+- `db_mcp_sqlite_explain_scan.json`: real `db_query` JSON wrapper for `EXPLAIN QUERY PLAN` full table scan (`SCAN i1_0`)
+- `db_mcp_sqlite_explain_index.json`: real `db_query` JSON wrapper for `EXPLAIN QUERY PLAN` index lookup (`SEARCH i1_0 USING INDEX ...`)
+- `db_mcp_sqlite_indexes.json`: real `db_query` JSON wrapper for `select * from pragma_index_list('orders')`
