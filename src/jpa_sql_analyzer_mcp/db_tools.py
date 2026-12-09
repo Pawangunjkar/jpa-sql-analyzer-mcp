@@ -163,15 +163,15 @@ def register_db_tools(mcp: FastMCP, ctx: JpaContext) -> None:
             lines.append("")
             lines.append("Next")
             lines.append(
-                f"  1. {call('jpa_analyze_plan', plan='<db_query output>', dialect=req.dialect, sql=req.parameterized_sql)}"
+                f"  1. {call('jpa_analyze_plan', plan=None, dialect=req.dialect, sql=req.parameterized_sql)}"
             )
             if ev_note:
                 lines.append(
-                    f"  2. {call('jpa_check_indexes', repo_path='<repo path>', evidence=ev_note, sql=req.parameterized_sql)}"
+                    f"  2. {call('jpa_check_indexes', repo_path=None, evidence=ev_note, sql=req.parameterized_sql)}"
                 )
             else:
                 lines.append(
-                    f"  2. {call('jpa_check_indexes', repo_path='<repo path>', sql=req.parameterized_sql)}"
+                    f"  2. {call('jpa_check_indexes', repo_path=None, sql=req.parameterized_sql)}"
                 )
             return "\n".join(lines)
 
@@ -251,7 +251,7 @@ def register_db_tools(mcp: FastMCP, ctx: JpaContext) -> None:
                 lines.append(f"  {step}. {call('jpa_explain_rule', rule_id=res.findings[0].rule_id)}")
                 step += 1
             if sql.strip():
-                lines.append(f"  {step}. {call('jpa_check_indexes', repo_path='<repo path>', sql=sql.strip())}")
+                lines.append(f"  {step}. {call('jpa_check_indexes', repo_path=None, sql=sql.strip())}")
                 step += 1
             if ev_note and not res.findings and step == 1:
                 lines.append(f"  {step}. {call('jpa_explain_request', sql_or_group=sql.strip() or '<sql>', dialect=res.dialect, analyze=True)}")

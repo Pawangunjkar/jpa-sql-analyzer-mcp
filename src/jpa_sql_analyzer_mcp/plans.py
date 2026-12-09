@@ -348,7 +348,7 @@ def build_explain_request(
             explain_sql = f"EXPLAIN {param_sql}"
 
     params_json = json.dumps(params_dict, ensure_ascii=False)
-    session_val = db_session.strip() or "<db-mcp session>"
+    session_val = db_session.strip() or None
     needs_db_status = not bool(db_session.strip())
 
     # Index lookup calls for validated table identifiers

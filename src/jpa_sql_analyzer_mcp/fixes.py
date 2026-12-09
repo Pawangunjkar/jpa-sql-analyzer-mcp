@@ -82,6 +82,37 @@ def _resolve_repo_method(repo_model: Optional[RepoModel], match) -> tuple[str, s
     return bare, "", ""
 
 
+def _is_jpql_site(match) -> bool:
+    """The query starts in code (`em.createQuery` / `@NamedQuery`), not in a Spring Data repository method."""
+    return bool(match and match.method_name in ("createQuery", "NamedQuery"))
+
+
+def _jpql_fetch_graph_lines(match, repo_model: Optional[RepoModel], entity: str, paths: list[str]) -> list[str]:
+    """Fetch-graph hint for a JPQL query in code: keeps the query (and its WHERE clause) exactly as it is."""
+    boot = (repo_model.config.spring_boot_version if repo_model else "") or ""
+    hint_ns = "javax" if boot.startswith(("1.", "2.")) else "jakarta"
+    snippet = ""
+    if repo_model is not None:
+        try:
+            src_lines = (Path(repo_model.repo_root) / match.file).read_text(encoding="utf-8", errors="replace").splitlines()
+            snippet = src_lines[match.line - 1].strip() if 0 < match.line <= len(src_lines) else ""
+        except OSError:
+            snippet = ""
+    lines = [f"{_short_file(match.file)}:{match.line} (JPQL in code, not a repository method)"]
+    if snippet:
+        lines.append(f"  {snippet}")
+    lines.append(f"+ EntityGraph<{entity}> graph = em.createEntityGraph({entity}.class);")
+    nested = {pth.split(".", 1)[0] for pth in paths if "." in pth}
+    for pth in paths:
+        if "." in pth:
+            head, tail = pth.split(".", 1)
+            lines.append(f'+ graph.addSubgraph("{head}").addAttributeNodes("{tail}");')
+        elif pth not in nested:
+            lines.append(f'+ graph.addAttributeNodes("{pth}");')
+    lines.append(f'+ // on the same query: .setHint("{hint_ns}.persistence.fetchgraph", graph)')
+    return lines
+
+
 def generate_nplus_fix(
     pattern: NPlusOnePattern,
     repo_model: Optional[RepoModel] = None,
@@ -145,9 +176,14 @@ def generate_nplus_fix(
             f"  private {assoc.target_entity if assoc else 'Target'} {attr_name};",
             "",
             f"// Where {attr_name} IS needed, fetch explicitly on {repo_loc}:",
-            f'+ @EntityGraph(attributePaths = {{"{attr_name}"}})',
-            f"  {method_ret} {method_name}({method_params});",
-        ]
+        ] + (
+            _jpql_fetch_graph_lines(method, repo_model, parent_entity_name, [attr_name])
+            if _is_jpql_site(method)
+            else [
+                f'+ @EntityGraph(attributePaths = {{"{attr_name}"}})',
+                f"  {method_ret} {method_name}({method_params});",
+            ]
+        )
         caveats = [
             "Any code path outside a @Transactional boundary that previously relied on the EAGER load will throw LazyInitializationException once open-in-view=false.",
         ]
@@ -182,16 +218,20 @@ def generate_nplus_fix(
             ]
             exp = f"1 + {batches_1} + {batches_2} selects with batch size 50 (or 2 queries with ID pagination) — was {pattern.total_selects_display}"
         else:
-            code = [
-                f"{repo_loc}",
-                f'+ @EntityGraph(attributePaths = {{"{path1}", "{path2}"}})',
-                f"  {method_ret} {method_name}({method_params});",
-            ]
+            if _is_jpql_site(method):
+                code = _jpql_fetch_graph_lines(method, repo_model, parent_entity_name, [path1, path2])
+            else:
+                code = [
+                    f"{repo_loc}",
+                    f'+ @EntityGraph(attributePaths = {{"{path1}", "{path2}"}})',
+                    f"  {method_ret} {method_name}({method_params});",
+                ]
             exp = f"1 select (was {pattern.total_selects_display})"
         caveats = [
             "Ensure second-hop to-one associations are FetchType.LAZY so other callers do not pay for unused joins.",
         ]
-        if bag_count >= 2:
+        path_is_bag = bool(assoc and assoc.kind in ("OneToMany", "ManyToMany", "ElementCollection"))
+        if bag_count >= 2 and path_is_bag:
             caveats.append(
                 f"FETCH-002: {parent_entity_name} has {bag_count} lazy List/Collection bags — fetching >1 bag throws MultipleBagFetchException; keep <=1 bag in the EntityGraph or switch collections to Set."
             )
@@ -252,15 +292,18 @@ def generate_nplus_fix(
         )
 
     # Unpaged collection or to-one lazy proxy N+1 -> EntityGraph or JOIN FETCH (+ DTO hint)
-    code = [
-        f"{repo_loc}",
-        f'+ @EntityGraph(attributePaths = {{"{attr_name}"}})',
-        f"  {method_ret} {method_name}({method_params});",
-        "",
-        "  or explicit JPQL JOIN FETCH:",
-        f'+ @Query("select o from {parent_entity_name} o left join fetch o.{attr_name}")',
-        f"  {method_ret} {method_name}With{_pascal(attr_name)}({method_params});",
-    ]
+    if _is_jpql_site(method):
+        code = _jpql_fetch_graph_lines(method, repo_model, parent_entity_name, [attr_name])
+    else:
+        code = [
+            f"{repo_loc}",
+            f'+ @EntityGraph(attributePaths = {{"{attr_name}"}})',
+            f"  {method_ret} {method_name}({method_params});",
+            "",
+            "  or explicit JPQL JOIN FETCH (keep the method's own WHERE conditions):",
+            f'+ @Query("select distinct o from {parent_entity_name} o left join fetch o.{attr_name} where /* same conditions as {method_name} */")',
+            f"  {method_ret} {method_name}With{_pascal(attr_name)}({method_params});",
+        ]
     if unit_is_read_only and is_collection:
         code.extend([
             "",

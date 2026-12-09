@@ -10,6 +10,7 @@ from __future__ import annotations
 
 from collections import Counter, defaultdict
 from dataclasses import dataclass, field
+from pathlib import Path
 from typing import Optional
 
 from jpa_sql_analyzer_mcp.entities import EntityAssociation, EntityInfo, RepoMethod, RepoModel, RepositoryInfo
@@ -61,6 +62,7 @@ class NPlusOnePattern:
     starting_methods: list[RepoMethodMatch] = field(default_factory=list)
     unmapped_reason: str = ""
     nested_children: list["NPlusOnePattern"] = field(default_factory=list)
+    also_in_units: list[str] = field(default_factory=list)
 
     @property
     def total_selects_display(self) -> str:
@@ -331,12 +333,12 @@ def find_starting_repository_methods(
             if comment and m.query_value and m.query_value.lower()[:30] in comment:
                 score += 50
                 reasons.append("Hibernate SQL comment matches @Query")
-            if m.has_pageable == parent_stmt.norm.is_paged:
-                score += 20
-                if m.has_pageable:
-                    reasons.append("paged")
-            else:
-                score -= 10
+            if m.has_pageable != parent_stmt.norm.is_paged:
+                # A Pageable finder always adds LIMIT/OFFSET (fetch first) to its SQL, and an unpaged one never does.
+                continue
+            score += 20
+            if m.has_pageable:
+                reasons.append("paged")
 
             # Derived method predicate match (`findByStatus` -> `status`)
             m_lower = m.name.lower()
@@ -348,13 +350,22 @@ def find_starting_repository_methods(
                 score += 15
                 reasons.append("unfiltered findAll")
 
+            query_match = False
             if m.query_value and not m.native_query:
                 ql = m.query_value.lower()
-                if all(c.replace("_", "") in ql or c in ql for c in pred_cols):
+                if pred_cols and all(c.replace("_", "") in ql or c in ql for c in pred_cols):
                     score += 15
+                    query_match = True
                     reasons.append("@Query predicate match")
 
-            if score > 0:
+            # Paging alone is not evidence: a derived finder must name the filtered columns
+            # (`findByOrderNumber` cannot have produced `where status = ?`), and every match needs one real signal.
+            has_signal = bool(matched_preds) or query_match or "comment matches" in " ".join(reasons) or (
+                "unfiltered findAll" in reasons
+            )
+            if not m.query_value and "by" in m_lower and pred_cols and not matched_preds:
+                continue
+            if score > 0 and has_signal:
                 candidates.append(
                     (
                         score,
@@ -381,6 +392,35 @@ def find_starting_repository_methods(
                         line=repo.line,
                         is_paged=parent_stmt.norm.is_paged,
                         reason="inherited JpaRepository method (no WHERE predicate)",
+                    ),
+                )
+            )
+
+    # Not a repository method: look for JPQL in the code (`em.createQuery("... from Order o where o.status = ...")`).
+    if not candidates:
+        pred_attrs = []
+        for col in pred_cols:
+            attr = next((a.name for a in p_ent.attributes if a.column_name.lower() == col), "")
+            pred_attrs.append((attr or col.replace("_", "")).lower())
+        for call_site in repo_model.jpa_calls:
+            if call_site.kind not in ("EntityManager.createQuery", "@NamedQuery"):
+                continue
+            detail = call_site.detail.lower()
+            if f"from {p_ent.name.lower()} " not in detail:
+                continue
+            if pred_attrs and not all(f".{a}" in detail for a in pred_attrs):
+                continue
+            candidates.append(
+                (
+                    10,
+                    RepoMethodMatch(
+                        repo_name=Path(call_site.file).stem,
+                        method_name=call_site.kind.split(".")[-1].lstrip("@"),
+                        file=call_site.file,
+                        line=call_site.line,
+                        is_paged=parent_stmt.norm.is_paged,
+                        reason="JPQL in code matches the entity"
+                        + (f" and predicate ({', '.join(sorted(pred_attrs))})" if pred_attrs else ""),
                     ),
                 )
             )
@@ -581,8 +621,25 @@ def analyze_patterns(
                     nested_merged.add(pat.child_stmt.norm.fingerprint)
 
         for pat in unit_nplus:
-            if pat.child_stmt.norm.fingerprint not in nested_merged:
-                result.n_plus_one.append(pat)
+            if pat.child_stmt.norm.fingerprint in nested_merged:
+                continue
+            # The same parent -> child pattern in several units is one problem: report it once, listing the units.
+            key = (
+                pat.rule_id,
+                pat.parent_stmt.norm.fingerprint if pat.parent_stmt else "",
+                pat.child_stmt.norm.fingerprint,
+            )
+            same = next(
+                (
+                    q for q in result.n_plus_one
+                    if (q.rule_id, q.parent_stmt.norm.fingerprint if q.parent_stmt else "", q.child_stmt.norm.fingerprint) == key
+                ),
+                None,
+            )
+            if same is not None:
+                same.also_in_units.append(pat.origin or pat.unit_id)
+                continue
+            result.n_plus_one.append(pat)
 
         # 2. Repeated identical queries (same fingerprint + same binds >= 3 times)
         for fp, group in by_fp.items():
@@ -652,7 +709,7 @@ def analyze_patterns(
                         entity_name=ent_name,
                         id_strategy=id_strat,
                         rule_id="QRY-004",
-                        reason=f"{len(group)} un-batched {kind}s in one unit (hibernate.jdbc.batch_size unset or 0 JDBC batches observed)",
+                        reason=f"{len(group)} un-batched {kind}s into {tbl} in one unit (hibernate.jdbc.batch_size unset or 0 JDBC batches observed)",
                     )
                 )
 

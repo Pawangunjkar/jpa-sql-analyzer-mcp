@@ -1,8 +1,12 @@
-# `jpa-sql-analyzer-mcp`
+# 🔍 JPA SQL Analyzer MCP Server (`jpa-sql-analyzer-mcp`)
 
 Offline **Model Context Protocol (MCP)** server that turns Hibernate SQL logs, statistics, slow-query logs, database `EXPLAIN` plans, and JPA source code into concrete **N+1 fixes, batching fixes, index migrations, and read-only `db-mcp` query checks**.
 
 Everything runs locally with **zero external runtime dependencies beyond `mcp[cli]`**, zero network access, and zero live database connections.
+
+[![Python 3.10+](https://img.shields.io/badge/python-3.10%2B-blue.svg)](https://www.python.org/downloads/)
+[![MCP Protocol](https://img.shields.io/badge/protocol-MCP-green.svg)](https://modelcontextprotocol.io/)
+[![License: MIT](https://img.shields.io/badge/License-MIT-yellow.svg)](LICENSE)
 
 ---
 
@@ -82,24 +86,34 @@ ProxyDataSourceBuilder.create(actualDataSource)
 
 ---
 
-## Installation
+## Requirements
 
-```bash
-# Run directly with uvx
-uvx jpa-sql-analyzer-mcp
-
-# Or install into a virtualenv
-pip install jpa-sql-analyzer-mcp
-```
+- **Python 3.10+** and [`uv`](https://docs.astral.sh/uv/) (or `pip`). No Java, Maven or database driver is needed: the server reads log files, plan output and source code.
+- Optional: [`db-mcp`](https://github.com/Pawangunjkar/db-mcp) to run the read-only `EXPLAIN` and index-listing calls this server prints, and [`appserver-mcp`](https://github.com/Pawangunjkar/appserver-mcp) to fetch logs from a running server.
 
 ---
 
-## MCP Client Configuration
+## Installation & Client Configuration
+
+This package is not on PyPI. Install it straight from GitHub.
+
+### Run with `uvx` (recommended)
+
+```bash
+uvx --from git+https://github.com/Pawangunjkar/jpa-sql-analyzer-mcp jpa-sql-analyzer-mcp
+```
+
+### Or install with `pip`
+
+```bash
+pip install git+https://github.com/Pawangunjkar/jpa-sql-analyzer-mcp
+jpa-sql-analyzer-mcp
+```
 
 ### Claude Code
 
 ```bash
-claude mcp add jpa-sql -- uvx jpa-sql-analyzer-mcp
+claude mcp add jpa-sql -e JPA_ALLOWED_ROOTS=C:/src/orders-service;C:/logs -e JPA_DEFAULT_DIALECT=postgresql -- uvx --from git+https://github.com/Pawangunjkar/jpa-sql-analyzer-mcp jpa-sql-analyzer-mcp
 ```
 
 ### Claude Desktop / Cursor / Antigravity (`mcpServers` JSON)
@@ -109,15 +123,17 @@ claude mcp add jpa-sql -- uvx jpa-sql-analyzer-mcp
   "mcpServers": {
     "jpa-sql": {
       "command": "uvx",
-      "args": ["jpa-sql-analyzer-mcp"],
+      "args": ["--from", "git+https://github.com/Pawangunjkar/jpa-sql-analyzer-mcp", "jpa-sql-analyzer-mcp"],
       "env": {
-        "JPA_ALLOWED_ROOTS": "C:/path/to/repo;C:/path/to/logs",
+        "JPA_ALLOWED_ROOTS": "C:/src/orders-service;C:/logs",
         "JPA_DEFAULT_DIALECT": "postgresql"
       }
     }
   }
 }
 ```
+
+> On Windows, separate path lists (`*_ALLOWED_ROOTS`) with `;`; on macOS/Linux use `:`. The server speaks stdio by default; set `HOST`/`PORT` (and a token for non-loopback hosts) to serve Streamable HTTP instead.
 
 ---
 
@@ -177,10 +193,10 @@ claude mcp add jpa-sql -- uvx jpa-sql-analyzer-mcp
 
 ## Worked Example (`orders-boot3`, Real Captured Log)
 
-Running `jpa_analyze` on the `collection_n_plus_one` scenario from `tests/fixtures/real/orders-boot3/sql-binds.log` paired with `tests/fixtures/apps/orders-boot3`:
+`jpa_analyze(evidence="tests/fixtures/real/orders-boot3/sql-binds.log", repo_path="tests/fixtures/apps/orders-boot3")` on a real Spring Boot 3.4 / Hibernate 6 log with 11 request scenarios (output shortened):
 
 ```text
-🧭 JPA analysis — text (Hibernate 6 SQL log + bind TRACE, 1 unit of work)
+🧭 JPA analysis — sql-binds.log (Hibernate 6 SQL log + bind TRACE, 11 units of work)
 
 Findings
   🔁 NPLUS-001  Lazy collection loaded per row  (medium)
@@ -189,13 +205,20 @@ Findings
      child   select t0.order_id, … from order_item t0 where t0.order_id = ?   ×10 (10 distinct bind values)
      mapping Order.items  @OneToMany List<OrderItem>  fetch=LAZY (default)  Order.java:27
      started by OrderRepository.findByStatus(String status, Pageable pageable)  OrderRepository.java:16 (paged; predicate (status))
-  ⚠️ FETCH-001  OrderRepository.findWithItemsPaged (src/main/java/com/acme/orders/repo/OrderRepository.java:27) uses JOIN FETCH with Pageable
-  ℹ️ No timing source in this evidence (timings require p6spy, datasource-proxy, SQL_SLOW, or DB logs).
-  ⚙️  CFG-002  hibernate.default_batch_fetch_size is unset while 1 collection N+1 pattern(s) occurred
-  ⚙️  FETCH-002  OrderRepository.findWithTwoBagsByStatus (src/main/java/com/acme/orders/repo/OrderRepository.java:30): @EntityGraph fetches 2+ bags (['items', 'tags'])
-  ⚙️  FETCH-004  Order.customer (@ManyToOne EAGER by default) at src/main/java/com/acme/orders/entity/Order.java:20
+  🔁 NPLUS-006  Nested N+1 (multi-level association traversal)  (medium)
+     to_one_n_plus_one [req-toone-n1]: 1 + 8 + 8 selects
+     nested  NPLUS-004: select t0.id, t0.customer_id, t0.loyalty_tier from customer_profile t0 where t0.customer_id = ?   ×8
+     mapping Order.customer  @ManyToOne Customer  fetch=EAGER (default)  Order.java:20
+     started by ScenarioService.createQuery  ScenarioService.java:99 (JPQL in code matches the entity and predicate (status))
+  🔁 NPLUS-004  Inverse @OneToOne(mappedBy) loaded per row  (medium)
+     inverse_one_to_one [req-inv-1to1]: 1 + 10 selects
+     started by CustomerRepository.findAll()  CustomerRepository.java:6 (inherited JpaRepository method (no WHERE predicate))
+  🔁 QRY-001  Repeated identical query ×5 in repeated_identical_query: select t0.id, … from orders t0 where t0.order_number = ?
+  🔁 QRY-005  50 individual inserts; AuditEntry uses GenerationType.IDENTITY which disables Hibernate JDBC insert batching
+  ⚠️ FETCH-001  HHH90003004: firstResult/maxResults specified with collection fetch; applying in memory
+  ⚠️ FETCH-002  MultipleBagFetchException: cannot simultaneously fetch multiple bags: [com.acme.orders.entity.Order.items, com.acme.orders.entity.Order.tags]
+  ⚙️  CFG-002  hibernate.default_batch_fetch_size is unset while 4 collection N+1 pattern(s) occurred
   ⚙️  CFG-001  spring.jpa.open-in-view=true explicitly enabled
-  ⚙️  FETCH-003  OrderRepository.findWithTwoBagsByStatus (src/main/java/com/acme/orders/repo/OrderRepository.java:30): @EntityGraph fetches multiple collections (['items', 'tags'])
 
 Fix
   The query is paged, so JOIN FETCH would page in memory (FETCH-001). Use batch fetching:
@@ -205,43 +228,44 @@ Fix
       private List<OrderItem> items;
     or application.properties:
     + spring.jpa.properties.hibernate.default_batch_fetch_size=50
-  
-    Alternative (two-query pattern when you want exact 2 queries instead of IN batches):
-      1) Page<Long> findIds(Pageable pageable); // IDs only
-      2) @EntityGraph(attributePaths = {"items"})
-         List<Order> findWithItemsByIdIn(Collection<Long> ids);
   Expected: 1 + 1 selects for 10 parent rows with batch size 50 (was 1 + 10)
-  Caveat: JOIN FETCH + Pageable loads all rows into JVM memory and triggers HHH000104 (Hibernate 5) / HHH90003004 (Hibernate 6); batch fetching avoids in-memory pagination.
 
-  [QRY-006] Replace Page<...> with Slice<...> if total pages are not needed (orders) (Repository.java):
-    - Page<Order> findByStatus(String status, Pageable pageable);
-    + Slice<Order> findByStatus(String status, Pageable pageable);
-    Expected: Eliminates 1 count(*) query(s) per paged endpoint call
-
-  [CFG-001] Disable spring.jpa.open-in-view after fixing controller/view lazy access (application.properties):
-    spring.jpa.open-in-view=false
-    Expected: Releases DB connections right after @Transactional service methods instead of holding connections across HTTP response serialization
+  [NPLUS-006] Eliminate nested N+1 (Order -> customer -> profile) (ScenarioService.java:99):
+    ScenarioService.java:99 (JPQL in code, not a repository method)
+      List<Order> orders = em.createQuery("SELECT o FROM Order o WHERE o.status = :st", Order.class)
+    + EntityGraph<Order> graph = em.createEntityGraph(Order.class);
+    + graph.addSubgraph("customer").addAttributeNodes("profile");
+    + // on the same query: .setHint("jakarta.persistence.fetchgraph", graph)
+    Expected: 1 select (was 1 + 8 + 8)
 
 Index check
-  order_item.order_id  no index in migrations/entities (src/main/java/com/acme/orders/entity/OrderItem.java:12 defines FK to orders.id only) — IDX-001 (postgresql)
-    V3__add_index_order_item_order_id.sql (add `-- flyway:executeInTransaction=false` at top for CONCURRENTLY):
-          CREATE INDEX CONCURRENTLY idx_order_item_order_id ON order_item (order_id);
-  order_item.product_id  no index in migrations/entities (src/main/java/com/acme/orders/entity/OrderItem.java:16 defines FK to product.id only) — IDX-001 (postgresql)
-    V3__add_index_order_item_product_id.sql (add `-- flyway:executeInTransaction=false` at top for CONCURRENTLY):
-          CREATE INDEX CONCURRENTLY idx_order_item_product_id ON order_item (product_id);
+  order_item.order_id  no index in migrations/entities (src/main/java/com/acme/orders/entity/OrderItem.java:12 defines FK to orders.id only) — IDX-001 (h2)
+    V4__add_index_order_item_order_id.sql:
+          CREATE INDEX idx_order_item_order_id ON order_item (order_id);
 
 Database evidence (db-mcp)
-  • db_status()
-  • db_query(sql='EXPLAIN (FORMAT JSON) select i1_0.order_id,i1_0.id,i1_0.product_id,i1_0.quantity,i1_0.unit_price from order_item i1_0 where i1_0.order_id=:p1', params_json='{"p1": 1}', session_name='<db-mcp session>')
-  • db_query(sql='select indexname, indexdef from pg_indexes where schemaname = current_schema() and tablename = :t', params_json='{"t": "order_item"}', session_name='<db-mcp session>')
-  • db_query(sql='EXPLAIN (FORMAT JSON) select o1_0.id,o1_0.created_at,o1_0.customer_id,o1_0.order_number,o1_0.status from orders o1_0 where o1_0.status=:p1 fetch first :p2 rows only', params_json='{"p1": "OPEN", "p2": 10}', session_name='<db-mcp session>')
-  • db_query(sql='select indexname, indexdef from pg_indexes where schemaname = current_schema() and tablename = :t', params_json='{"t": "orders"}', session_name='<db-mcp session>')
+  • db_query(sql='EXPLAIN select i1_0.order_id,i1_0.id,i1_0.product_id,i1_0.quantity,i1_0.unit_price from order_item i1_0 where i1_0.order_id=:p1', params_json='{"p1": 1}', session_name=<db-mcp session>)
 
 Next
-  1. jpa_analyze_plan(plan='<db_query output>', dialect='postgresql', sql='select i1_0.order_id,i1_0.id,i1_0.product_id,i1_0.quantity,i1_0.unit_price from order_item i1_0 where i1_0.order_id=$1')
-  2. jpa_compare_runs(before=<log text or file before the fix>, after='<log after applying fix>')
+  1. jpa_analyze_plan(plan=<db_query output>, dialect='h2', sql='select i1_0.order_id,i1_0.id,i1_0.product_id,i1_0.quantity,i1_0.unit_price from order_item i1_0 where i1_0.order_id=:p1')
+  2. jpa_compare_runs(before='…/sql-binds.log', after=<log text or file after the fix>)
   3. jpa_report(title='JPA Performance Analysis')
 ```
+
+---
+
+## Development
+
+```bash
+git clone https://github.com/Pawangunjkar/jpa-sql-analyzer-mcp
+cd jpa-sql-analyzer-mcp
+uv sync --extra dev          # or: python -m venv .venv && pip install -e ".[dev]"
+uv run pytest -q
+```
+
+The tests run against real logs captured from the two sample apps in `tests/fixtures/apps/` (Spring Boot 2.7 / Hibernate 5 and Spring Boot 3.4 / Hibernate 6). `scripts/capture_real_logs.py` re-captures them; it needs Maven and a JDK 17+.
+
+`scripts/smoke_stdio.py` starts the server over stdio the way an MCP client does, lists its tools and calls a few of them on the sample fixtures.
 
 ---
 
@@ -256,4 +280,4 @@ Next
 
 ## License
 
-MIT — Pawan Gunjkar (`pawangunjkar@gmail.com`)
+MIT — see [LICENSE](LICENSE).

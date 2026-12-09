@@ -391,8 +391,17 @@ def register_log_tools(mcp: "FastMCP", ctx: "JpaContext") -> None:
             repo_path: Optional Java/Kotlin repository path inside JPA_ALLOWED_ROOTS for entity/repository mapping.
             min_repeats: Minimum child executions in one unit (0 uses JPA_MIN_REPEATS default).
         """
+        def _paged(p: NPlusOnePattern) -> bool:
+            """The paged-collection fix applies only to a paged parent query that loads a collection."""
+            if p.parent_stmt is not None:
+                paged = p.parent_stmt.norm.is_paged
+            else:
+                paged = any(m.is_paged for m in p.starting_methods)
+            is_collection = bool(p.association and p.association.kind in ("OneToMany", "ManyToMany", "ElementCollection"))
+            return paged and (is_collection or p.association is None)
+
         def _expected_after_fix(p: NPlusOnePattern) -> str:
-            if p.starting_methods and any(m.is_paged for m in p.starting_methods):
+            if _paged(p):
                 batches = max(1, math.ceil(p.child_count / 50))
                 return f"1 + {batches} selects with @BatchSize(size=50) / default_batch_fetch_size=50 (or 2 queries for paged IDs + fetch)"
             if p.nested_children:
@@ -400,7 +409,7 @@ def register_log_tools(mcp: "FastMCP", ctx: "JpaContext") -> None:
             return f"1 select with @EntityGraph / JOIN FETCH (was {p.total_selects_display})"
 
         def _fix_id_for(p: NPlusOnePattern) -> str:
-            if p.starting_methods and any(m.is_paged for m in p.starting_methods):
+            if _paged(p):
                 return "FIX-PAGED-COLLECTION"
             return {
                 "NPLUS-001": "FIX-NPLUS-COLLECTION",
@@ -455,8 +464,10 @@ def register_log_tools(mcp: "FastMCP", ctx: "JpaContext") -> None:
                     lines.append(f"  🔁 {p.rule_id}  {p.kind_label}  ({p.confidence})")
                     lines.append(
                         f"     unit: {unit_lbl} — {p.total_selects_display} selects"
-                        + (f" in {p.unit_time_ms:.1f} ms" if p.unit_time_ms is not None else "")
+                        + (f" in {p.unit_time_ms:.1f} ms" if p.unit_time_ms else "")
                     )
+                    if p.also_in_units:
+                        lines.append(f"     also in: {', '.join(p.also_in_units)}")
                     if p.parent_stmt:
                         lines.append(f"     parent: {shorten_sql_preview(p.parent_stmt.norm.normal_form, 110)}")
                     lines.append(

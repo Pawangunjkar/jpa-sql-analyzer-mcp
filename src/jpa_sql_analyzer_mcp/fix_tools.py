@@ -127,7 +127,7 @@ def register_fix_tools(mcp: FastMCP, ctx: JpaContext) -> None:
                     f"  1. {call('jpa_explain_request', sql_or_group=fp, dialect=dialect, evidence=ev_ref)}"
                 )
             lines.append(
-                f"  2. {call('jpa_compare_runs', before=ev_ref, after='<log after applying fix>')}"
+                f"  2. {call('jpa_compare_runs', before=ev_ref, after=None)}"
             )
             return "\n".join(lines)
 

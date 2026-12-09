@@ -4,6 +4,15 @@ All notable changes to `jpa-sql-analyzer-mcp` will be documented in this file.
 
 ## [1.0.0] - 2026-12-09
 
+### Fixed (review before first release)
+- "Started by" now names the repository method or `createQuery` call that actually ran the parent query: paged vs unpaged must match, derived finders need a matching predicate, and JPQL in code (`createQuery`, `@NamedQuery`) is searched when no repository method fits.
+- The same N+1 found in several units of work is reported once, with an "also in:" line, instead of once per unit.
+- Batch fetching is suggested only for paged parent queries and collections; unpaged and JPQL sites get an `EntityGraph`/`fetchgraph` hint fix, and the `JOIN FETCH` alternative keeps the original `WHERE` clause.
+- datasource-proxy batches are split into statements only when `QuerySize > 1`, so SQL containing quotes (Flyway) is no longer cut apart, and timings are counted once per batch.
+- Missing-index migrations get consecutive version numbers (`V3__`, `V4__`, …) instead of all reusing the same one.
+- A unit spanning several log markers says so ("N log markers (first … last)").
+- "Next" hints and `db_query` suggestions no longer contain quoted placeholders.
+
 ### Added
 - **SQL Evidence Parsers (`sqllog.py`, `sqlnorm.py`, `units.py`, `stats.py`):**
   - Hibernate 5 (`org.hibernate.SQL`, `BasicBinder` TRACE, `SQL_SLOW`), Hibernate 6 (`org.hibernate.SQL`, `org.hibernate.orm.jdbc.bind` TRACE, `SQL_SLOW`, SQL comments), `spring.jpa.show-sql=true`, `p6spy`, `datasource-proxy`, PostgreSQL `log_min_duration_statement`, MySQL Slow Query Log, `pg_stat_statements` CSV exports (PG 12 & 13+), and Hibernate `Session Metrics` / `logSummary()`.

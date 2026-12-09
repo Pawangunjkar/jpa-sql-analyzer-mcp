@@ -96,7 +96,7 @@ def _parse_db_indexes(raw_db_indexes: str) -> list[KnownIndex]:
     return out
 
 
-def _build_index_ddl(table: str, cols: list[str], dialect: str, schema_model: SchemaIndexModel, idx_name_hint: str = "") -> tuple[str, str]:
+def _build_index_ddl(table: str, cols: list[str], dialect: str, schema_model: SchemaIndexModel, idx_name_hint: str = "", version: int = 0) -> tuple[str, str]:
     col_part = "_".join(cols)
     idx_name = idx_name_hint or f"idx_{table}_{col_part}"
     cols_sql = ", ".join(cols)
@@ -115,7 +115,7 @@ def _build_index_ddl(table: str, cols: list[str], dialect: str, schema_model: Sc
             f'</changeSet>'
         )
     else:
-        next_ver = schema_model.highest_flyway_version + 1
+        next_ver = version or schema_model.highest_flyway_version + 1
         fname = f"V{next_ver}__add_index_{table}_{col_part}.sql"
         if dialect == "postgresql":
             mig = f"{fname} (add `-- flyway:executeInTransaction=false` at top for CONCURRENTLY):\n      {ddl}"
@@ -141,6 +141,12 @@ def check_indexes_for_queries(
             tbl = next(q.tables[0][0].split(".")[-1] for q in queries if q.tables)
         if tbl:
             merged_by_table.setdefault(tbl, []).append(dix)
+
+    # Each suggested Flyway migration needs its own version (V3, V4, ...): Flyway refuses duplicates.
+    _versions = iter(range(schema_model.highest_flyway_version + 1, schema_model.highest_flyway_version + 10_000))
+
+    def _next_version() -> int:
+        return next(_versions)
 
     merged_schema = SchemaIndexModel(
         indexes_by_table=merged_by_table,
@@ -173,7 +179,7 @@ def check_indexes_for_queries(
                 continue
             for fk in fk_list:
                 if merged_schema.covers_columns(tbl, [fk.column]) is None:
-                    ddl, mig = _build_index_ddl(tbl, [fk.column], eff_dialect, merged_schema)
+                    ddl, mig = _build_index_ddl(tbl, [fk.column], eff_dialect, merged_schema, version=_next_version())
                     _add(
                         IndexFinding(
                             rule_id="IDX-001",
@@ -228,7 +234,7 @@ def check_indexes_for_queries(
                 continue
             cov = merged_schema.covers_any_prefix_for_set(ptbl, eq_cols)
             if cov is None:
-                ddl, mig = _build_index_ddl(ptbl, eq_cols, eff_dialect, merged_schema)
+                ddl, mig = _build_index_ddl(ptbl, eq_cols, eff_dialect, merged_schema, version=_next_version())
                 _add(
                     IndexFinding(
                         rule_id="IDX-002",
@@ -242,7 +248,7 @@ def check_indexes_for_queries(
                 )
             elif len(eq_cols) > 1 and not all(c in cov.columns[: len(eq_cols)] for c in eq_cols):
                 # Partial prefix match only
-                ddl, mig = _build_index_ddl(ptbl, eq_cols, eff_dialect, merged_schema)
+                ddl, mig = _build_index_ddl(ptbl, eq_cols, eff_dialect, merged_schema, version=_next_version())
                 _add(
                     IndexFinding(
                         rule_id="IDX-002",
@@ -262,7 +268,7 @@ def check_indexes_for_queries(
             eq_for_tbl = eq_cols_by_table.get(ob_tbl, [])
             want_cols = eq_for_tbl + [c for c in ob_cols if c not in eq_for_tbl]
             if merged_schema.covers_columns(ob_tbl, want_cols) is None:
-                ddl, mig = _build_index_ddl(ob_tbl, want_cols, eff_dialect, merged_schema)
+                ddl, mig = _build_index_ddl(ob_tbl, want_cols, eff_dialect, merged_schema, version=_next_version())
                 _add(
                     IndexFinding(
                         rule_id="IDX-005",
@@ -603,7 +609,8 @@ def register_mapping_tools(mcp: "FastMCP", ctx: "JpaContext") -> None:
                     " — check query plan via db-mcp"
                 )
             lines.append(
-                f"  2. {call('jpa_scan_entities', repo_path=repo_path)} — review entity mappings and fetch types"
+                f"  {sum(1 for x in lines if x.startswith('  1. ')) + 1 if real_q else 1}. "
+                f"{call('jpa_scan_entities', repo_path=repo_path)} — review entity mappings and fetch types"
             )
             return "\n".join(lines)
 

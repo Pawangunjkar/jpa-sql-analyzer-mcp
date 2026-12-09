@@ -101,14 +101,17 @@ def _pick_origin(stmts: list["SqlStatement"], hints: list[UnitMarker], thread: s
     first_ln = stmts[0].line_no
     last_ln = stmts[-1].line_no
     # Check hints on same thread just before or inside the unit
-    best_hint = ""
+    labels: list[str] = []
     for h in hints:
         if thread and h.thread and h.thread != thread:
             continue
-        if h.line_no <= last_ln and h.line_no >= max(1, first_ln - 5):
-            best_hint = h.label
-    if best_hint:
-        return best_hint
+        if h.line_no <= last_ln and h.line_no >= max(1, first_ln - 5) and h.label not in labels:
+            labels.append(h.label)
+    if len(labels) == 1:
+        return labels[0]
+    if labels:
+        # One unit spanning several markers (e.g. show-sql with no thread names): do not pretend it is the last one.
+        return f"{len(labels)} log markers ({labels[0]} … {labels[-1]})"
     for st in stmts:
         if st.mdc_id:
             return f"mdc:{st.mdc_id}"

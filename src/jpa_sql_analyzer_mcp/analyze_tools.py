@@ -309,7 +309,7 @@ def run_full_analysis(
     for p in pat.n_plus_one[:4]:
         any_finding = True
         unit_lbl = f"{p.origin or p.unit_id}" + (f" [{p.thread}]" if p.thread else "")
-        time_part = f" in {p.unit_time_ms:.1f} ms" if p.unit_time_ms is not None else ""
+        time_part = f" in {p.unit_time_ms:.1f} ms" if p.unit_time_ms else ""
         lines.append(f"  🔁 {p.rule_id}  {p.kind_label}  ({p.confidence})")
         lines.append(f"     {unit_lbl}: {p.total_selects_display} selects{time_part}")
         if p.parent_stmt:
@@ -402,7 +402,7 @@ def run_full_analysis(
         for extra in primary_fixes[1:3]:
             lines.append("")
             lines.append(f"  [{extra.rule_id}] {extra.title} ({extra.target_location}):")
-            for cl in extra.code_lines[:4]:
+            for cl in extra.code_lines:  # a fix cut in half is worse than none
                 lines.append(f"    {cl}")
             lines.append(f"    Expected: {extra.expected_count}")
     else:
@@ -438,11 +438,11 @@ def run_full_analysis(
     next_idx = 1
     if db_calls and top_explain_stmts:
         lines.append(
-            f"  {next_idx}. {call('jpa_analyze_plan', plan='<db_query output>', dialect=eff_dialect, sql=build_explain_request(top_explain_stmts[0].raw_sql, dialect=eff_dialect).parameterized_sql)}"
+            f"  {next_idx}. {call('jpa_analyze_plan', plan=None, dialect=eff_dialect, sql=build_explain_request(top_explain_stmts[0].raw_sql, dialect=eff_dialect).parameterized_sql)}"
         )
         next_idx += 1
     lines.append(
-        f"  {next_idx}. {call('jpa_compare_runs', before=ev_ref, after='<log after applying fix>')}"
+        f"  {next_idx}. {call('jpa_compare_runs', before=ev_ref, after=None)}"
     )
     next_idx += 1
     lines.append(f"  {next_idx}. {call('jpa_report', title='JPA Performance Analysis')}")
@@ -495,7 +495,7 @@ def _render_markdown_report(ctx: JpaContext, title: str = "") -> str:
             sev = "high" if p.confidence == "high" else "medium"
             ev_lines = [
                 f"Unit `{p.origin or p.unit_id}` — `{p.total_selects_display}` selects"
-                + (f" in {p.unit_time_ms:.1f} ms" if p.unit_time_ms is not None else ""),
+                + (f" in {p.unit_time_ms:.1f} ms" if p.unit_time_ms else ""),
                 f"Child `{shorten_sql_preview(p.child_stmt.norm.normal_form, 100)}` ×{p.child_count}",
             ]
             if p.association:
@@ -624,7 +624,7 @@ def register_analyze_tools(mcp: FastMCP, ctx: JpaContext) -> None:
                 return (
                     "⚠️ No analysis or run comparison has been performed in this session yet.\n\n"
                     "Next\n"
-                    f"  1. {call('jpa_analyze', evidence='<log path>', repo_path='<repo path>')}"
+                    f"  1. {call('jpa_analyze', evidence=None, repo_path=None)}"
                 )
             md = _render_markdown_report(ctx, title=title)
             saved_line = ""

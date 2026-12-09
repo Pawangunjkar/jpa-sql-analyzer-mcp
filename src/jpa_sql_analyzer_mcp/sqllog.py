@@ -783,8 +783,17 @@ def parse_sql_log(
                 else:
                     sql = full_rest.rstrip("]").strip()
                     params_raw = ""
-                if sql:
-                    norm = normalize_sql(sql)
+                # datasource-proxy quotes every statement without escaping inner quotes:
+                # Query:["select ..."], or Query:["sql1","sql2"] when QuerySize > 1.
+                quoted: list[str] = []
+                if len(sql) >= 2 and sql.startswith('"') and sql.endswith('"'):
+                    inner = sql[1:-1]
+                    quoted = inner.split('","') if int(dm.group(7)) > 1 else [inner]
+                for k, one_sql in enumerate(quoted or ([sql] if sql else [])):
+                    one_sql = one_sql.strip()
+                    if not one_sql:
+                        continue
+                    norm = normalize_sql(one_sql)
                     statements.append(
                         SqlStatement(
                             line_no=ln.line_no,
@@ -792,11 +801,12 @@ def parse_sql_log(
                             thread=ln.thread,
                             mdc_id=ln.mdc_id,
                             source="datasource_proxy",
-                            raw_sql=sql,
+                            raw_sql=one_sql,
                             norm=norm,
                             binds=_parse_dsp_params(params_raw),
-                            duration_ms=dur_ms,
-                            total_time_ms=dur_ms,
+                            # The logged time covers the whole execution: count it once.
+                            duration_ms=dur_ms if k == 0 else 0.0,
+                            total_time_ms=dur_ms if k == 0 else 0.0,
                             is_batch=is_batch,
                             batch_size=batch_sz,
                         )
