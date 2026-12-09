@@ -14,9 +14,12 @@ from typing import TYPE_CHECKING
 import anyio
 from mcp.types import ToolAnnotations
 
+from jpa_sql_analyzer_mcp.entities import scan_repository
 from jpa_sql_analyzer_mcp.evidence import load_evidence
 from jpa_sql_analyzer_mcp.hints import call, clip, evidence_ref, plural
+from jpa_sql_analyzer_mcp.patterns import NPlusOnePattern, analyze_patterns
 from jpa_sql_analyzer_mcp.redact import format_bind_value
+from jpa_sql_analyzer_mcp.rules import Signals, evaluate_rules
 from jpa_sql_analyzer_mcp.safety import _clamp, _guarded
 from jpa_sql_analyzer_mcp.sqllog import SqlLogAnalysis, SqlStatement, parse_sql_log
 from jpa_sql_analyzer_mcp.sqlnorm import shorten_sql_preview
@@ -371,5 +374,142 @@ def register_log_tools(mcp: "FastMCP", ctx: "JpaContext") -> None:
                 "Next\n"
                 f"  1. {call('jpa_parse_sql_log', evidence=ev_ref)} — inspect SQL fingerprints and units"
             )
+
+        return await anyio.to_thread.run_sync(_work)
+
+    @mcp.tool(annotations=_READ_ONLY_ANNOTATIONS)
+    @_guarded
+    async def jpa_find_n_plus_one(
+        evidence: str,
+        repo_path: str = "",
+        min_repeats: int = 0,
+    ) -> str:
+        """Detect N+1 query patterns (collection, to-one, inverse 1:1, element collection, nested trees) and map them to entity associations and repository methods.
+
+        Args:
+            evidence: SQL log text or file path inside JPA_ALLOWED_ROOTS.
+            repo_path: Optional Java/Kotlin repository path inside JPA_ALLOWED_ROOTS for entity/repository mapping.
+            min_repeats: Minimum child executions in one unit (0 uses JPA_MIN_REPEATS default).
+        """
+        def _expected_after_fix(p: NPlusOnePattern) -> str:
+            if p.starting_methods and any(m.is_paged for m in p.starting_methods):
+                batches = max(1, math.ceil(p.child_count / 50))
+                return f"1 + {batches} selects with @BatchSize(size=50) / default_batch_fetch_size=50 (or 2 queries for paged IDs + fetch)"
+            if p.nested_children:
+                return f"1-2 selects with @EntityGraph / JOIN FETCH + @BatchSize (was {p.total_selects_display})"
+            return f"1 select with @EntityGraph / JOIN FETCH (was {p.total_selects_display})"
+
+        def _fix_id_for(p: NPlusOnePattern) -> str:
+            if p.starting_methods and any(m.is_paged for m in p.starting_methods):
+                return "FIX-PAGED-COLLECTION"
+            return {
+                "NPLUS-001": "FIX-NPLUS-COLLECTION",
+                "NPLUS-002": "FIX-NPLUS-TO-ONE-EAGER",
+                "NPLUS-003": "FIX-NPLUS-TO-ONE-LAZY",
+                "NPLUS-004": "FIX-INVERSE-ONE-TO-ONE",
+                "NPLUS-005": "FIX-NPLUS-COLLECTION",
+                "NPLUS-006": "FIX-NESTED-NPLUS",
+            }.get(p.rule_id, "FIX-NPLUS-COLLECTION")
+
+        def _work() -> str:
+            ev = load_evidence(evidence, ctx)
+            repeats = _clamp(min_repeats, 2, 1000, default=ctx.settings.min_repeats) if min_repeats > 0 else ctx.settings.min_repeats
+            parsed = parse_sql_log(
+                ev.text,
+                unit_gap_ms=ctx.settings.unit_gap_ms,
+                unit_marker=ctx.settings.unit_marker,
+                default_dialect=ctx.settings.default_dialect,
+            )
+            repo_model = scan_repository(repo_path, ctx) if repo_path.strip() else None
+            pat = analyze_patterns(
+                parsed,
+                repo_model,
+                min_repeats=repeats,
+                large_result=ctx.settings.large_result,
+            )
+
+            ev_ref = evidence_ref(ev.source)
+            repo_arg = repo_path.strip() or None
+            lines = [
+                f"{ev.note} — {' + '.join(parsed.sources_detected)} ({plural(len(parsed.grouping.units), 'unit of work', 'units of work')}, boundary: {parsed.grouping.boundary_kind})"
+            ]
+
+            if not parsed.active_statements:
+                lines.extend([
+                    "⚠️ No application SQL statements found to check for N+1.",
+                    "",
+                    "Live evidence (appserver-mcp)",
+                    f"  • {call('appserver_search_log', target=None, query='org.hibernate.SQL')}",
+                ])
+                return "\n".join(lines)
+
+            if not pat.n_plus_one:
+                lines.append(f"✅ No N+1 patterns detected (min_repeats={repeats}).")
+            else:
+                lines.append(
+                    f"🔁 Found {plural(len(pat.n_plus_one), 'N+1 pattern')} (min_repeats={repeats}):"
+                )
+                for p in pat.n_plus_one:
+                    unit_lbl = f"{p.origin or p.unit_id}" + (f" [{p.thread}]" if p.thread else "")
+                    lines.append("")
+                    lines.append(f"  🔁 {p.rule_id}  {p.kind_label}  ({p.confidence})")
+                    lines.append(
+                        f"     unit: {unit_lbl} — {p.total_selects_display} selects"
+                        + (f" in {p.unit_time_ms:.1f} ms" if p.unit_time_ms is not None else "")
+                    )
+                    if p.parent_stmt:
+                        lines.append(f"     parent: {shorten_sql_preview(p.parent_stmt.norm.normal_form, 110)}")
+                    lines.append(
+                        f"     child:  {shorten_sql_preview(p.child_stmt.norm.normal_form, 100)}  ×{p.child_count}"
+                        + (f" ({p.distinct_binds} distinct binds)" if p.distinct_binds else " (no bind TRACE)")
+                    )
+                    for nc in p.nested_children:
+                        lines.append(
+                            f"       └─ nested {nc.rule_id}: {shorten_sql_preview(nc.child_stmt.norm.normal_form, 96)}  ×{nc.child_count}"
+                        )
+                    if p.association:
+                        a = p.association
+                        def_note = " (default)" if a.fetch_is_default else ""
+                        lines.append(
+                            f"     mapping: {a.parent_entity}.{a.attr_name}  @{a.kind} {a.java_type_display}  "
+                            f"fetch={a.fetch}{def_note}  {a.file}:{a.line}"
+                        )
+                    elif p.unmapped_reason:
+                        lines.append(f"     mapping: unresolved ({p.unmapped_reason})")
+                    if p.starting_methods:
+                        m0 = p.starting_methods[0]
+                        lines.append(
+                            f"     started by: {m0.repo_name}.{m0.method_name}  {m0.file}:{m0.line} ({m0.reason})"
+                        )
+                    lines.append(f"     confidence reasons: {'; '.join(p.reasons)}")
+                    lines.append(f"     fix id: {_fix_id_for(p)}  |  expected after fix: {_expected_after_fix(p)}")
+
+            if pat.mitigated_batches:
+                lines.append("")
+                lines.append("ℹ️ Mitigated by batch fetching (not reported as N+1):")
+                for mb in pat.mitigated_batches:
+                    assoc_txt = (
+                        f"{mb.association.parent_entity}.{mb.association.attr_name}"
+                        if mb.association
+                        else (mb.child_stmt.norm.tables[0][0] if mb.child_stmt.norm.tables else "query")
+                    )
+                    lines.append(
+                        f"  • {mb.origin or mb.unit_id}: {assoc_txt} mitigated by batch fetching "
+                        f"(batch size {mb.max_batch_size}, {plural(mb.batch_executions, 'IN-list batch')})"
+                    )
+
+            lines.append("")
+            lines.append("Next")
+            if pat.n_plus_one:
+                top_fp = pat.n_plus_one[0].child_stmt.norm.fingerprint
+                lines.append(
+                    f"  1. {call('jpa_suggest_fix', evidence=ev_ref, repo_path=repo_arg, pattern=top_fp)} — get concrete code fix"
+                )
+                lines.append(
+                    f"  2. {call('jpa_explain_request', sql_or_group=top_fp, dialect=parsed.detected_dialect, evidence=ev_ref)} — generate EXPLAIN call for db-mcp"
+                )
+            else:
+                lines.append(f"  1. {call('jpa_parse_sql_log', evidence=ev_ref)} — inspect all SQL fingerprints")
+            return "\n".join(lines)
 
         return await anyio.to_thread.run_sync(_work)

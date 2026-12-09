@@ -26,3 +26,17 @@ Real captures: `orders-boot2/{sql-binds,sql-formatted,show-sql,statistics,slow-q
 Decisions: DEC-007, DEC-008, DEC-009
 Known gaps: none
 Next: Phase 3 — `entities.py`, `naming.py`, `migrations.py`, `patterns.py`, `rules/`, `jpa_find_n_plus_one`, Mapping tools (`jpa_scan_entities`, `jpa_map_query`, `jpa_check_indexes`), and `jpa://rules`.
+
+## Phase 3 — Entity Scanner, Naming, Migrations, Pattern Engine, Rule Catalogue & Mapping Tools — 2026-12-09 14:55 UTC
+Gate: PASSED
+Done:
+- Implemented `naming.py` (`CamelCaseToUnderscoresNamingStrategy` / `SpringPhysicalNamingStrategy` / `PhysicalNamingStrategyStandardImpl`, default join columns/tables), `entities.py` (pure-Python Java/Kotlin `@Entity`/`@MappedSuperclass`/`@Embeddable`, attributes, associations with explicit vs default fetch, bags vs sets, Lombok `@Data`/`@ToString`/`@EqualsAndHashCode` check, Spring Data repository scanner, JPA config + Boot BOM lookup in `~/.m2`, disk cache under `JPA_CACHE_DIR`), and `migrations.py` (`@Table(indexes)` + version-ordered Flyway SQL with `DROP INDEX` + Liquibase XML/YAML/JSON).
+- Implemented `patterns.py` (N+1 collection, to-one EAGER/LAZY, inverse 1:1, element collection, nested N+1 trees, batch-fetch mitigation, repeated identical queries, un-batched writes + `GenerationType.IDENTITY`, count queries, pagination-over-fetch warnings, large results, large IN-lists).
+- Implemented 33-rule catalogue in `rules/` (`nplus.py`, `fetch.py`, `query.py`, `index.py`, `plan.py`, `config.py`) with `jpa://rules` Markdown resource.
+- Implemented `jpa_find_n_plus_one` in `log_tools.py` and `mapping_tools.py` (`jpa_scan_entities`, `jpa_map_query`, `jpa_check_indexes`), wired into `server.py`.
+- Added `tests/test_phase3_rules_mapping.py` verifying Section 13.3 items 5, 6, 9–12 and positive/negative fixtures for all 33 rules.
+Tests: 47/48 passed (1 skipped: Windows `os.symlink` privilege check in `test_symlink_escape_rejected`)
+Real captures: verified against `orders-boot2` and `orders-boot3` real logs and sources
+Decisions: DEC-010, DEC-011, DEC-012
+Known gaps: none
+Next: Phase 4 — `plans.py`, `db_tools.py` (`jpa_explain_request`, `jpa_analyze_plan`), db-mcp SQLite output capture, and SQLite/doc plan fixtures.
