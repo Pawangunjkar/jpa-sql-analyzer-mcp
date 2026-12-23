@@ -103,6 +103,15 @@ This package is not on PyPI. Install it straight from GitHub.
 uvx --from git+https://github.com/Pawangunjkar/jpa-sql-analyzer-mcp jpa-sql-analyzer-mcp
 ```
 
+**Windows says "An Application Control policy has blocked this file"?** Smart App Control blocks the small `.exe` that
+`uvx` creates. Start the server through Python instead:
+
+```bash
+uvx --from git+https://github.com/Pawangunjkar/jpa-sql-analyzer-mcp python -m jpa_sql_analyzer_mcp
+```
+
+In a JSON config, use `"args": ["--from", "git+https://github.com/Pawangunjkar/jpa-sql-analyzer-mcp", "python", "-m", "jpa_sql_analyzer_mcp"]`.
+
 ### Or install with `pip`
 
 ```bash
