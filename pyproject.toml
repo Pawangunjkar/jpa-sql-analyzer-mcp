@@ -38,7 +38,7 @@ classifiers = [
     "Topic :: Database",
 ]
 dependencies = [
-    "mcp[cli]>=1.28,<2",
+    "mcp[cli]>=1.30,<2",
 ]
 
 [project.optional-dependencies]
